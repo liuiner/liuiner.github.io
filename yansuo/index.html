@@ -92,7 +92,14 @@ input.txt,textarea.txt{width:100%;padding:9px 11px;border:1px solid #a9c0cf;bord
 #statusbar .tm{flex:1;text-align:center;font-weight:600}
 #batt{border:1px solid #fff;border-radius:3px;padding:0 3px;font-size:9px}
 #phoneBody{flex:1;overflow:hidden;position:relative;background:radial-gradient(300px 200px at 80% 0%,rgba(120,180,220,.5),transparent),linear-gradient(170deg,#2c4a63,#101e2c 70%)}
-.ppage{position:absolute;inset:0;overflow-y:auto}
+.ppage{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;touch-action:pan-y;overscroll-behavior:contain;scrollbar-width:thin}
+.ppage::-webkit-scrollbar{width:5px}.ppage::-webkit-scrollbar-thumb{background:#9db8c8;border-radius:3px}
+#phoneBody{touch-action:pan-y}
+.win.maxed .body{font-size:16.5px;line-height:1.8}
+.win.maxed .pad{padding:22px 30px}
+.win.maxed .choice,.win.maxed input.txt,.win.maxed textarea.txt,.win.maxed select.txt{font-size:16px}
+.win.maxed .files{grid-template-columns:repeat(auto-fill,minmax(128px,1fr))}
+.win.maxed .file{font-size:14px}
 .pgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px 8px;padding:20px 14px}
 .papp{background:none;border:none;color:#fff;font-size:11px;display:flex;flex-direction:column;align-items:center;gap:4px;text-shadow:0 1px 3px #000;position:relative;padding:2px 0}
 .papp .pic{width:52px;height:52px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:27px;box-shadow:inset 0 1px 2px #fffb,inset 0 -12px 18px #0004,0 3px 7px #0008;color:#fff}
@@ -263,8 +270,8 @@ function openWin(id,title,icon,html,w,h){
  el.querySelectorAll("[data-wact]").forEach(b=>b.onclick=()=>{
   if(b.dataset.wact==="close"){el.remove();delete openWins[id];renderTask()}
   if(b.dataset.wact==="min"){el.style.display="none";renderTask()}
-  if(b.dataset.wact==="max"){const m=el.dataset.max==="1";el.dataset.max=m?"0":"1";
-   if(m){el.style.cssText=el.dataset.prev}else{el.dataset.prev=el.style.cssText;el.style.left="6px";el.style.top="6px";el.style.width=(dw-12)+"px";el.style.height=(dh-12)+"px"}focusWin(id)}});
+  if(b.dataset.wact==="max"){const m=el.dataset.max==="1";el.dataset.max=m?"0":"1";el.classList.toggle("maxed",!m);
+   if(m){el.style.cssText=el.dataset.prev}else{el.dataset.prev=el.style.cssText;el.style.left="6px";el.style.top="6px";el.style.width=(desk.clientWidth-12)+"px";el.style.height=(desk.clientHeight-12)+"px"}focusWin(id)}});
  renderTask();return el}
 function focusWin(id){const el=openWins[id];if(!el)return;el.style.display="flex";el.style.zIndex=++zTop;renderTask()}
 function setBody(id,html){if(openWins[id])openWins[id].querySelector(".body").innerHTML=html}
@@ -275,8 +282,7 @@ function fb(id,ok,html){const f=document.getElementById(id);if(f){f.className="f
 <script>
 const DESK=[["computer","🖥️","计算机"],["mail","✉️","Foxmail"],["explorer","📁","档案委托"],["ie","🌐","Internet Explorer"],["people","🗂️","人物档案"],["evidence","📌","证据板"],["timeline","🕰️","时间线"],["notepad","📝","记事本"],["recycle","🗑️","回收站"]];
 function renderDesk(){$("#dicons").innerHTML=DESK.map(([id,ic,nm])=>`<button class="dicon" data-app="${id}"><span class="ic">${ic}</span>${nm}${id==="mail"&&S.mailRead.size<2?'<span class="badge">2</span>':""}</button>`).join("");
- document.querySelectorAll("[data-app]").forEach(b=>b.ondblclick=()=>openApp(b.dataset.app));
- document.querySelectorAll("[data-app]").forEach(b=>b.onclick=()=>{if(innerWidth<=900)openApp(b.dataset.app)})}
+ document.querySelectorAll("[data-app]").forEach(b=>b.onclick=()=>openApp(b.dataset.app))}
 function openApp(id){
  if(id==="explorer"&&!S.loggedIn){toast("<b>需要先登录档案系统</b><br>在 IE 里打开 archive.local/login，密码一半在登录页、一半在手机里。");openApp("ie");return}
  if(id==="mail")openWin("mail","Foxmail — 收件箱","✉️",mailList(),680,540);
@@ -335,7 +341,7 @@ const PHOTOS=[
 {id:"p_river",img:"river",file:"IMG_2041.jpg",name:"河岸芦苇",time:"2010-03-15 06:42",desc:"清晨河岸。无名尸在此被发现。"},
 {id:"p_shoe",img:"shoe",file:"IMG_1987.jpg",name:"走廊单鞋",time:"2010-03-15 09:18",desc:"殡仪馆走廊遗落一只40码男鞋。"}];
 const DOCS={
-summary:{t:"初步报告摘要.txt",h:`<div class="doc"><p>无名男尸于 <b>2010年3月15日</b>清晨在河岸芦苇丛中被发现。</p><p>遗体登记在<b>发现后的第二天</b>办理，初步认定为失踪人员顾承业。</p><p class="muted">—— 摘要完。登记表照片在手机相册里，只拍到了半张。</p></div>`},
+summary:{t:"初步报告摘要.txt",h:`<div class="doc"><p>无名男尸于 <b>2010年3月15日</b>清晨在河岸芦苇丛中被发现。</p><p>遗体登记在<b>发现之后隔了一天</b>办理——发现日不算，往后数第二天。初步认定为失踪人员顾承业。</p><p class="muted">—— 摘要完。登记表照片在手机相册里，只拍到了半张。</p></div>`},
 archive:{t:"历史档案.pdf",h:`<img class="bigimg" src="${IMG.gate}" alt="殡仪馆大门"><div class="doc" style="margin-top:10px"><h3>商河县殡仪馆历史档案（节录）</h3>
 <table><tr><th>档案编号</th><td><b>SH-2010-0417</b></td></tr><tr><th>遗体</th><td>无名男尸，初步认定：顾承业</td></tr>
 <tr><th>发现</th><td>2010年3月15日，河岸芦苇丛</td></tr><tr><th>登记</th><td>2010年3月17日</td></tr>
@@ -459,8 +465,8 @@ function reasonHTML(){
  h+=`<h3>初步报告 · 第一幕结论 ${S.solved.has("final")?"✓":""}</h3>`;
  if(locked(10))h+=`<p class="muted">🔒 先提交证据链。回收站里也许还有没看的东西。</p>`;
  else if(S.solved.has("final"))h+=`<p>报告已提交。系统弹出了那条提示——见结尾。</p>`;
- else h+=`<p>提交前最后核对：回收站被删的登记页上，那个<b>重复出现的编号</b>是什么？（可只填后四位）</p>
- <input class="txt" id="finalNum" placeholder="例：SH-2010-____">
+ else h+=`<p>提交前最后核对：回收站被删的登记页上，那个<b>重复出现的编号</b>后四位是什么？（只填后四位）</p>
+ <input class="txt" id="finalNum" inputmode="numeric" maxlength="4" placeholder="只填后四位，如 0417" value="${S.finalNum||""}">
  <p style="margin-top:12px">你的结论：</p>
  ${[["a","无名尸就是顾承业，编号问题只是录入错误"],["b","无名尸不是顾承业；同一编号登记了两具遗体，档案被人动过"],["c","无名尸是周世昌，顾承业已经离开本县"]].map(([v,t])=>`<button class="choice ${S.finalPick===v?"sel":""}" data-act="finalPick" data-id="${v}">${t}</button>`).join("")}
  <button class="winbtn" data-act="finalSubmit" style="margin-top:8px">提交初步调查报告</button><div class="feedback" id="fb-final"></div>`;
@@ -502,7 +508,7 @@ document.addEventListener("click",e=>{
  if(act==="zipTry"){const v=$("#zipPw").value.trim();
   if(v==="0317"){S.zip=true;S.explorerPath="case";solve("zip",2,"<b>解压成功</b><br>登记日期 3月17日。档案已展开，去逐份核对。");
    openWins.zip&&openWins.zip.remove(),delete openWins.zip;renderTask();openApp("explorer");setBody("explorer",explorerHTML())}
-  else fb("fb-zip",false,"密码不对。登记表照片在手机相册里（只拍到半张），摘要里有「发现后第几天」。两边拼起来。")}
+  else fb("fb-zip",false,"密码不对。登记表照片在手机相册里（只拍到半张），摘要里写了发现后隔几天登记。两边拼起来。")}
  if(act==="photoProp"){const p=PHOTOS.find(x=>x.id===id);$("#photoProp").innerHTML=`<b>${p.file}</b> · ${p.name}<br>拍摄时间：<b>${p.time}</b><br>${p.desc}`}
  if(act==="photoPick"){if(S.solved.has("photo"))return;const i=S.photoSeq.indexOf(id);
   if(i>=0)S.photoSeq.splice(i,1);else S.photoSeq.push(id);setBody("explorer",explorerHTML());
@@ -529,17 +535,18 @@ document.addEventListener("click",e=>{
  if(act==="chainSubmit"){const need=["autopsy","missing","sms_gu"];
   if(need.every(x=>S.chainSel.has(x))&&S.chainSel.size===3){solve("chain",10,"<b>证据链成立</b><br>原始身份判断被推翻。最后提交初步报告——别忘了回收站。");setBody("evidence",evidenceHTML())}
   else fb("fb-chain",false,"链条还缺一环：需要体征、名单、和一条「火化之后」的活动记录，三者缺一不可，也不要多选。")}
- if(act==="finalPick"){S.finalPick=id;setBody("evidence",evidenceHTML())}
+ if(act==="finalPick"){S.finalPick=id;const fn=$("#finalNum");if(fn)S.finalNum=fn.value;setBody("evidence",evidenceHTML())}
  if(act==="tlPick"){if(S.solved.has("timeline"))return;const i=S.tlSeq.indexOf(id);
   i>=0?S.tlSeq.splice(i,1):S.tlSeq.push(id);setBody("timeline",timelineHTML())}
  if(act==="tlReset"){S.tlSeq=[];setBody("timeline",timelineHTML())}
  if(act==="tlSubmit"){
   if(JSON.stringify(S.tlSeq)===JSON.stringify(TL_ORDER)){solve("timeline",9,"<b>时间线重建完成</b><br>火化在前，短信在后。去证据板提交证据链。");setBody("timeline",timelineHTML())}
   else fb("fb-tl",false,"顺序有误。锚点：顾承业最先失联；短信在所谓火化之后。中间四步用档案日期排。")}
- if(act==="finalSubmit"){const num=($("#finalNum").value||"").replace(/\s/g,"").toUpperCase();
+ if(act==="finalSubmit"){const num=($("#finalNum").value||"").replace(/\s/g,"").toUpperCase();S.finalNum=num;
   if(!S.evidence.has("dup")){fb("fb-final",false,"你还没看过回收站里被删的登记页。先去收入那份证据。");return}
   if(!(num==="0417"||num==="SH-2010-0417")){fb("fb-final",false,"编号不对。看被删登记页上的编号，和登记表上的比一比。");return}
   if(S.finalPick!=="b"){fb("fb-final",false,"结论与证据链对不上。你已经证明了什么，就写什么。");return}
+  const ff=document.getElementById("fb-final");if(ff){ff.className="feedback";ff.innerHTML=""}
   solve("final",11);ending()}
 });
 function ending(){S.ended=true;updateGadget();
@@ -565,7 +572,7 @@ unknown:{name:"未知号码",img:"oldphone",msgs:[["them","档案柜07少的那�
 const RECOVERED=[["them","（已恢复的被删短信）曼秋，别找了。鸡场的事你别管。","3月20日 21:03 · 来自 139****8821（顾承业）"]];
 const HINTS={
 0:["密码两半：一半在电脑登录界面，一半在手机里。","前半：陈启明的入职年份（登录界面写着）。后半：你本机号码后四位（手机 设置→关于本机）。","2006 + 4729 = 20064729。"],
-1:["先读陈启明的委托邮件，密码规则在里面。","登记日期：一半在手机相册的登记表照片（3月1?日），一半在桌面初步报告摘要（发现后第二天）。","3月15日发现，第二天登记 → 0317。"],
+1:["先读陈启明的委托邮件，密码规则在里面。","登记日期：一半在手机相册的登记表照片（3月1?日），一半在桌面初步报告摘要（发现后隔一天、往后数第二天登记）。","3月15日发现，隔一天，往后数第二天是3月17日 → 0317。"],
 2:["三份文件逐字对编号，别看大意。","历史档案和登记记录都是 SH-2010-0417，看看尸检报告。","尸检报告编号末两位被调换：0471。选它。"],
 3:["文件名会骗人，拍摄时间不会。逐张点「属性」。","顺序从清晨河岸开始，到火化炉结束。","河岸06:42→单鞋09:18→停尸房3/16→火化炉3/18。"],
 4:["把尸检五项体征和名单三人逐项对。","身高、鞋码、血型、旧骨折，四项同时吻合的只有一人。","梁广义。先确保两份证据都收入了证据板。"],
@@ -675,7 +682,7 @@ function tryLogin(){
  }else $("#loginErr").textContent="密码不正确。前半看登录界面（入职年份），后半看手机设置里的本机号码。"}
 $("#loginBtn").onclick=tryLogin;
 $("#loginPw").addEventListener("keydown",e=>{if(e.key==="Enter")tryLogin()});
-$("#orb").onclick=()=>toast("<b>开始菜单</b><br>档案委托、Foxmail、证据板、时间线都在桌面上。双击图标打开（手机上单击）。");
+$("#orb").onclick=()=>toast("<b>开始菜单</b><br>档案委托、Foxmail、证据板、时间线都在桌面上。单击图标即可打开。");
 renderPhone();updateGadget();
 </script><script>
 /* ===== 第二至六幕扩展 ===== */
@@ -718,7 +725,7 @@ OBJECTIVES.push(
 Object.assign(HINTS,{
 12:["OLD_NETWORK文件夹在桌面。参数一半在电脑，一半在手机。","电脑日志给网关和DNS，手机备忘录/设置给网段和本机尾数。旧网段1.x已作废。","IP 192.168.7.17，掩码255.255.255.0，网关192.168.7.1，DNS 192.168.7.53。"],
 13:["打开CMD，先help看命令。配置恢复后才能ping通。","依次ping网关、DNS、论坛服务器。论坛服务器地址在节点清单里。","ping 192.168.7.1 / ping 192.168.7.53 / ping 192.168.7.99。"],
-14:["域名三段分别藏在收藏夹、DNS记录、手机短信里。","收藏夹：bbs.____.local；DNS记录里有个四位数字；短信说后缀不是com。","bbs.0417.local。"],
+14:["域名三段分别藏在收藏夹、DNS记录、手机短信里。","收藏夹：bbs.____.local；DNS记录里有个四位数字；短信说后缀不是com。拼好直接在IE地址栏打开。","在IE地址栏输入 bbs.0417.local 打开即通过。"],
 15:["和手机备份一样：后缀会骗人，文件头不会。","论坛备份文件头是PK，对照我第一幕的表。","改成.zip恢复，得到论坛备份索引。"],
 16:["论坛首页的登录链接是坏的。备份索引里有旧入口。","旧入口路径、访客账号、口令都在索引里，口令与编号后四位相同。","visitor / 0417，在IE里打开论坛后登录。"],
 17:["看N-17的注册邮箱，再对手机通讯录。","邮箱尾号8821，是谁的手机号后四位？","账号注册在顾承业名下。"],
@@ -728,8 +735,8 @@ Object.assign(HINTS,{
 21:["把账号主人、设备主人、实际使用者分开填。","注册是顾承业，手机后来在林秀琴手里，3月用它的是赵德顺，7月登论坛的是档案室的人。","选完整的那项：三者不是同一个人。"],
 22:["短信在手机信息里，六条，日期被打乱了。","锚点：雇凶联系在前，梁广义反悔在中，顾承业号码的短信在最后。","按推理系统里的事件逻辑排，排完提交。"],
 23:["看那封署名顾承业的邮件的邮件头。","附件创建时间和邮件发送时间差了几天？","附件早十天，邮件是后来拼的。"],
-24:["登记表扫描件的创建、修改、访问时间分开看。","谁在你接手前一周动过它？","7月10日被修改，与回收站删除日期同一天。"],
-25:["通话清单和论坛私信一起看，谁连着谁。","许曼秋不直接联系周世昌，中间隔着一个人。","许→罗→周，梁只连周。"],
+24:["证据在 OLD_NETWORK 的《文件属性汇总.txt》里，打开收入证据。","登记表扫描件的创建、修改、访问时间分开看。谁在你接手前一周动过它？","7月10日被修改，与回收站删除日期同一天。"],
+25:["证据在 OLD_NETWORK 的《通话关系图.xls》里，打开收入证据。","许曼秋不直接联系周世昌，中间隔着一个人。","许→罗→周→梁，梁只连周。"],
 26:["去手机语音备忘录，听标注和背景音对不对得上。","鸡叫和饲料机声出现在哪里？","养鸡场，不是殡仪馆。"],
 27:["电脑事件和手机事件放同一条线，八个事件。","锚点两头：雇凶在前，短信在后。中间用日期排。","排完提交，错位会告诉你对了几格。"],
 28:["顾承业3月16日已死，短信是3月20日的。","死人不会发短信。手机在谁手里？","赵德顺用顾承业的手机发的。"],
@@ -776,7 +783,7 @@ personHTML=function(id){const p=PEOPLE.find(x=>x.id===id);
  </div></div></div>`};
 /* 新邮件 */
 MAILS.push(
-{id:"m5",from:"林若岚",img:"lin_rl",subj:"OLD_NETWORK：先恢复配置，再碰地址",date:"2010-07-16 22:05",unlock:12,body:`<p>桌面上多出的 OLD_NETWORK 不是系统文件夹，是有人提前整理好塞进来的。</p><p>顺序别反：<b>先恢复局域网参数，用 CMD 验证节点，再拼域名。</b>手机备忘录里那句警告是对的。</p><p>另外，论坛备份的后缀也是假的——老规矩，看文件头。</p><p>—— 林若岚</p>`},
+{id:"m5",from:"林若岚",img:"lin_rl",subj:"OLD_NETWORK：先恢复配置，再碰地址",date:"2010-07-16 22:05",unlock:12,body:`<p>桌面上多出的 OLD_NETWORK 不是系统文件夹，是有人提前整理好塞进来的。</p><p>顺序别反：<b>先恢复局域网参数，用 CMD 验证节点，再拼域名。</b>手机备忘录里那句警告是对的。</p><p>另外，论坛备份的后缀也是假的——老规矩，看文件头。</p><p>还有一件事：OLD_NETWORK 里有两份<b>汇总文件</b>——<b>《文件属性汇总.txt》</b>和<b>《通话关系图.xls》</b>，现在还打不开。查到第四幕（文件时间、通话关系那两道题）时，记得回来翻这两份，证据都在里面，点「收入证据」存进证据板再提交。</p><p>—— 林若岚</p>`},
 {id:"m6",from:"顾承业",img:"gu",subj:"鸡场的事，别再查了",date:"2010-03-21 09:14",unlock:22,body:`<p>鸡场的事别再查了。我走了，别找。</p><div class="doc" style="margin-top:10px"><b>邮件头（林若岚标注）</b><br>发送：2010-03-21 09:14<br>附件：鸡场照片.jpg，创建于 <b>2010-03-11 16:40</b><br>发信IP：县城南宿舍区网段</div><p class="muted">附件比邮件早十天。发信的人，手里有顾承业的旧照片。</p>`},
 {id:"m7",from:"陈启明",img:"chen",subj:"请不要直接提交你现在的结论",date:"2010-07-17 08:30",unlock:37,body:`<p>请不要直接提交你现在的调查结论。</p><p>档案校验报告刚出来：你引用的几份关键资料存在来源问题。真实记录、错误记录和被错误解释的记录，被混在了一起。</p><p>提交前，把每份证据的可信度分清楚，证明你为什么相信它。还有——我转发的档案，附件创建于7月10日晚，比我收到这批档案还早一周。这件事，我也是刚发现。</p><p>—— 陈启明</p><button class="evbtn" data-xact="hidden" data-id="hidden6">＋ 核对附件创建时间</button>`});
 const _mailList=mailList,_mailView=mailView;
@@ -868,7 +875,7 @@ ending=function(){S.ended=true;updateGadget();
 const PUZZLES=[
 {id:"p06",n:6,act:2,stage:12,title:"网络参数恢复",type:"special",desc:"电脑配置残缺，手机里有另一半。恢复虚构局域网参数：IP、掩码、网关、DNS。先看 OLD_NETWORK 里的文件和手机备忘录。"},
 {id:"p07",n:7,act:2,stage:13,title:"节点验证",type:"special",app:"cmd",desc:"不能直接进论坛。打开 CMD，依次 ping 通网关、DNS、论坛服务器，验证节点关系。"},
-{id:"p08",n:8,act:2,stage:14,title:"隐藏域名",type:"special",desc:"收藏夹、DNS记录、手机短信三处拼出论坛域名。"},
+{id:"p08",n:8,act:2,stage:14,title:"隐藏域名",type:"special",app:"ie",desc:"收藏夹、DNS记录、手机短信三处拼出论坛域名。拼好后直接在 IE 地址栏输入打开——打开即通过，不用再回推理系统验证。"},
 {id:"p09",n:9,act:2,stage:15,title:"损坏文件恢复",type:"choice",desc:"论坛备份.dat 的文件头是 50 4B（PK）。它真实的格式是？",need:[],options:[["jpg","改名为 论坛备份.jpg"],["zip","改名为 论坛备份.zip"],["db","改名为 论坛备份.db"],["pdf","改名为 论坛备份.pdf"]],correct:"zip",explain:"PK 是 ZIP 文件头。恢复出论坛备份索引：旧登录入口和访客账号都在里面。"},
 {id:"p10",n:10,act:2,stage:16,title:"论坛入口",type:"special",app:"ie",desc:"论坛首页登录链接已坏。用备份索引里的旧入口和访客账号，在 IE 里打开域名并登录。"},
 {id:"p11",n:11,act:3,stage:17,title:"账号来源",type:"choice",desc:"N-17 注册邮箱 gu***@163.com，尾号8821。对照手机通讯录，这个账号注册在谁名下？",need:["guemail"],options:[["shen","沈怀山"],["gu","顾承业"],["zhao","赵德顺"],["zhou","周敬川"]],correct:"gu",explain:"账号注册在顾承业名下。但注册人、使用者，未必是同一个人。"},
@@ -880,8 +887,8 @@ const PUZZLES=[
  items:[["s4","梁广义：「我不干了，别再找我」"],["s1","许曼秋→罗建民：「钱备好了」"],["s6","顾承业号码→许曼秋：「曼秋，别找了」"],["s3","周世昌→梁广义：「明晚老地方」"],["s2","罗建民→周世昌：「人找到了，价钱照旧」"],["s5","未知号码→沈怀山：「小心东门」"]],
  order:["s1","s2","s3","s4","s5","s6"],explain:"雇凶→牵线→约人→反悔→警告→假短信。最后一条，发送者已经死了。"},
 {id:"p17",n:17,act:4,stage:23,title:"邮件时间",type:"choice",desc:"署名顾承业的邮件3月21日发出，附件创建于3月11日。这说明什么？",need:["mailheader"],options:[["normal","正常，附件本来就可以早于邮件"],["拼凑","发信人手里有顾承业的旧照片，邮件是后来拼凑发送的"],["delay","邮件服务器延迟了十天"],["wrong","附件时间被系统写错了"]],correct:"拼凑",explain:"附件早十天、发信IP在宿舍区——这封邮件不是顾承业发的。"},
-{id:"p18",n:18,act:4,stage:24,title:"文件时间",type:"choice",desc:"登记表扫描件：创建3月17日、修改7月10日、访问7月15日23:12。关键结论是？",need:["filetime"],options:[["none","文件从未被动过"],["moved","有人在你接手前一周修改过它，与回收站删页同一天"],["auto","系统自动修改"],["chen","陈启明创建了这份文件"]],correct:"moved",explain:"7月10日有人整理过档案。整理的人，也留了门。"},
-{id:"p19",n:19,act:4,stage:25,title:"通话关系",type:"choice",desc:"根据通话密度，哪条关系链成立？",need:["callgraph"],options:[["a","许曼秋直接指挥周世昌"],["b","许曼秋→罗建民→周世昌→梁广义，梁从不直接联系罗建民"],["c","梁广义是雇凶中间人"],["d","赵德顺与所有人无关"]],correct:"b",explain:"罗建民是中间人，梁广义在链条末端。"},
+{id:"p18",n:18,act:4,stage:24,title:"文件时间",type:"choice",desc:"登记表扫描件：创建3月17日、修改7月10日、访问7月15日23:12。关键结论是？（证据在 OLD_NETWORK《文件属性汇总.txt》里，打开后点「收入证据」）",need:["filetime"],options:[["none","文件从未被动过"],["moved","有人在你接手前一周修改过它，与回收站删页同一天"],["auto","系统自动修改"],["chen","陈启明创建了这份文件"]],correct:"moved",explain:"7月10日有人整理过档案。整理的人，也留了门。"},
+{id:"p19",n:19,act:4,stage:25,title:"通话关系",type:"choice",desc:"根据通话密度，哪条关系链成立？（证据在 OLD_NETWORK《通话关系图.xls》里，打开后点「收入证据」）",need:["callgraph"],options:[["a","许曼秋直接指挥周世昌"],["b","许曼秋→罗建民→周世昌→梁广义，梁从不直接联系罗建民"],["c","梁广义是雇凶中间人"],["d","赵德顺与所有人无关"]],correct:"b",explain:"罗建民是中间人，梁广义在链条末端。"},
 {id:"p20",n:20,act:4,stage:26,title:"语音环境",type:"choice",desc:"语音备忘录标注地点是殡仪馆，背景里有鸡叫和饲料机声。真实录音地点是？",need:["voice"],options:[["morgue","殡仪馆"],["chicken","养鸡场"],["dorm","务工宿舍"],["shop","殡葬店"]],correct:"chicken",explain:"标注在撒谎，环境音不会。3月16日晚，有人在鸡场录过音。"},
 {id:"p21",n:21,act:4,stage:27,title:"双设备时间线",type:"order",desc:"电脑与手机的八个事件放同一条线，按真实先后依次点击。",
  items:[["e5","河岸发现无名尸（电脑档案）"],["e2","梁广义反悔短信（手机）"],["e8","顾承业号码发短信（手机）"],["e1","许曼秋备钱雇凶（手机）"],["e6","死亡证明开具（电脑）"],["e3","梁广义未回宿舍（电脑）"],["e7","双遗体同号登记（电脑）"],["e4","赵德顺深夜来电（手机）"]],
@@ -958,8 +965,7 @@ function puzzleBody(p){
   <div><label>DNS</label><select class="txt" id="cfgDns"><option value="">—</option><option>192.168.7.1</option><option>192.168.7.53</option><option>8.8.8.8</option></select></div></div>
   <button class="winbtn" data-xact="openAppX" data-id="oldnet">打开 OLD_NETWORK 文件夹</button>
   <button class="winbtn" data-xact="cfgSubmit">恢复配置</button><div class="feedback" id="fb-p06"></div>`;
- if(p.id==="p08")return `<input class="txt" id="domainInput" placeholder="例：bbs.____.local">
-  <button class="winbtn" data-xact="domainSubmit" style="margin-top:8px">验证域名</button><div class="feedback" id="fb-p08"></div>`;
+ if(p.id==="p08")return `<button class="winbtn" data-xact="openAppX" data-id="ie">打开 Internet Explorer，在地址栏输入域名 →</button><div class="feedback" id="fb-p08"></div>`;
  if(p.id==="p35")return reportFormHTML();
  return `<button class="winbtn" data-xact="openAppX" data-id="${p.app}">打开${{cmd:"CMD命令行",ie:"Internet Explorer",maillab:"邮件实验室"}[p.app]} →</button><div class="feedback" id="fb-${p.id}"></div>`}
 const REPORT_FIELDS=[
@@ -1168,7 +1174,11 @@ document.addEventListener("click",e=>{
   else fb("fb-p08",false,"域名不对。收藏夹给首尾，DNS记录给中间四位，短信说后缀不是com。")}
  if(act==="cmdSend"){const i=$("#cmdInput");if(i){runCmd(i.value);i.value="";i.focus()}}
  if(act==="ieGo"){const v=($("#ieAddr").value||"").trim().toLowerCase();
-  if(v.includes("bbs.0417.local")){S.forumPage=(S.netOk&&S.pinged.size>=3)?(S.forumIn?"posts":"forumHome"):"error"}
+  if(v.includes("bbs.0417.local")){
+   if(S.netOk&&S.pinged.size>=3){
+    if(!S.solved.has("p08")&&S.stage>=14){addEvidence("domain");solvePuzzle("p08","<b>域名成立</b><br>bbs.0417.local 已在 IE 打开。先恢复论坛备份，再进论坛。")}
+    S.forumPage=S.forumIn?"posts":"forumHome"}
+   else S.forumPage="error"}
   else if(v.includes("archive.local"))S.forumPage="search";
   else S.forumPage="error";
   setBody("ie",ieHTML())}
@@ -1664,7 +1674,7 @@ function openControl(cat){
  openWin("control","控制面板","⚙",`<div class="pad">${cpDetail(cat||"home")}</div>`,700,560)}
 function openHelp(){
  openWin("help","Windows 帮助和支持","?",`<div class="pad"><h2>帮助和支持</h2>
- <h3>怎么调查</h3><p>双击桌面图标打开程序（手机上单击）。电脑与手机缺一不可：有些线索在 Foxmail 和档案里，有些在手机短信、相册和备忘录里。关键信息用「收入证据」存进证据板，推理提交时要用。</p>
+ <h3>怎么调查</h3><p>单击桌面图标打开程序。电脑与手机缺一不可：有些线索在 Foxmail 和档案里，有些在手机短信、相册和备忘录里。关键信息用「收入证据」存进证据板，推理提交时要用。</p>
  <h3>卡关怎么办</h3><p>在手机短信里问林若岚「提示」，连问三次，提示会从方向逐级具体到地址和拼法。</p>
  <h3>保存进度</h3><p>第二幕起桌面有「存档码」，导出复制保存；下次在 IE 登录页粘贴导入即可继续。</p>
  <h3>开始菜单</h3><p>点任务栏左下角的 Windows 按钮：常用程序、文档、图片、控制面板都在里面，底部可以搜索，右下角关机、重启、注销、锁定、睡眠。</p>

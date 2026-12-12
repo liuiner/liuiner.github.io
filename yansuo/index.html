@@ -1608,9 +1608,9 @@ document.addEventListener("keydown",e=>{
 #shutdownBtn:hover{filter:brightness(1.12)}
 #powerArrow{background:linear-gradient(#f0b26a,#dd8434 48%,#c96f22 52%,#e89a4e);border:1px solid #9a5518;border-radius:0 5px 5px 0;color:#fff;padding:8px 10px;font-size:12px;min-height:38px}
 #powerArrow:hover{filter:brightness(1.12)}
-#powerMenu{position:absolute;right:0;bottom:46px;width:168px;display:none;background:linear-gradient(#fdfdfd,#e8f1f7);border:1px solid #7d9db2;border-radius:7px;box-shadow:0 14px 36px #000a;padding:5px;z-index:5}
+#powerMenu{position:absolute;right:0;bottom:46px;width:198px;display:none;background:linear-gradient(#fdfdfd,#e8f1f7);border:1px solid #7d9db2;border-radius:7px;box-shadow:0 14px 36px #000a;padding:5px;z-index:5}
 #powerMenu.open{display:block}
-#powerMenu button{display:flex;gap:9px;align-items:center;width:100%;text-align:left;background:none;border:1px solid transparent;border-radius:5px;padding:9px 11px;color:#17303f;font-size:13.5px;min-height:40px}
+#powerMenu button{display:flex;gap:9px;align-items:center;width:100%;text-align:left;background:none;border:1px solid transparent;border-radius:5px;padding:9px 11px;color:#17303f;font-size:13.5px;min-height:40px;white-space:nowrap}
 #powerMenu button:hover{background:linear-gradient(#eaf5fd,#cfe8f8);border-color:#8fc0e0}
 #powerScreen{position:fixed;inset:0;right:330px;z-index:125;display:none;color:#fff;text-align:center}
 #powerScreen.show{display:block}
@@ -1627,6 +1627,31 @@ document.addEventListener("keydown",e=>{
 #powerOnBtn:hover{filter:brightness(1.3)}
 .pw-lockav{width:118px;height:118px;object-fit:cover;border-radius:12px;border:3px solid rgba(255,255,255,.85);box-shadow:0 14px 40px #000a}
 #unlockBtn{background:linear-gradient(#fdfdfd,#cfe2ef 48%,#a9c8dc 52%,#e6f2fa);border:1px solid #5b7d94;border-radius:6px;padding:11px 42px;font-size:16px;color:#123;box-shadow:0 8px 24px #0007}
+#powerMenu .pw-note{margin-left:auto;font-size:11.5px;color:#8a6d1a;background:#fdf3d0;border:1px solid #e3cf8a;border-radius:8px;padding:1px 7px;white-space:nowrap}
+#powerConfirm{position:fixed;inset:0;z-index:160;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(6,18,30,.5);backdrop-filter:blur(3px)}
+#powerConfirm.open{display:flex}
+.pc-card{width:min(470px,100%);max-height:calc(100dvh - 36px);overflow-y:auto;border-radius:10px 10px 7px 7px;border:1px solid rgba(255,255,255,.6);background:rgba(215,233,244,.92);box-shadow:0 22px 60px #000c;backdrop-filter:blur(14px)}
+.pc-bar{display:flex;align-items:center;gap:8px;padding:8px 8px 8px 13px;color:#0d2c42;font-size:13.5px}
+.pc-bar span:nth-child(2){flex:1;text-align:left}
+#pcClose{width:44px;height:24px;border:1px solid #a34a30;background:linear-gradient(#f3b09a,#d96a4a);color:#fff;border-radius:3px;font-size:12px}
+.pc-body{background:#f4f8fb;margin:0 6px 6px;border:1px solid #9db8c8;border-radius:3px;padding:18px;text-align:left}
+.pc-main{display:flex;gap:14px;align-items:flex-start}
+.pc-badge{flex:none;width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:23px;color:#fff;background:radial-gradient(circle at 35% 30%,#f9c784,#d97a26 70%);border:1px solid #9a5518;box-shadow:0 4px 12px #0005}
+.pc-badge.danger{background:radial-gradient(circle at 35% 30%,#f3b09a,#c0392b 72%);border-color:#8e2f23}
+.pc-main h2{margin:2px 0 8px;font-size:18px;line-height:1.45;color:#123}
+.pc-main p{margin:0;font-size:14px;line-height:1.75;color:#33475a}
+.pc-meta{margin-top:10px!important;padding:9px 11px;background:#e8f1f7;border:1px solid #c4d3de;border-radius:5px;font-size:12.5px!important;color:#466274!important}
+.pc-actions{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;margin-top:18px}
+.pc-actions .winbtn{min-height:42px;padding:9px 18px;font-size:14.5px}
+.pc-primary{font-weight:700}
+.pc-primary.danger{background:linear-gradient(#fdf0ec,#f5c6b8 48%,#e8a08c 52%,#fbe4dc);border-color:#a34a30;color:#7c2d1c}
+.pw-save{width:min(540px,calc(100% - 8px));text-align:left;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.28);border-radius:10px;padding:14px 16px;box-sizing:border-box}
+.pw-save label{display:block;font-size:13px;color:#cfe6f4;margin-bottom:7px;line-height:1.6}
+.pw-save textarea{width:100%;box-sizing:border-box;padding:9px 10px;border-radius:5px;border:1px solid #4a6a80;background:#0a141e;color:#d8ecfa;font-size:12px;line-height:1.55;resize:vertical}
+.pw-save-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:10px}
+#copySaveBtn{min-height:40px;padding:8px 18px}
+#copySaveFb{font-size:13px;color:#a8e063}
+@media(max-width:520px){.pc-main{gap:11px}.pc-badge{width:40px;height:40px;font-size:20px}.pc-actions .winbtn{flex:1}}
 .cp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(196px,1fr));gap:10px}
 .cp-cat{display:flex;gap:11px;text-align:left;background:#fff;border:1px solid #c4d3de;border-radius:7px;padding:13px;color:#17303f;align-items:flex-start}
 .cp-cat:hover{border-color:#2b6ea3;background:#eef6fc}
@@ -1676,11 +1701,11 @@ document.addEventListener("keydown",e=>{
  <div class="sm-foot">
   <label class="sm-search"><span>⌕</span><input id="smSearch" type="text" placeholder="搜索程序和文件" autocomplete="off" aria-label="搜索程序和文件"></label>
   <div class="sm-power">
-   <button id="shutdownBtn" data-pw="shutdown" title="关机">⏻ 关机</button>
+   <button id="shutdownBtn" data-pw="shutdown" title="关机：退出游戏并保存当前进度">⏻ 关机</button>
    <button id="powerArrow" title="更多电源选项" aria-haspopup="true" aria-expanded="false">▶</button>
   </div>
   <div id="powerMenu" role="menu" aria-label="电源选项">
-   <button data-pw="restart">↻ 重新启动</button>
+   <button data-pw="restart" title="重新启动：重置当前进度">↻ 重新启动<span class="pw-note">重置进度</span></button>
    <button data-pw="logoff">⇥ 注销</button>
    <button data-pw="lock">🔒 锁定</button>
    <button data-pw="sleep">☾ 睡眠</button>
@@ -1688,6 +1713,18 @@ document.addEventListener("keydown",e=>{
  </div>
 </div>
 <div id="powerScreen" aria-live="polite"><div id="powerInner"></div></div>
+<div id="powerConfirm" role="dialog" aria-modal="true" aria-labelledby="pcHead" aria-describedby="pcMsg">
+ <div class="pc-card">
+  <div class="pc-bar"><span id="pcIcon" aria-hidden="true">⏻</span><span id="pcTitle">关机</span><button id="pcClose" aria-label="取消">✕</button></div>
+  <div class="pc-body">
+   <div class="pc-main">
+    <div class="pc-badge" id="pcBadge" aria-hidden="true">⏻</div>
+    <div><h2 id="pcHead"></h2><p id="pcMsg"></p><p class="pc-meta" id="pcMeta"></p></div>
+   </div>
+   <div class="pc-actions"><button class="winbtn" id="pcCancel">取消</button><button class="winbtn pc-primary" id="pcOk"></button></div>
+  </div>
+ </div>
+</div>
 <script>
 /* ===== Win7 开始菜单 / 电源 / 控制面板 ===== */
 (function(){
@@ -1798,8 +1835,8 @@ function openHelp(){
  openWin("help","Windows 帮助和支持","?",`<div class="pad"><h2>帮助和支持</h2>
  <h3>怎么调查</h3><p>单击桌面图标打开程序。电脑与手机缺一不可：有些线索在 Foxmail 和档案里，有些在手机短信、相册和备忘录里。关键信息用「收入证据」存进证据板，推理提交时要用。</p>
  <h3>卡关怎么办</h3><p>在手机短信里问林若岚「提示」，连问三次，提示会从方向逐级具体到地址和拼法。</p>
- <h3>保存进度</h3><p>第二幕起桌面有「存档码」，导出复制保存；下次在 IE 登录页粘贴导入即可继续。</p>
- <h3>开始菜单</h3><p>点任务栏左下角的 Windows 按钮：常用程序、文档、图片、控制面板都在里面，底部可以搜索，右下角关机、重启、注销、锁定、睡眠。</p>
+ <h3>保存进度</h3><p>点开始菜单右下角「关机」，确认后退出游戏并生成存档码，复制保存；下次打开游戏，在 IE 登录页粘贴导入即可从当前进度继续。第二幕起桌面也有「存档码」，可随时导出。</p>
+ <h3>开始菜单</h3><p>点任务栏左下角的 Windows 按钮：常用程序、文档、图片、控制面板都在里面，底部可以搜索。右下角「关机」是退出游戏并保存进度，「重新启动」会重置全部进度，两者都会先弹出确认提示；另外还有注销、锁定、睡眠。</p>
  <p class="muted">本作人物、机构、通信记录均为虚构。</p></div>`,620,540)}
 function openDocs(){
  const items=S.zip
@@ -1852,6 +1889,37 @@ document.addEventListener("click",e=>{
  const pw=e.target.closest("[data-pw]");
  if(pw){closeMenu();powerAction(pw.dataset.pw)}
 });
+/* ---- 关机（退出并保存）/ 重新启动（重置进度）确认提示 ---- */
+const confirmBox=$("#powerConfirm"),pcOk=$("#pcOk"),pcCancel=$("#pcCancel");
+let pendingPower=null;
+function progressMeta(){
+ return "当前进度："+ACTNAMES[actOf(Math.max(S.stage,1))]+" · 核心谜题 "+coreCount()+"/35 · 证据 "+S.evidence.size+"/"+Object.keys(EVIDENCE).length+" · 隐藏档案 "+S.hidden.size+"/6"}
+function askPower(kind){
+ if(powerBusy)return;
+ pendingPower=kind;
+ const shutdown=kind==="shutdown";
+ $("#pcIcon").textContent=shutdown?"⏻":"↻";
+ const badge=$("#pcBadge");badge.textContent=shutdown?"⏻":"↻";badge.classList.toggle("danger",!shutdown);
+ $("#pcTitle").textContent=shutdown?"关机":"重新启动";
+ $("#pcHead").textContent=shutdown?"退出游戏，并保存当前进度？":"重新启动，并重置当前进度？";
+ $("#pcMsg").textContent=shutdown
+  ?"确认后电脑将关机退出，并生成一份存档码。请复制保存存档码，下次打开游戏后在 IE 登录页粘贴导入，即可从当前进度继续。"
+  :"重新启动会清空当前全部进度：已解谜题、证据、隐藏档案、调查笔记和调查报告都会重置，且无法恢复。想保留进度，请先取消，再用「关机」退出保存。";
+ $("#pcMeta").textContent=progressMeta();
+ pcOk.textContent=shutdown?"退出并保存":"重置并重新启动";
+ pcOk.classList.toggle("danger",!shutdown);
+ document.body.classList.add("overlay-open");
+ confirmBox.classList.add("open");
+ setTimeout(()=>pcCancel.focus(),30)}
+function closeConfirm(){
+ pendingPower=null;confirmBox.classList.remove("open");
+ if(!pScreen.classList.contains("show"))document.body.classList.remove("overlay-open")}
+pcCancel.onclick=()=>{closeConfirm();orb.focus()};
+$("#pcClose").onclick=()=>{closeConfirm();orb.focus()};
+confirmBox.addEventListener("click",e=>{if(e.target===confirmBox){closeConfirm();orb.focus()}});
+document.addEventListener("keydown",e=>{
+ if(e.key==="Escape"&&confirmBox.classList.contains("open")){closeConfirm();orb.focus()}});
+pcOk.onclick=()=>{const kind=pendingPower;closeConfirm();if(kind)executePower(kind)};
 /* ---- 电源：关机 / 重启 / 注销 / 锁定 / 睡眠 ---- */
 function showPower(html,state){
  document.body.classList.add("overlay-open");
@@ -1873,19 +1941,33 @@ function bootSequence(){
   },2000);
  },650)}
 function powerAction(kind){
+ if(powerBusy)return;
+ if(kind==="shutdown"||kind==="restart"){askPower(kind);return}
+ executePower(kind)}
+function executePower(kind){
  if(powerBusy)return;powerBusy=true;
  if(kind==="shutdown"){
-  showPower(auroraHTML("正在关机…","请勿关闭电源"),"off");
+  const code=exportSave();
+  showPower(auroraHTML("正在退出游戏…","正在保存当前进度"),"off");
   setTimeout(()=>{
-   showPower(`<div class="pw-black">
+   showPower(`<div class="pw-black" style="overflow-y:auto;padding:24px 14px;box-sizing:border-box">
     <button id="powerOnBtn" title="开机" aria-label="开机">⏻</button>
-    <div class="pw-sub">电脑已关机 · 点电源键开机</div>
+    <div class="pw-msg" style="font-size:18px">已退出游戏 · 进度已保存为存档码</div>
+    <div class="pw-save"><label for="shutdownSaveCode">存档码（请复制保存，下次打开游戏后在 IE 登录页粘贴导入，即可继续）</label>
+    <textarea id="shutdownSaveCode" rows="4" readonly>${code}</textarea>
+    <div class="pw-save-actions"><button class="winbtn" id="copySaveBtn">复制存档码</button><span id="copySaveFb" aria-live="polite"></span></div></div>
+    <div class="pw-sub">点电源键可回到桌面，继续本次调查。</div>
     <div class="pw-sub" style="opacity:.55">手机在右边，还亮着。</div></div>`,"off");
    $("#powerOnBtn").onclick=()=>bootSequence();
+   $("#copySaveBtn").onclick=async()=>{
+    const ta=$("#shutdownSaveCode"),fbEl=$("#copySaveFb");ta.focus();ta.select();
+    try{await navigator.clipboard.writeText(ta.value);fbEl.textContent="已复制 ✓"}
+    catch(err){let ok=false;try{ok=document.execCommand("copy")}catch(e2){}
+     fbEl.textContent=ok?"已复制 ✓":"已全选，请手动复制"}};
   },1700)}
  else if(kind==="restart"){
-  showPower(auroraHTML("正在重新启动…"),"boot");
-  setTimeout(()=>bootSequence(),1500)}
+  showPower(auroraHTML("正在重新启动…","正在重置当前进度"),"boot");
+  setTimeout(()=>location.reload(),1600)}
  else if(kind==="logoff"){
   showPower(auroraHTML("正在注销…"),"off");
   setTimeout(()=>{

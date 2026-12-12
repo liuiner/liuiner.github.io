@@ -123,8 +123,14 @@ input.txt,textarea.txt{width:100%;padding:9px 11px;border:1px solid #a9c0cf;bord
 .pphotos button{border:none;padding:0;background:none}.pphotos img{width:100%;height:82px;object-fit:cover}
 .note{background:repeating-linear-gradient(#fffbe8 0 27px,#e8dfae 27px 28px);min-height:100%;padding:14px 16px;font-size:14.5px;line-height:28px;color:#333}
 #phoneToggle{display:none}
-#ending{position:absolute;inset:0;z-index:100;background:rgba(4,8,12,.95);display:none;align-items:center;justify-content:center;padding:22px;color:#e8e2d2;overflow-y:auto}
-#ending .card{max-width:620px;text-align:center;line-height:1.9}
+#ending{position:absolute;inset:0;z-index:100;background:rgba(4,8,12,.95);display:none;align-items:flex-start;justify-content:center;padding:22px;color:#e8e2d2;overflow-y:auto}
+#ending .card{max-width:780px;width:100%;margin:auto;text-align:center;line-height:1.9}
+#ending .truth{text-align:left;margin:26px auto;max-width:720px;font-size:14.5px;line-height:1.85}
+#ending .truth h3{color:#ffd98a;letter-spacing:.12em;margin:24px 0 8px;font-size:16px}
+#ending .ttable{width:100%;border-collapse:collapse;margin:8px 0 14px;font-size:13.5px}
+#ending .ttable th,#ending .ttable td{border:1px solid #3a4a55;padding:7px 9px;vertical-align:top;text-align:left}
+#ending .ttable th{background:#16222e;color:#cfe6f4;white-space:nowrap}
+@media(max-width:560px){#ending{padding:14px 10px}#ending .ttable th{white-space:normal}}
 #ending h2{letter-spacing:.3em;font-size:28px;color:#fff}
 #ending .sms{background:#1c2a1c;border:1px solid #4a6a4a;border-radius:14px;padding:13px 18px;margin:18px auto;max-width:440px;text-align:left}
 .cmd{background:#0c0c0c;color:#c8f0c8;font-family:Consolas,"Courier New",monospace;font-size:13.5px;line-height:1.65;padding:14px 16px;min-height:340px;white-space:pre-wrap;word-break:break-all}
@@ -686,7 +692,7 @@ $("#orb").onclick=()=>toast("<b>开始菜单</b><br>档案委托、Foxmail、证
 renderPhone();updateGadget();
 </script><script>
 /* ===== 第二至六幕扩展 ===== */
-Object.assign(S,{hidden:new Set(),seq:{},cmdLog:[],pinged:new Set(),netOk:false,forumIn:false,forumPage:"home",cred:false,act2:false,reportScore:null,notes:S.notes||""});
+Object.assign(S,{hidden:new Set(),seq:{},cmdLog:[],pinged:new Set(),netOk:false,forumIn:false,forumPage:"home",cred:false,act2:false,reportScore:null,reportAnswers:[],reportText:"",notes:S.notes||""});
 Object.assign(EVIDENCE,{
 netcfg:{t:"局域网参数",d:"网段192.168.7.x；本机尾数17；网关.1；DNS .53。旧配置里的192.168.1.x是作废的。"},
 nodes:{t:"节点清单",d:"论坛服务器192.168.7.99。清单里还有一个不在公开列表中的节点.17。"},
@@ -846,7 +852,7 @@ fileDoc:{t:"文件属性汇总",h:`<div class="doc"><h3>登记表扫描件属性
 <tr><td>修改</td><td>2010-07-10 21:05</td></tr><tr><td>访问</td><td>2010-07-15 23:12</td></tr></table>
 <p>7月10日修改，同日回收站出现被删登记页。7月15日23:12，正是未知号码短信的时间。</p></div>${evBtn("filetime")}`}});
 function addHidden(id){if(S.hidden.has(id))return;S.hidden.add(id);addEvidence(id);
- toast("<b>隐藏档案 "+S.hidden.size+" / 6</b><br>"+EVIDENCE[id].t);updateGadget()}
+ toast("<b>隐藏档案 "+S.hidden.size+" / 6</b><br>"+EVIDENCE[id].t+(S.solved.has("p35")&&S.hidden.size>=5?"<br>已集齐5份以上：回推理系统谜题35重新提交报告，可重判隐藏结局。":""));updateGadget()}
 /* gadget */
 const CORE1=["number","photo","identity","contra","chain"];
 const CORE_NEW=["p06","p07","p08","p09","p10","p11","p12","p13","p14","p15","p16","p17","p18","p19","p20","p21","p22","p23","p24","p25","p26","p27","p28","p29","p30","p31","p32","p33","p34","p35"];
@@ -930,7 +936,7 @@ function solvePuzzle(id,msg){const p=PUZZLES.find(x=>x.id===id);if(!p||S.solved.
  if(id==="p30")toast("<b>真实档案已解锁</b><br>去人物档案，看每个人的第三层。");
  if(openWins.reasoning){setBody("reasoning",reasoningHTML());scrollToCurrentPuzzle()}
  updateGadget()}
-function scrollToCurrentPuzzle(){setTimeout(()=>{const p=PUZZLES.find(x=>x.stage===S.stage);
+function scrollToCurrentPuzzle(){setTimeout(()=>{const p=PUZZLES.find(x=>x.stage===S.stage)||(S.stage>=42?PUZZLES.find(x=>x.id==="p35"):null);
  const el=p&&document.getElementById("card-"+p.id);
  if(el)el.scrollIntoView({block:"start"})},60)}
 function reasoningHTML(){
@@ -940,7 +946,8 @@ function reasoningHTML(){
   PUZZLES.filter(p=>p.act===act).forEach(p=>{
    const done=S.solved.has(p.id),open=S.stage>=p.stage;
    h+=`<div class="puz ${done?"done":open?"":"locked"}" id="card-${p.id}"><h3><span class="tag">谜题${p.n}</span>${p.title} ${done?"✓":""}</h3>`;
-   if(done)h+=`<p>${p.explain||"已完成。"}</p>`;
+   if(done){h+=`<p>${p.explain||"已完成。"}</p>`;
+    if(p.id==="p35")h+=`<p class="muted">报告已提交过（完整度 ${S.reportScore==null?"—":S.reportScore}/9 · 隐藏档案 ${S.hidden.size}/6）。补集隐藏档案或修正结论后，可在下方修改并重新提交，结局按最新报告与隐藏档案数重新判定。</p>`+reportFormHTML()}
    else if(!open)h+=`<p class="muted">🔒 完成上一道谜题后解锁。</p>`;
    else{h+=`<p>${p.desc}</p>`+puzzleBody(p)}
    h+=`</div>`})}
@@ -979,30 +986,110 @@ const REPORT_FIELDS=[
 ["N-17的真实情况","mixed",[["gu","顾承业本人使用"],["mixed","注册为顾承业，3月赵德顺使用，7月档案室的人登录留痕"],["lin","林秀琴使用"]]],
 ["仍不确定的部分","uncertain",[["none","全部确定，无不确定性"],["uncertain","罗建民收到的具体金额、许曼秋是否知晓顾承业已死，仍无法独立证明"],["all","什么都无法确定"]]]];
 function reportFormHTML(){
- return REPORT_FIELDS.map(([label],i)=>`<label style="display:block;font-size:13.5px">${label}</label><select class="txt" id="rep-${i}"><option value="">— 请选择 —</option>${REPORT_FIELDS[i][2].map(([v,t])=>`<option value="${v}">${t}</option>`).join("")}</select>`).join("")+
+ const ans=S.reportAnswers||[];
+ return REPORT_FIELDS.map(([label],i)=>`<label style="display:block;font-size:13.5px">${label}</label><select class="txt" id="rep-${i}"><option value="">— 请选择 —</option>${REPORT_FIELDS[i][2].map(([v,t])=>`<option value="${v}"${ans[i]===v?" selected":""}>${t}</option>`).join("")}</select>`).join("")+
  `<label style="display:block;font-size:13.5px">报告正文（发生了什么、证据来自哪里、为什么其他解释不成立，至少30字）</label>
- <textarea class="txt" id="repText" rows="5" placeholder="例：河岸遗体体征四项指向梁广义，打火机是被放进衣袋的；火化炉日志证明…"></textarea>
- <p class="muted">隐藏档案 ${S.hidden.size}/6。集齐5份以上隐藏档案且报告完整，才能打开隐藏结局。提交后可返回继续调查、重新提交。</p>
- <button class="winbtn" data-xact="reportSubmit" style="margin-top:8px;font-size:15px">提交完整调查报告</button><div class="feedback" id="fb-p35"></div>`}
-function showEnding(score){
+ <textarea class="txt" id="repText" rows="5" placeholder="例：河岸遗体体征四项指向梁广义，打火机是被放进衣袋的；火化炉日志证明…">${(S.reportText||"").replace(/&/g,"&amp;").replace(/</g,"&lt;")}</textarea>
+ <p class="muted">隐藏档案 ${S.hidden.size}/6。集齐5份以上隐藏档案且报告完整，才能打开隐藏结局。报告可反复修改、重新提交：先交完整真相、再补集隐藏档案，回来重交即可重判隐藏结局。</p>
+ <button class="winbtn" data-xact="reportSubmit" style="margin-top:8px;font-size:15px">${S.reportScore==null?"提交完整调查报告":"重新提交完整调查报告"}</button><div class="feedback" id="fb-p35"></div>`}
+const REPORT_CONTRA=[
+"尸检四项体征（168cm/40码/O型/左臂旧骨折）与梁广义逐项吻合，与顾承业（175cm/43码/B型）全对不上——河岸遗体不可能是顾承业，衣袋里的打火机是被放进去的。",
+"3月17日沈记殡葬店送交的第二具无名男尸与河岸遗体同号登记，火化日志记为0417-B；顾承业3月16日死于鸡场，第二具遗体正是他本人。",
+"通话链许曼秋→罗建民→周世昌→梁广义，梁广义反悔后约他见面、并在3月14日晚动手的是周世昌；沈怀山是雇凶目标，不是杀梁的人。",
+"备忘录与语音环境音证明3月16日晚沈怀山与赵德顺一起去过鸡场，顾承业当晚死在那里；许曼秋此后收到的短信并非顾承业本人所发。",
+"通话密度（许→罗14次、罗→周11次、周→梁9次、顾→罗6次，许从不直接联系周）证明是许曼秋与顾承业出钱、罗建民牵线、周世昌与梁广义接活的链条，不是任何一人单独策划。",
+"登记表上刘师傅的签字与沈怀山笔记本笔迹走势一致、与刘师傅本人样本不一致，且火化日期被提前改写、经办人当天休假——不是录入错误，是沈怀山造假。",
+"顾承业3月16日已死，3月20日的短信只能由拿走他手机的赵德顺冒充发出；3月19日23:47赵德顺拨打该号码，是在确认手机仍在自己控制中。",
+"N-17注册邮箱尾号8821对应顾承业，但3月登录来自县城南（赵德顺使用）、7月登录来自档案室网段（周敬川留痕），凭证只对应一次7月会话——注册人、设备主人、使用者不是同一个人，林秀琴只是4月后接手旧手机的无辜者。",
+"罗建民收到的具体金额、许曼秋是否知晓顾承业已死，现有证据无法独立证明；报告必须保留不确定性，不能写成全部确定。"];
+function truthSectionsHTML(){
+ return `<div class="truth">
+ <h3>完整真相复盘</h3>
+ <p>这不是一起命案，是<b>两起命案被一份档案装在了一起</b>。第一案：有人雇凶杀沈怀山，接活的梁广义反悔后被同伙周世昌杀害，遗体被伪装成顾承业。第二案：顾承业本人死于鸡场，沈怀山与赵德顺把他的遗体以无名尸送进殡仪馆，与河岸遗体共用同一个编号、同一天火化。登记表上的每一个矛盾，都是人为制造的。</p>
+ <h3>一、完整时间线</h3>
+ <table class="ttable">
+ <tr><th>时间</th><th>发生了什么</th></tr>
+ <tr><td>3月上旬</td><td>许曼秋与顾承业出钱雇凶，目标是沈怀山；罗建民牵线，周世昌与梁广义接活。通话链：许→罗14次、罗→周11次、周→梁9次、顾→罗6次，许曼秋从不直接联系周世昌。</td></tr>
+ <tr><td>3月11日 16:40</td><td>一张鸡场照片被创建。它十天后会成为一封假邮件的附件。</td></tr>
+ <tr><td>3月12日</td><td>顾承业对外「失联」。初步报告后来据此把河岸无名尸认定为他。</td></tr>
+ <tr><td>3月14日晚</td><td>梁广义反悔，想退出并警告沈怀山（未知号码短信「小心东门」）；周世昌将他杀害，遗体弃于河岸，衣袋里被放入顾承业的打火机，制造假身份。</td></tr>
+ <tr><td>3月15日清晨</td><td>河岸芦苇丛发现无名男尸；09:18殡仪馆走廊遗落一只40码男鞋。尸检：约35岁、168cm、40码、O型、左前臂陈旧骨折——四项全中梁广义，与顾承业（175cm/43码/B型）全对不上。</td></tr>
+ <tr><td>3月16日</td><td>死亡证明开具——这才是顾承业真实的死亡日，所以它「早于」3月17日的身份登记。当晚沈怀山与赵德顺一起去鸡场；21:40的语音备忘录标注地点是殡仪馆，背景音却是鸡叫和饲料机声。顾承业死于鸡场，手机被赵德顺拿走。</td></tr>
+ <tr><td>3月17日</td><td>两具遗体同号登记：河岸遗体登记为「疑似顾承业」，沈记殡葬店又送交一具无名男尸（顾承业本人），编号同为SH-2010-0417。登记表上刘师傅的签字是沈怀山模仿的；尸检报告编号被写成SH-2010-0471，末两位调换，掩盖重复。</td></tr>
+ <tr><td>3月17—19日</td><td>火化炉检修停炉，经办人刘师傅3月18日休假。登记表上「3月18日14:30火化、经办刘师傅」不可能发生——日期是被提前改写的。</td></tr>
+ <tr><td>3月19日深夜</td><td>23:47赵德顺拨打顾承业号码41秒，确认手机仍在自己控制中；23:52，N-17账号从节点.17登录论坛。</td></tr>
+ <tr><td>3月20日</td><td>火化炉恢复，设备日志记录两具遗体先后火化：09:12的0417-A（河岸遗体/梁广义）与10:03的0417-B（沈记殡葬店送交/顾承业）。同日，顾承业的号码向许曼秋发出短信「曼秋，别找了」——发送者是赵德顺。周玉兰领到的骨灰，并非顾承业一人。</td></tr>
+ <tr><td>3月21日</td><td>一封署名顾承业的邮件发出（「鸡场的事别再查了」），附件却是3月11日创建的旧照片，发信IP在县城南宿舍区——邮件是后来拼凑的。</td></tr>
+ <tr><td>4月</td><td>赵德顺把顾承业的旧手机送给林秀琴，号码139****8821、通讯录未清干净。林秀琴与案件无关，是数字证据的载体。</td></tr>
+ <tr><td>7月10日</td><td>周敬川调阅档案柜07：删掉登记页副本（进回收站）、修改登记表扫描件、整理旧收藏夹并留下注释，用N-17在档案室网段登录论坛留痕，凭证N17-SESSION-0417对应这次会话。陈启明转发的档案附件也创建于当晚——比他收到档案早一周。OLD_NETWORK就是这天整理好的。</td></tr>
+ <tr><td>7月15日</td><td>档案柜07盘点：应有41份、实有40份，缺失的是3月20日原始火化日志复印件。23:12有人访问登记表扫描件，未知号码短信也在此时发出。</td></tr>
+ <tr><td>7月16—17日</td><td>陈启明委托你查清档案为何对不上；周敬川提醒「不要把未经核实的推断写进正式报告」；陈启明随后警告：真实记录、错误记录和被错误解释的记录被混在了一起。</td></tr>
+ </table>
+ <h3>二、两案的关系</h3>
+ <p><b>第一案（梁广义案）</b>：雇凶链条的末端。许曼秋与顾承业出钱、罗建民牵线、周世昌与梁广义接活，目标原本是沈怀山；梁广义反悔后被周世昌杀害，遗体被伪装成出资人顾承业。<b>第二案（顾承业案）</b>：雇凶目标沈怀山反杀入局——他与赵德顺参与了顾承业之死，并利用殡葬店身份与殡仪馆流程造假。<b>交叉点在3月17日的登记表</b>：一个编号SH-2010-0417装下两具遗体，假顾承业（梁广义）的「已火化」记录，掩护了真顾承业以无名尸送交、双遗体同日火化；死后短信与假邮件则让顾承业在通信记录里「活」到了3月21日。</p>
+ <h3>三、每个人做了什么</h3>
+ <table class="ttable">
+ <tr><th>人物</th><th>真实角色</th></tr>
+ <tr><td>沈怀山</td><td>雇凶的目标，也是第二案参与者与档案造假者：3月16日晚与赵德顺去鸡场，送交顾承业遗体，模仿刘师傅签字，改写火化日期。</td></tr>
+ <tr><td>许曼秋</td><td>沈怀山之妻、与顾承业有情感关系，雇凶出资人之一；顾承业死后，她被赵德顺的假短信骗了四个月。</td></tr>
+ <tr><td>顾承业</td><td>雇凶出资人之一，3月16日死于鸡场，成为第二具被火化的遗体（0417-B）；他的打火机、手机、邮箱和账号都被别人继续使用。</td></tr>
+ <tr><td>罗建民</td><td>雇凶中间人，收钱牵线、只认当面说；保留着论坛旧凭证，全身而退。</td></tr>
+ <tr><td>周世昌</td><td>与梁广义共同接活；梁广义反悔后，他在3月14日晚动了手。</td></tr>
+ <tr><td>梁广义</td><td>第一案受害者：接活后反悔、想警告沈怀山，被杀后弃于河岸，成为登记表上的假顾承业（0417-A）。</td></tr>
+ <tr><td>赵德顺</td><td>沈怀山的朋友兼同谋：参与鸡场之夜，拿走顾承业手机发假短信，3月使用N-17，4月把手机送给林秀琴。</td></tr>
+ <tr><td>林秀琴</td><td>无辜的设备主人。手机是赵德顺送的旧机，号码原属顾承业。</td></tr>
+ <tr><td>周玉兰</td><td>顾承业之妻，保存着家庭照片与票据；她领到的骨灰并非顾承业一人。</td></tr>
+ <tr><td>陈启明</td><td>不知情的递档人：他转发的档案被人提前一周整理过，他自己也是后来才发现。</td></tr>
+ <tr><td>林若岚</td><td>数字取证顾问；她曾接触过论坛备份索引的残片，所以知道这批数据不干净。</td></tr>
+ <tr><td>周敬川</td><td>档案室负责人，删页者也是留门者：7月10日删掉登记页副本、整理收藏夹、用N-17留痕——他掩盖了真相，也留了一扇门。</td></tr>
+ </table>
+ <h3>四、证据链（为什么可信）</h3>
+ <p><b>身份</b>：尸检体征四项（168cm/40码/O型/左臂旧骨折）与梁广义逐项吻合，身体不会说谎；打火机可以被放进衣袋，所以物品证据被错误解释了。<b>火化</b>：停炉检修记录、刘师傅休假记录与火化炉设备日志互相印证（3月20日0417-A/B双火化），设备日志比登记表可信；签字笔迹走势指向沈怀山。<b>通信</b>：通话密度还原雇凶链条；短信真实顺序（雇凶→牵线→约人→反悔→警告→假短信）与死亡日期冲突，证明死后短信是冒充；邮件附件早于邮件十天、发信IP在宿舍区，证明假邮件是拼凑；语音环境音证明录音地点是鸡场而非标注的殡仪馆。<b>账号</b>：N-17注册邮箱尾号8821对应顾承业，但3月与7月登录地点不同、凭证只对应一次7月会话——账号、设备、使用者必须分开。<b>档案</b>：同号两页登记、尸检编号0471的末两位调换、死亡证明日期、文件创建/修改/访问三时间与回收站删页日期（7月10日）互锁，证明每一处异常都有人为原因，没有一处是录入粗糙。</p>
+ <h3>五、仍未解的不确定性</h3>
+ <p>以下部分现有证据<b>无法独立证明</b>，报告中不应写成定论：罗建民收到的具体金额；许曼秋是否知晓顾承业已死（她收到的短信是假的，但她信了几分，无从证明）；3月16日晚鸡场里谁亲手动的手、具体经过如何；打火机由谁放进梁广义衣袋；尸检编号0471由谁调换；周敬川删页留痕的真实动机——掩盖，还是留门；未知号码短信的发送者；两份骨灰确切的去向；林若岚接触过的论坛残片从何而来。</p>
+ </div>`}
+function showEnding(score,answers,text){
  S.reportScore=score;
+ if(Array.isArray(answers))S.reportAnswers=answers.slice();
+ if(typeof text==="string")S.reportText=text;
  const hiddenOk=score>=8&&S.hidden.size>=5;
  const kind=hiddenOk?"hidden":score>=8?"full":score>=5?"surface":"wrong";
  const titles={wrong:"结局一 · 错误定案",surface:"结局二 · 表面真相",full:"结局三 · 完整真相",hidden:"结局四 · 隐藏档案"};
  const bodies={
- wrong:"你提交了一个看似合理、却与证据链冲突的报告。关键身份判断错误——登记表骗了你，或者，你骗了自己。",
- surface:"你找到了主要案件关系，但通信记录与殡仪馆档案的核心矛盾没有解释完整。案件部分还原，关键事实仍不完整。",
- full:"你还原了人物关系、两条时间线与主要证据链，并证明了每条证据为何可信。两起命案的真相，完整成立。",
- hidden:"你不仅还原了案件，还找到了隐藏档案：柜07缺失的火化日志、被删的帖子、语音尾段的那句话——整理档案的人，掩盖了真相，也留了一扇门。"};
+ wrong:"你提交了一个看似合理、却与证据链冲突的报告。关键身份判断错误——登记表骗了你，或者，你骗了自己。档案复核如下：先看你的结论与证据的矛盾，再看完整真相。返回后可以修正报告、重新提交，结局会重新判定。",
+ surface:"你找到了主要案件关系，但通信记录与殡仪馆档案的核心矛盾没有解释完整。档案复核如下：先看你的结论还差什么，再看完整真相。返回后可以补齐证据、修正报告、重新提交，结局会重新判定。",
+ full:"你还原了人物关系、两条时间线与主要证据链，并证明了每条证据为何可信。两起命案的真相，完整成立。以下为完整真相复盘。"+(S.hidden.size<5?"隐藏档案目前 "+S.hidden.size+"/6——返回继续收集，集齐5份以上后在推理系统重新提交同一份报告，即可重判隐藏结局。":""),
+ hidden:"你不仅还原了案件，还找到了隐藏档案：柜07缺失的火化日志、被删的帖子、语音尾段的那句话——整理档案的人，掩盖了真相，也留了一扇门。以下为完整真相复盘与隐藏档案全文。"};
  if(score>=8&&!S.solved.has("p35"))solve("p35",42);
+ const ans=S.reportAnswers||[];
+ let playerHTML="";
+ if(kind==="wrong"||kind==="surface"){
+  const rows=REPORT_FIELDS.map(([label,correct,opts],i)=>{
+   const mine=(opts.find(o=>o[0]===ans[i])||[null,"（未填）"])[1];
+   const ok=ans[i]===correct;
+   return `<tr><td>${label}</td><td>${mine}</td><td>${ok?"✓ 与证据一致":"✗ "+REPORT_CONTRA[i]}</td></tr>`}).join("");
+  playerHTML=`<div class="truth"><h3>你的报告结论 · 与证据的矛盾（完整度 ${score}/9）</h3>
+  <table class="ttable"><tr><th>报告项</th><th>你的结论</th><th>档案复核</th></tr>${rows}</table>
+  ${S.reportText?`<p><b>你的报告正文：</b>${S.reportText.replace(/&/g,"&amp;").replace(/</g,"&lt;")}</p>`:""}</div>`}
+ let hiddenHTML="";
+ if(kind==="hidden"){
+  const rows=["hidden1","hidden2","hidden3","hidden4","hidden5","hidden6"].map(id=>
+   `<tr><td>${EVIDENCE[id].t}${S.hidden.has(id)?"":"（未收集）"}</td><td>${EVIDENCE[id].d}</td></tr>`).join("");
+  hiddenHTML=`<div class="truth"><h3>隐藏档案全文（${S.hidden.size}/6）</h3>
+  <table class="ttable"><tr><th>档案</th><th>内容</th></tr>${rows}</table>
+  <p>六份隐藏档案拼出的，是档案室那条线：柜07缺失的3月20日原始火化日志复印件、N-17被删帖《柜07盘点，别信登记表》、语音尾段那句「编号别改，改了就对不上了」、收藏夹上周敬川7月10日的整理注释、节点.17回包里的「柜07少的那份，在论坛里」，以及陈启明附件提前一周被整理过的异常。整理档案的人删掉了能定案的那一页，却把指向它的线索，一处一处留在了角落里。</p></div>
+  <div class="sms"><span style="color:#9db89d">手机 · 未知号码 · 刚刚</span><br>你确定，自己看到的就是全部吗？</div>
+  <p style="color:#ffd98a">电脑屏幕自动黑屏。烟散之后，还有一层。</p>`}
  $("#endingCard").innerHTML=`<div style="letter-spacing:.4em;font-size:13px">第六幕 · 烟散之后</div><h2>${titles[kind]}</h2>
  <p>${bodies[kind]}</p>
  <p style="color:#aab">报告完整度 ${score}/9 · 核心谜题 ${coreCount()}/35 · 证据 ${S.evidence.size}/${Object.keys(EVIDENCE).length} · 隐藏档案 ${S.hidden.size}/6</p>
- ${kind==="hidden"?`<div class="sms"><span style="color:#9db89d">手机 · 未知号码 · 刚刚</span><br>你确定，自己看到的就是全部吗？</div><p style="color:#ffd98a">电脑屏幕自动黑屏。烟散之后，还有一层。</p>`:""}
+ ${playerHTML}${truthSectionsHTML()}${hiddenHTML}
+ <div style="margin:22px 0 8px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
  <button class="winbtn" data-xact="endingClose">返回继续调查</button>
+ <button class="winbtn" data-xact="openAppX" data-id="reasoning">${kind==="hidden"?"查看 / 修改报告":"修正报告并重新提交"}</button>
  <button class="winbtn" data-xact="openAppX" data-id="savecode">导出存档码</button>
- <button class="winbtn" onclick="location.reload()">重新开始</button>`;
- $("#ending").style.display="flex";updateGadget()}
+ <button class="winbtn" onclick="location.reload()">重新开始</button></div>`;
+ $("#ending").style.display="flex";$("#ending").scrollTop=0;updateGadget()}
 </script>
 <script>
 /* ===== 新应用 ===== */
@@ -1116,7 +1203,7 @@ function savecodeHTML(){return `<div class="pad"><h2>存档码</h2>
  <div class="feedback" id="fb-save"></div></div>`}
 function exportSave(){const data={stage:S.stage,solved:[...S.solved],evidence:[...S.evidence],hidden:[...S.hidden],
  zip:S.zip,backup:S.backup,memo:S.memo,memo2:!!S.memo2,notes:S.notes||"",mailRead:[...S.mailRead],
- seq:S.seq||{},hintLv:S.hintLv||{},netOk:S.netOk,forumIn:S.forumIn,cred:S.cred,pinged:[...S.pinged]};
+ seq:S.seq||{},hintLv:S.hintLv||{},netOk:S.netOk,forumIn:S.forumIn,cred:S.cred,pinged:[...S.pinged],reportScore:S.reportScore,reportAnswers:S.reportAnswers||[],reportText:S.reportText||""};
  return btoa(unescape(encodeURIComponent(JSON.stringify(data))))}
 function importSave(code){const d=JSON.parse(decodeURIComponent(escape(atob(code.trim()))));
  S.stage=d.stage;S.solved=new Set(d.solved);S.evidence=new Set(d.evidence);S.hidden=new Set(d.hidden||[]);
@@ -1125,6 +1212,9 @@ function importSave(code){const d=JSON.parse(decodeURIComponent(escape(atob(code
  S.seq=(d.seq&&typeof d.seq==="object"&&!Array.isArray(d.seq))?d.seq:{};
  S.hintLv=(d.hintLv&&typeof d.hintLv==="object"&&!Array.isArray(d.hintLv))?d.hintLv:{};
  S.netOk=d.netOk;S.forumIn=d.forumIn;S.cred=d.cred;S.pinged=new Set(d.pinged||[]);
+ S.reportScore=(typeof d.reportScore==="number")?d.reportScore:null;
+ S.reportAnswers=Array.isArray(d.reportAnswers)?d.reportAnswers:[];
+ S.reportText=typeof d.reportText==="string"?d.reportText:"";
  const na=$("#notesArea");if(na)na.value=S.notes;
  if(S.stage>=11)unlockActs();renderDesk();renderPhone();updateGadget();
  if(openWins.reasoning)setBody("reasoning",reasoningHTML())}
@@ -1198,9 +1288,11 @@ document.addEventListener("click",e=>{
   else fb("fb-lab",false,"相关性 "+right+"/5。罗建民不点链接、不看附件、只认当面说和老地点。按他的习惯重组。")}
  if(act==="reportSubmit"){
   const text=($("#repText").value||"").trim();
+  const answers=REPORT_FIELDS.map((_,i)=>{const el=document.getElementById("rep-"+i);return el?el.value:""});
+  S.reportAnswers=answers;S.reportText=text;
   if(text.length<30){fb("fb-p35",false,"报告正文太短。发生了什么、证据来自哪里、为什么其他解释不成立——至少写30字。");return}
-  let score=0;REPORT_FIELDS.forEach(([,correct],i)=>{const el=document.getElementById("rep-"+i);if(el&&el.value===correct)score++});
-  showEnding(score)}
+  let score=0;REPORT_FIELDS.forEach(([,correct],i)=>{if(answers[i]===correct)score++});
+  showEnding(score,answers,text)}
  if(act==="saveExport"){$("#saveOut").value=exportSave();fb("fb-save",true,"存档码已生成，复制保存好。")}
  if(act==="saveImport"){try{importSave($("#saveIn").value);fb("fb-save",true,"进度已恢复：核心谜题 "+coreCount()+"/35。")}
   catch(err){fb("fb-save",false,"存档码无法识别，检查是否复制完整。")}}

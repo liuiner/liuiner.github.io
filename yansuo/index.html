@@ -316,7 +316,7 @@ function openApp(id){
  if(id==="people")openWin("people","人物档案 — 公开层","🗂️",peopleHTML(),720,560);
  if(id==="evidence")openWin("evidence","证据板","📌",evidenceHTML(),720,580);
  if(id==="timeline")openWin("timeline","时间线系统","🕰️",timelineHTML(),680,560);
- if(id==="notepad")openWin("notepad","记事本 — 调查笔记","📝",`<div class="pad"><h2>调查笔记</h2><p class="muted">记下编号、日期和你不相信的解释。本页刷新后不保留。</p><textarea class="txt" id="notesArea" rows="14" placeholder="例：登记编号 SH-2010-____；火化日期与____冲突……">${(S.notes||"").replace(/&/g,"&amp;").replace(/</g,"&lt;")}</textarea></div>`,560,480),
+ if(id==="notepad")openWin("notepad","记事本 — 调查笔记","📝",`<div class="pad"><h2>调查笔记</h2><p class="muted">记下编号、日期和你不相信的解释。笔记会随进度一起保存在本机，关机退出后下次打开还在。</p><textarea class="txt" id="notesArea" rows="14" placeholder="例：登记编号 SH-2010-____；火化日期与____冲突……">${(S.notes||"").replace(/&/g,"&amp;").replace(/</g,"&lt;")}</textarea></div>`,560,480),
    setTimeout(()=>{const a=$("#notesArea");if(a)a.oninput=()=>S.notes=a.value},0);
  if(id==="recycle")openWin("recycle","回收站","🗑️",recycleHTML(),640,500);
 }
@@ -576,7 +576,7 @@ function ending(){S.ended=true;updateGadget();
  <div class="sms"><span class="muted" style="color:#9db89d">手机 · 未知号码 · 刚刚</span><br>你查的不是一个人。别只盯着登记表——<br>先检查本地配置，不要直接打开那个地址。</div>
  <p>桌面上多了一个从未见过的文件夹：<b>OLD_NETWORK</b></p>
  <p class="muted" style="color:#aab">已解谜题 ${S.solved.size}/11 · 收集证据 ${S.evidence.size}/${Object.keys(EVIDENCE).length}<br>第二幕《不存在的网络》待开发。</p>
- <button class="winbtn" onclick="location.reload()">重新开始第一幕</button>`;
+ <button class="winbtn" onclick="resetGame()">重新开始第一幕</button>`;
  $("#ending").style.display="flex"}
 </script>
 <script>
@@ -892,7 +892,7 @@ updateGadget=function(){const st=Math.min(S.stage,42);
  const g=$("#gadget h3");if(g)g.textContent="调查进度 · "+ACTNAMES[actOf(Math.max(st,1))];
  $("#gadgetMeta").textContent="核心谜题 "+coreCount()+" / 35 · 证据 "+S.evidence.size+" / "+Object.keys(EVIDENCE).length+" · 隐藏档案 "+S.hidden.size+" / 6"};
 function unlockActs(){if(S.act2)return;S.act2=true;
- DESK.push(["oldnet","🗂️","OLD_NETWORK"],["cmd","⬛","CMD"],["maillab","🧪","邮件实验室"],["reasoning","🧩","推理系统"],["savecode","💾","存档码"]);
+ DESK.push(["oldnet","🗂️","OLD_NETWORK"],["cmd","⬛","CMD"],["maillab","🧪","邮件实验室"],["reasoning","🧩","推理系统"]);
  renderDesk();updateGadget()}
 /* 第一幕结尾改为进入第二幕 */
 ending=function(){S.ended=true;updateGadget();
@@ -1116,8 +1116,7 @@ function showEnding(score,answers,text){
  <div style="margin:22px 0 8px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
  <button class="winbtn" data-xact="endingClose">返回继续调查</button>
  <button class="winbtn" data-xact="openAppX" data-id="reasoning">${kind==="hidden"?"查看 / 修改报告":"修正报告并重新提交"}</button>
- <button class="winbtn" data-xact="openAppX" data-id="savecode">导出存档码</button>
- <button class="winbtn" onclick="location.reload()">重新开始</button></div>`;
+ <button class="winbtn" onclick="resetGame()">重新开始</button></div>`;
  $("#ending").style.display="flex";$("#ending").scrollTop=0;updateGadget()}
 </script>
 <script>
@@ -1222,31 +1221,44 @@ function maillabHTML(){
  <label>页面模板</label><select class="txt" id="labTpl"><option value="">—</option><option value="official">官方验证页</option><option value="plain">普通文本邮件</option><option value="red">红头文件</option></select>
  <button class="winbtn" data-xact="labSend" style="margin-top:6px">在模拟环境中发送</button>
  <div class="feedback" id="fb-lab"></div></div>`}
-/* 存档码 */
-function savecodeHTML(){return `<div class="pad"><h2>存档码</h2>
- <p class="muted">六幕很长。把存档码复制保存，下次粘贴导入即可恢复进度（证据、谜题、隐藏档案、笔记）。存档码只存在你手里。</p>
- <label>导出（复制保存）</label><textarea class="txt" id="saveOut" rows="4" readonly></textarea>
- <button class="winbtn" data-xact="saveExport" style="margin-top:8px">生成存档码</button>
- <label style="display:block;margin-top:16px">导入（粘贴存档码）</label><textarea class="txt" id="saveIn" rows="4" placeholder="粘贴之前保存的存档码"></textarea>
- <button class="winbtn" data-xact="saveImport" style="margin-top:8px">导入并恢复</button>
- <div class="feedback" id="fb-save"></div></div>`}
-function exportSave(){const data={stage:S.stage,solved:[...S.solved],evidence:[...S.evidence],hidden:[...S.hidden],
+/* 本地存档：关机退出时保存到本机，下次打开自动恢复 */
+const SAVE_KEY="yansuo-save-v1";
+let saveSuppressed=false,lastSavedJson="";
+function collectSave(){return {v:1,stage:S.stage,solved:[...S.solved],evidence:[...S.evidence],hidden:[...S.hidden],
  zip:S.zip,backup:S.backup,memo:S.memo,memo2:!!S.memo2,notes:S.notes||"",mailRead:[...S.mailRead],
- seq:S.seq||{},hintLv:S.hintLv||{},netOk:S.netOk,forumIn:S.forumIn,cred:S.cred,pinged:[...S.pinged],reportScore:S.reportScore,reportAnswers:S.reportAnswers||[],reportText:S.reportText||""};
- return btoa(unescape(encodeURIComponent(JSON.stringify(data))))}
-function importSave(code){const d=JSON.parse(decodeURIComponent(escape(atob(code.trim()))));
- S.stage=d.stage;S.solved=new Set(d.solved);S.evidence=new Set(d.evidence);S.hidden=new Set(d.hidden||[]);
- S.zip=d.zip;S.backup=d.backup;S.memo=d.memo;S.memo2=!!d.memo2;
- S.notes=typeof d.notes==="string"?d.notes:"";S.mailRead=new Set(Array.isArray(d.mailRead)?d.mailRead:[]);
- S.seq=(d.seq&&typeof d.seq==="object"&&!Array.isArray(d.seq))?d.seq:{};
- S.hintLv=(d.hintLv&&typeof d.hintLv==="object"&&!Array.isArray(d.hintLv))?d.hintLv:{};
- S.netOk=d.netOk;S.forumIn=d.forumIn;S.cred=d.cred;S.pinged=new Set(d.pinged||[]);
+ seq:S.seq||{},hintLv:S.hintLv||{},netOk:S.netOk,forumIn:S.forumIn,cred:S.cred,pinged:[...S.pinged],
+ photoSeq:S.photoSeq||[],tlSeq:S.tlSeq||[],chainSel:[...(S.chainSel||[])],ended:!!S.ended,
+ cmdLog:(S.cmdLog||[]).slice(-80),loggedIn:!!S.loggedIn,
+ reportScore:S.reportScore,reportAnswers:S.reportAnswers||[],reportText:S.reportText||""}}
+function saveLocal(force){
+ if(saveSuppressed)return false;
+ try{
+  const json=JSON.stringify(collectSave());
+  if(!force&&json===lastSavedJson)return true;
+  localStorage.setItem(SAVE_KEY,json);lastSavedJson=json;return true;
+ }catch(err){return false}}
+function clearLocalSave(){
+ saveSuppressed=true;lastSavedJson="";
+ try{localStorage.removeItem(SAVE_KEY)}catch(err){}}
+function resetGame(){clearLocalSave();location.reload()}
+function applySave(d){
+ if(!d||typeof d!=="object"||typeof d.stage!=="number")throw new Error("bad save");
+ const arr=x=>Array.isArray(x)?x:[];
+ const obj=x=>(x&&typeof x==="object"&&!Array.isArray(x))?x:{};
+ S.stage=Math.max(0,Math.min(42,d.stage|0));
+ S.solved=new Set(arr(d.solved));S.evidence=new Set(arr(d.evidence));S.hidden=new Set(arr(d.hidden));
+ S.zip=!!d.zip;S.backup=!!d.backup;S.memo=!!d.memo;S.memo2=!!d.memo2;
+ S.notes=typeof d.notes==="string"?d.notes:"";S.mailRead=new Set(arr(d.mailRead));
+ S.seq=obj(d.seq);S.hintLv=obj(d.hintLv);
+ S.netOk=!!d.netOk;S.forumIn=!!d.forumIn;S.cred=!!d.cred;S.pinged=new Set(arr(d.pinged));
+ S.photoSeq=arr(d.photoSeq);S.tlSeq=arr(d.tlSeq);S.chainSel=new Set(arr(d.chainSel));
+ S.ended=!!d.ended;S.cmdLog=arr(d.cmdLog).filter(x=>typeof x==="string");
+ S.loggedIn=("loggedIn" in d)?!!d.loggedIn:S.stage>=1;
  S.reportScore=(typeof d.reportScore==="number")?d.reportScore:null;
- S.reportAnswers=Array.isArray(d.reportAnswers)?d.reportAnswers:[];
+ S.reportAnswers=arr(d.reportAnswers);
  S.reportText=typeof d.reportText==="string"?d.reportText:"";
- const na=$("#notesArea");if(na)na.value=S.notes;
- if(S.stage>=11)unlockActs();renderDesk();renderPhone();updateGadget();
- if(openWins.reasoning)setBody("reasoning",reasoningHTML())}
+ if(S.cred&&!CHATS.luo)CHATS.luo={name:"老罗",img:"luo",msgs:[["them","东门见。凭证你拿去：N17-SESSION-0417。别再用这个号找我。","刚刚"]]};
+ const na=$("#notesArea");if(na)na.value=S.notes}
 const _openApp=openApp;
 openApp=function(id){
  if(id==="oldnet")openWin("oldnet","OLD_NETWORK — 资源管理器","🗂️",oldnetHTML(),720,560);
@@ -1254,7 +1266,6 @@ openApp=function(id){
   setTimeout(()=>{const i=$("#cmdInput");if(i){i.focus();i.addEventListener("keydown",e=>{if(e.key==="Enter"){runCmd(i.value);i.value=""}})}},0)}
  else if(id==="maillab")openWin("maillab","邮件实验室（模拟）","🧪",maillabHTML(),640,620);
  else if(id==="reasoning"){openWin("reasoning","推理系统 — 六幕35道核心谜题","🧩",reasoningHTML(),720,620);scrollToCurrentPuzzle()}
- else if(id==="savecode")openWin("savecode","存档码","💾",savecodeHTML(),600,560);
  else _openApp(id)};
 /* ===== 扩展动作 ===== */
 document.addEventListener("click",e=>{
@@ -1322,9 +1333,6 @@ document.addEventListener("click",e=>{
   if(text.length<30){fb("fb-p35",false,"报告正文太短。发生了什么、证据来自哪里、为什么其他解释不成立——至少写30字。");return}
   let score=0;REPORT_FIELDS.forEach(([,correct],i)=>{if(answers[i]===correct)score++});
   showEnding(score,answers,text)}
- if(act==="saveExport"){$("#saveOut").value=exportSave();fb("fb-save",true,"存档码已生成，复制保存好。")}
- if(act==="saveImport"){try{importSave($("#saveIn").value);fb("fb-save",true,"进度已恢复：核心谜题 "+coreCount()+"/35。")}
-  catch(err){fb("fb-save",false,"存档码无法识别，检查是否复制完整。")}}
 });
 </script>
 <script>
@@ -1449,23 +1457,6 @@ document.addEventListener("click",e=>{
    res.appendChild(btn)}}});
 </script>
 <script>
-/* 登录页导入存档码（长篇续玩） */
-(function(){const tile=document.querySelector(".tile");if(!tile)return;
- const d=document.createElement("div");
- d.innerHTML=`<label style="margin-top:14px">已有存档码？粘贴恢复进度</label>
- <textarea id="loginSave" rows="2" placeholder="粘贴存档码" style="width:100%;padding:8px;border-radius:4px;border:1px solid #9db8c8;color:#122;background:#fff;font-size:12px"></textarea>
- <button class="winbtn" data-xact="loginImport" style="margin-top:8px;width:100%">导入存档码并继续</button>`;
- tile.appendChild(d)})();
-document.addEventListener("click",e=>{
- const b=e.target.closest('[data-xact="loginImport"]');if(!b)return;
- try{importSave($("#loginSave").value);
-  $("#login").style.display="none";$("#desktop").style.display="block";$("#taskbar").style.display="flex";
-  renderDesk();updateGadget();renderPhone();
-  toast("<b>进度已恢复</b><br>"+ACTNAMES[actOf(Math.max(S.stage,1))]+" · 核心谜题 "+coreCount()+"/35");
-  if(S.stage>=12)openApp("reasoning");else openApp("mail");
- }catch(err){$("#loginErr").textContent="存档码无法识别，检查是否复制完整。"}});
-</script>
-<script>
 /* iPhone 4 锁屏 slide to unlock */
 const _renderPhone2=renderPhone;
 renderPhone=function(){
@@ -1504,16 +1495,15 @@ const FULL_DESK=DESK.slice();
 function limitDesk(){DESK.length=0;DESK.push(["computer","🖥️","计算机"],["ie","🌐","Internet Explorer"],["notepad","📝","记事本"]);renderDesk()}
 function restoreDesk(){DESK.length=0;FULL_DESK.forEach(d=>DESK.push(d));renderDesk();
  if(S.stage>=12){S.act2=false;unlockActs()}}
-function loginSuccess(fromImport){
+function loginSuccess(){
  S.loggedIn=true;if(phonePage==="lock"){phonePage="home";phoneThread=null}
  restoreDesk();updateGadget();renderPhone();
  S.forumPage="search";if(openWins.ie)setBody("ie",ieHTML());
- toast(fromImport?"<b>进度已恢复</b><br>"+ACTNAMES[actOf(Math.max(S.stage,1))]+" · 核心谜题 "+coreCount()+"/35"
-  :"<b>欢迎回来</b><br>Foxmail 有2封未读。先读陈启明的委托。");
+ toast("<b>欢迎回来</b><br>Foxmail 有2封未读。先读陈启明的委托。");
  setTimeout(()=>openApp(S.stage>=12?"reasoning":"mail"),350)}
 tryLogin=function(){
  const v=($("#sysPw")&&$("#sysPw").value||"").trim();
- if(v==="20064729"){solve("login",1);loginSuccess(false)}
+ if(v==="20064729"){solve("login",1);loginSuccess()}
  else{const e=$("#sysErr");if(e)e.textContent="密码不正确。前半看本页（陈启明入职年份），后半看手机设置里的本机号码。"}};
 const _ieHTML2=ieHTML;
 ieHTML=function(){
@@ -1533,9 +1523,6 @@ ieHTML=function(){
     <input class="txt" id="sysPw" type="password" inputmode="numeric" placeholder="8位数字 · 先看手机短信">
     <button class="winbtn" data-xact="sysLogin" style="width:100%;margin-top:9px;font-size:15px;padding:8px">登录 →</button>
     <div id="sysErr" style="color:#b03a2a;min-height:18px;font-size:13px;margin-top:5px"></div>
-    <label style="display:block;font-size:12.5px;margin:10px 0 3px">已有存档码？粘贴恢复进度</label>
-    <textarea class="txt" id="sysSave" rows="2" placeholder="粘贴存档码" style="font-size:12px"></textarea>
-    <button class="winbtn" data-xact="sysImport" style="width:100%;margin-top:8px">导入存档码并继续</button>
    </div>
    <p class="muted">本作人物、机构、通信记录均为虚构。无背景音乐。<br>卡住时，在手机短信里问林若岚「提示」，连问三次逐级具体。</p>
   </div>`}
@@ -1543,9 +1530,7 @@ ieHTML=function(){
 document.addEventListener("click",e=>{
  const b=e.target.closest("[data-xact]");if(!b)return;
  if(b.dataset.xact==="sysLogin")tryLogin();
- if(b.dataset.xact==="sysImport"){
-  try{importSave($("#sysSave").value);loginSuccess(true)}
-  catch(err){const e2=$("#sysErr");if(e2)e2.textContent="存档码无法识别，检查是否复制完整。"}}});
+});
 document.addEventListener("keydown",e=>{
  if(e.key==="Enter"&&document.activeElement&&document.activeElement.id==="sysPw")tryLogin()});
 /* 初始状态：Win7桌面 + 手机锁屏。IE 不自动打开，玩家按手机短信自己点开 */
@@ -1645,12 +1630,6 @@ document.addEventListener("keydown",e=>{
 .pc-actions .winbtn{min-height:42px;padding:9px 18px;font-size:14.5px}
 .pc-primary{font-weight:700}
 .pc-primary.danger{background:linear-gradient(#fdf0ec,#f5c6b8 48%,#e8a08c 52%,#fbe4dc);border-color:#a34a30;color:#7c2d1c}
-.pw-save{width:min(540px,calc(100% - 8px));text-align:left;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.28);border-radius:10px;padding:14px 16px;box-sizing:border-box}
-.pw-save label{display:block;font-size:13px;color:#cfe6f4;margin-bottom:7px;line-height:1.6}
-.pw-save textarea{width:100%;box-sizing:border-box;padding:9px 10px;border-radius:5px;border:1px solid #4a6a80;background:#0a141e;color:#d8ecfa;font-size:12px;line-height:1.55;resize:vertical}
-.pw-save-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:10px}
-#copySaveBtn{min-height:40px;padding:8px 18px}
-#copySaveFb{font-size:13px;color:#a8e063}
 @media(max-width:520px){.pc-main{gap:11px}.pc-badge{width:40px;height:40px;font-size:20px}.pc-actions .winbtn{flex:1}}
 .cp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(196px,1fr));gap:10px}
 .cp-cat{display:flex;gap:11px;text-align:left;background:#fff;border:1px solid #c4d3de;border-radius:7px;padding:13px;color:#17303f;align-items:flex-start}
@@ -1835,7 +1814,7 @@ function openHelp(){
  openWin("help","Windows 帮助和支持","?",`<div class="pad"><h2>帮助和支持</h2>
  <h3>怎么调查</h3><p>单击桌面图标打开程序。电脑与手机缺一不可：有些线索在 Foxmail 和档案里，有些在手机短信、相册和备忘录里。关键信息用「收入证据」存进证据板，推理提交时要用。</p>
  <h3>卡关怎么办</h3><p>在手机短信里问林若岚「提示」，连问三次，提示会从方向逐级具体到地址和拼法。</p>
- <h3>保存进度</h3><p>点开始菜单右下角「关机」，确认后退出游戏并生成存档码，复制保存；下次打开游戏，在 IE 登录页粘贴导入即可从当前进度继续。第二幕起桌面也有「存档码」，可随时导出。</p>
+ <h3>保存进度</h3><p>点开始菜单右下角「关机」，确认后退出游戏，当前进度会自动保存在本机；下次打开本页，会自动恢复到当前进度，什么都不用填。直接关闭网页也会保留进度。「重新启动」则会清空本机保存的进度、从头开始。</p>
  <h3>开始菜单</h3><p>点任务栏左下角的 Windows 按钮：常用程序、文档、图片、控制面板都在里面，底部可以搜索。右下角「关机」是退出游戏并保存进度，「重新启动」会重置全部进度，两者都会先弹出确认提示；另外还有注销、锁定、睡眠。</p>
  <p class="muted">本作人物、机构、通信记录均为虚构。</p></div>`,620,540)}
 function openDocs(){
@@ -1903,8 +1882,8 @@ function askPower(kind){
  $("#pcTitle").textContent=shutdown?"关机":"重新启动";
  $("#pcHead").textContent=shutdown?"退出游戏，并保存当前进度？":"重新启动，并重置当前进度？";
  $("#pcMsg").textContent=shutdown
-  ?"确认后电脑将关机退出，并生成一份存档码。请复制保存存档码，下次打开游戏后在 IE 登录页粘贴导入，即可从当前进度继续。"
-  :"重新启动会清空当前全部进度：已解谜题、证据、隐藏档案、调查笔记和调查报告都会重置，且无法恢复。想保留进度，请先取消，再用「关机」退出保存。";
+  ?"确认后将退出游戏，当前进度会自动保存在本机。下次打开本页，会自动恢复到当前进度，什么都不用填。"
+  :"重新启动会清空当前全部进度：已解谜题、证据、隐藏档案、调查笔记和调查报告都会重置，本机保存的进度也会一并清除，且无法恢复。想保留进度，请先取消，再用「关机」退出保存。";
  $("#pcMeta").textContent=progressMeta();
  pcOk.textContent=shutdown?"退出并保存":"重置并重新启动";
  pcOk.classList.toggle("danger",!shutdown);
@@ -1947,25 +1926,19 @@ function powerAction(kind){
 function executePower(kind){
  if(powerBusy)return;powerBusy=true;
  if(kind==="shutdown"){
-  const code=exportSave();
-  showPower(auroraHTML("正在退出游戏…","正在保存当前进度"),"off");
+  saveLocal(true);
+  showPower(auroraHTML("正在退出游戏…","正在保存当前进度到本机"),"off");
   setTimeout(()=>{
    showPower(`<div class="pw-black" style="overflow-y:auto;padding:24px 14px;box-sizing:border-box">
     <button id="powerOnBtn" title="开机" aria-label="开机">⏻</button>
-    <div class="pw-msg" style="font-size:18px">已退出游戏 · 进度已保存为存档码</div>
-    <div class="pw-save"><label for="shutdownSaveCode">存档码（请复制保存，下次打开游戏后在 IE 登录页粘贴导入，即可继续）</label>
-    <textarea id="shutdownSaveCode" rows="4" readonly>${code}</textarea>
-    <div class="pw-save-actions"><button class="winbtn" id="copySaveBtn">复制存档码</button><span id="copySaveFb" aria-live="polite"></span></div></div>
+    <div class="pw-msg" style="font-size:18px">已退出游戏 · 进度已保存到本机</div>
+    <div class="pw-sub" style="max-width:420px;line-height:1.7">${progressMeta()}<br>下次打开本页，会自动恢复到当前进度，什么都不用填。<br>现在可以直接关闭这个网页。</div>
     <div class="pw-sub">点电源键可回到桌面，继续本次调查。</div>
     <div class="pw-sub" style="opacity:.55">手机在右边，还亮着。</div></div>`,"off");
    $("#powerOnBtn").onclick=()=>bootSequence();
-   $("#copySaveBtn").onclick=async()=>{
-    const ta=$("#shutdownSaveCode"),fbEl=$("#copySaveFb");ta.focus();ta.select();
-    try{await navigator.clipboard.writeText(ta.value);fbEl.textContent="已复制 ✓"}
-    catch(err){let ok=false;try{ok=document.execCommand("copy")}catch(e2){}
-     fbEl.textContent=ok?"已复制 ✓":"已全选，请手动复制"}};
   },1700)}
  else if(kind==="restart"){
+  clearLocalSave();
   showPower(auroraHTML("正在重新启动…","正在重置当前进度"),"boot");
   setTimeout(()=>location.reload(),1600)}
  else if(kind==="logoff"){
@@ -1994,6 +1967,35 @@ function unlockPC(){
  if(powerState!=="lock")return;
  showPower(auroraHTML("欢迎","chenqm_archive"),"boot");
  setTimeout(()=>hidePower(),800)}
+})();
+</script>
+<script>
+/* ===== 打开页面自动恢复本机进度 + 游玩中自动保存 ===== */
+(function(){
+ let restored=false;
+ try{
+  const raw=localStorage.getItem(SAVE_KEY);
+  if(raw){
+   const d=JSON.parse(raw);
+   applySave(d);lastSavedJson=raw;restored=true;
+  }
+ }catch(err){try{localStorage.removeItem(SAVE_KEY)}catch(e2){}}
+ if(restored&&(S.stage>0||S.evidence.size>0||S.notes)){
+  if(S.loggedIn){restoreDesk();S.forumPage=S.forumIn?"posts":"search"}
+  else{limitDesk();S.forumPage="loginSys"}
+  phonePage=(S.loggedIn||S.stage>=1)?"home":"lock";phoneThread=null;
+  renderPhone();updateGadget();
+  setTimeout(()=>toast("<b>已自动恢复上次进度</b><br>"+ACTNAMES[actOf(Math.max(S.stage,1))]+" · 核心谜题 "+coreCount()+"/35 · 证据 "+S.evidence.size+"/"+Object.keys(EVIDENCE).length+"<br>关机退出会自动保存；重新启动会重置进度。"),450);
+ }
+ let saveTimer=null;
+ const queueSave=()=>{clearTimeout(saveTimer);saveTimer=setTimeout(()=>saveLocal(),350)};
+ document.addEventListener("click",queueSave,true);
+ document.addEventListener("input",queueSave,true);
+ document.addEventListener("keydown",queueSave,true);
+ setInterval(()=>saveLocal(),3000);
+ document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden")saveLocal(true)});
+ window.addEventListener("beforeunload",()=>saveLocal(true));
+ window.addEventListener("pagehide",()=>saveLocal(true));
 })();
 </script>
 </body></html>

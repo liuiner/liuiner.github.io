@@ -32,9 +32,15 @@ button,input,textarea{font:inherit}button{cursor:pointer}img{display:block;max-w
 #gadget .prog i{display:block;height:100%;background:linear-gradient(90deg,#57b6e8,#a8e063);width:0;transition:width .5s}
 #taskbar{position:absolute;left:0;right:0;bottom:0;height:44px;z-index:60;display:none;align-items:center;gap:6px;padding:0 10px 0 6px;background:linear-gradient(rgba(60,90,115,.72),rgba(18,38,55,.85) 50%,rgba(10,26,40,.9));border-top:1px solid rgba(255,255,255,.45);backdrop-filter:blur(10px)}
 #orb{width:38px;height:38px;border-radius:50%;border:1px solid #ffffff88;background:radial-gradient(circle at 35% 30%,#bfe9ff,#2e86c4 55%,#0d4d7d);color:#fff;font-size:18px;flex:none}
-.tbtn{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:5px;padding:7px 12px;font-size:12.5px;max-width:160px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-height:34px}
+.tbtn{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:5px;padding:7px 12px;font-size:12.5px;flex:0 0 auto;white-space:nowrap;min-height:34px}
+#taskBtns{flex:1;min-width:0;overflow-x:auto;scrollbar-width:none}
+#taskBtns::-webkit-scrollbar{display:none}
+#phoneToggle{flex:none}
+body.overlay-open #mobilePhoneBtn{display:none!important}
+@media(max-width:480px){.sysAvatar{width:42px!important;height:42px!important}.sysKicker{display:none!important}}
+@media(max-height:560px){.sysKicker,.sysSub,.sysAvatar{display:none!important}}
 .tbtn.on{background:rgba(140,205,245,.4)}
-#clock{margin-left:auto;color:#fff;font-size:12px;text-align:right;line-height:1.35}
+#clock{margin-left:auto;flex:none;color:#fff;font-size:12px;text-align:right;line-height:1.35}
 .win{position:absolute;background:rgba(215,233,244,.85);border:1px solid rgba(40,70,95,.75);border-radius:9px 9px 6px 6px;box-shadow:0 14px 44px #000a;backdrop-filter:blur(12px);display:flex;flex-direction:column;overflow:hidden;min-width:300px}
 .win .bar{display:flex;align-items:center;gap:7px;padding:7px 8px 7px 12px;color:#0d2c42;font-size:13.5px;cursor:move;user-select:none;touch-action:none}
 .win .bar .t{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -167,7 +173,7 @@ select.txt{width:100%;padding:9px 11px;border:1px solid #a9c0cf;border-radius:4p
 .lockbar{margin:0 14px 26px;height:52px;border-radius:14px;background:linear-gradient(rgba(15,30,45,.55),rgba(15,30,45,.72));border:1px solid rgba(255,255,255,.28);box-shadow:inset 0 1px 6px rgba(0,0,0,.55);position:relative;overflow:hidden}
 .lockbar .ltxt{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:19px;color:#eaf6ff;text-shadow:0 1px 4px #0009;letter-spacing:.03em;padding-left:56px}
 #lockThumb{position:absolute;left:4px;top:4px;width:66px;height:42px;border-radius:11px;border:1px solid rgba(0,0,0,.35);background:linear-gradient(#fdfdfd,#cfd8e0 48%,#aebbc6 52%,#e8eef3);color:#3a4652;font-size:22px;box-shadow:0 2px 6px rgba(0,0,0,.45),inset 0 1px 1px #fff;cursor:grab;touch-action:none;z-index:2}
-@media(max-width:900px){#desktop{inset:0 0 44px 0}#login{padding:16px 16px 84px;justify-content:flex-start;padding-top:34px}#phoneWrap{right:8px;top:auto;bottom:66px;transform:scale(.82);transform-origin:bottom right;width:min(296px,88vw);display:none}#phoneWrap.show{display:block}#mobilePhoneBtn{display:block!important}#phoneToggle{display:block}#gadget{display:none}.dicons{grid-template-columns:repeat(3,82px)}#toast{right:12px;left:12px;width:auto}.win{min-width:0}}
+@media(max-width:900px){#desktop{inset:0 0 44px 0}#login{padding:16px 16px 84px;justify-content:flex-start;padding-top:34px}#phoneWrap{right:8px;top:auto;bottom:calc(112px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:scale(.82);transform-origin:bottom right;width:min(296px,88vw);display:none}#phoneWrap.show{display:block}#mobilePhoneBtn{display:block!important}#phoneToggle{display:none!important}#gadget{display:none}.dicons{grid-template-columns:repeat(3,82px)}#toast{right:12px;left:12px;width:auto;bottom:calc(112px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}.win{min-width:0}}
 </style></head><body>
 <div id="stage">
  <div id="login">
@@ -189,9 +195,9 @@ select.txt{width:100%;padding:9px 11px;border:1px solid #a9c0cf;border-radius:4p
   <div id="gadget"><h3>调查进度 · 第一幕</h3><div class="obj" id="objText"></div><div class="prog"><i id="progBar"></i></div><div id="gadgetMeta" style="color:#cfe6f4;font-size:12.5px"></div></div>
   <div id="wins"></div>
  </div>
- <div id="taskbar"><button id="orb" title="开始">⊞</button><span id="taskBtns" style="display:flex;gap:6px;overflow:hidden"></span>
+ <div id="taskbar"><button id="orb" title="开始">⊞</button><span id="taskBtns" style="display:flex;gap:6px"></span>
   <button class="tbtn" id="phoneToggle">📱 手机</button><div id="clock">21:47<br>2010/7/16</div></div>
- <div id="toast"></div><button id="mobilePhoneBtn" style="display:none;position:absolute;right:14px;bottom:calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:90;background:linear-gradient(#fdfdfd,#b9d4e8);border:1px solid #5b7d94;border-radius:22px;padding:11px 18px;color:#123;font-size:14.5px;box-shadow:0 8px 24px #0008">📱 手机（看短信）</button>
+ <div id="toast"></div><button id="mobilePhoneBtn" style="display:none;position:absolute;right:14px;bottom:calc(56px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:90;background:linear-gradient(#fdfdfd,#b9d4e8);border:1px solid #5b7d94;border-radius:22px;padding:11px 18px;min-height:44px;color:#123;font-size:14.5px;box-shadow:0 8px 24px #0008">📱 手机（看短信）</button>
  <div id="phoneWrap"><div id="phone"><div id="screen">
    <div id="statusbar"><span class="sig"><i></i><i></i><i></i><i></i><i class="off"></i></span><span>中国联通</span><span>3G</span><span class="tm">21:47</span><span>65%</span><span id="batt"><i></i></span></div>
    <div id="phoneBody"></div></div>
@@ -262,7 +268,7 @@ function openWin(id,title,icon,html,w,h){
  renderTask();return el}
 function focusWin(id){const el=openWins[id];if(!el)return;el.style.display="flex";el.style.zIndex=++zTop;renderTask()}
 function setBody(id,html){if(openWins[id])openWins[id].querySelector(".body").innerHTML=html}
-function renderTask(){$("#taskBtns").innerHTML=Object.entries(openWins).map(([id,el])=>`<button class="tbtn ${el.style.display!=="none"?"on":""}" data-task="${id}">${el.querySelector(".t").textContent}</button>`).join("");
+function renderTask(){$("#taskBtns").innerHTML=Object.entries(openWins).map(([id,el])=>`<button class="tbtn ${el.style.display!=="none"?"on":""}" data-task="${id}" title="${el.querySelector(".t").textContent}">${el.querySelector(".t").textContent}</button>`).join("");
  document.querySelectorAll("[data-task]").forEach(b=>b.onclick=()=>focusWin(b.dataset.task))}
 function fb(id,ok,html){const f=document.getElementById(id);if(f){f.className="feedback "+(ok?"ok":"no");f.innerHTML=html}}
 </script>
@@ -272,6 +278,7 @@ function renderDesk(){$("#dicons").innerHTML=DESK.map(([id,ic,nm])=>`<button cla
  document.querySelectorAll("[data-app]").forEach(b=>b.ondblclick=()=>openApp(b.dataset.app));
  document.querySelectorAll("[data-app]").forEach(b=>b.onclick=()=>{if(innerWidth<=900)openApp(b.dataset.app)})}
 function openApp(id){
+ if(id==="explorer"&&!S.loggedIn){toast("<b>需要先登录档案系统</b><br>在 IE 里打开 archive.local/login，密码一半在登录页、一半在手机里。");openApp("ie");return}
  if(id==="mail")openWin("mail","Foxmail — 收件箱","✉️",mailList(),680,540);
  if(id==="explorer"){S.explorerPath=S.zip?"case":"root";openWin("explorer","档案委托 — Windows 资源管理器","📁",explorerHTML(),720,560)}
  if(id==="computer")openWin("computer","计算机","🖥️",`<div class="pad"><h2>计算机</h2><div class="files">
@@ -283,7 +290,7 @@ function openApp(id){
  if(id==="people")openWin("people","人物档案 — 公开层","🗂️",peopleHTML(),720,560);
  if(id==="evidence")openWin("evidence","证据板","📌",evidenceHTML(),720,580);
  if(id==="timeline")openWin("timeline","时间线系统","🕰️",timelineHTML(),680,560);
- if(id==="notepad")openWin("notepad","记事本 — 调查笔记","📝",`<div class="pad"><h2>调查笔记</h2><p class="muted">记下编号、日期和你不相信的解释。本页刷新后不保留。</p><textarea class="txt" id="notesArea" rows="14" placeholder="例：登记编号 SH-2010-____；火化日期与____冲突……">${S.notes}</textarea></div>`,560,480),
+ if(id==="notepad")openWin("notepad","记事本 — 调查笔记","📝",`<div class="pad"><h2>调查笔记</h2><p class="muted">记下编号、日期和你不相信的解释。本页刷新后不保留。</p><textarea class="txt" id="notesArea" rows="14" placeholder="例：登记编号 SH-2010-____；火化日期与____冲突……">${(S.notes||"").replace(/&/g,"&amp;").replace(/</g,"&lt;")}</textarea></div>`,560,480),
    setTimeout(()=>{const a=$("#notesArea");if(a)a.oninput=()=>S.notes=a.value},0);
  if(id==="recycle")openWin("recycle","回收站","🗑️",recycleHTML(),640,500);
 }
@@ -596,7 +603,7 @@ function renderPhone(){
   ${[["未知号码 135****6093","3月19日 23:47 · 41秒","call"],["陈启明","7月16日 08:55 · 2分10秒",""],["林若岚","7月16日 10:01 · 未接",""],["未知号码","7月15日 23:12 · 未接",""]].map(([n,t,ev])=>`<div class="prow"><span class="grow"><b style="${n.includes("未知")?"color:#c62828":""}">${n}</b><br><span class="sm">${t}</span></span>${ev?`<button class="winbtn" data-act="evidence" data-id="${ev}">收入证据</button>`:""}</div>`).join("")}
   <p style="padding:12px 14px;color:#666;font-size:13px">深夜那个未知号码，尾号 6093。电脑通话清单里能查到是谁。</p></div></div>`;return}
  if(phonePage==="contacts"){
-  const list=[["chen","陈启明","138****2210"],["lin_rl","林若岚","139****5567"],["xu","许曼秋","138****1147"],["gu","顾承业","139****8821"],["zhao","赵德顺","135****6093"],["lin_xq","林秀琴","136****7732"],["shen","沈怀山","138****9026"],["zhou_jc","周敬川","137****0081"]];
+  const list=[["chen","陈启明","138****2210"],["lin_rl","林若岚","139****5567"],["xu","许曼秋","138****1147"],["gu","顾承业","139****8821"],["zhao","赵德顺",(S.solved.has("caller")||S.stage>=8)?"135****6093":"号码未保存"],["lin_xq","林秀琴","136****7732"],["shen","沈怀山","138****9026"],["zhou_jc","周敬川","137****0081"]];
   B.innerHTML=`<div class="ppage"><div class="plist">${pNav("通讯录",1)}${list.map(([img,n,num])=>`<div class="prow"><img class="av" src="${IMG[img]}" alt=""><span class="grow"><b>${n}</b><br><span class="sm">${num}</span></span></div>`).join("")}</div></div>`;return}
  if(phonePage==="photos"){
   const ph=[["register_book","登记表（半张）"],["gate","殡仪馆大门"],["street","县城街道"],["shop","沈记殡葬店"],["river","河岸"],["oldphone","旧手机"]];
@@ -894,7 +901,7 @@ const PUZZLES=[
 {id:"p30",n:30,act:5,stage:36,title:"遗体流转",type:"order",desc:"还原遗体登记与流转的真实顺序，依次点击六步。",
  items:[["f4","火化炉停炉检修"],["f1","河岸遗体被发现"],["f6","3月20日双遗体火化"],["f3","沈记殡葬店送交第二具遗体"],["f2","河岸遗体登记为顾承业"],["f5","登记表日期被提前改写"]],
  order:["f1","f2","f3","f4","f5","f6"],explain:"流转成立。人物真实档案已解锁。"},
-{id:"p31",n:31,act:6,stage:37,title:"证据可信度",type:"match",desc:"陈默（陈启明）警告：真实、错误、被错误解释的记录混在一起。把八份证据分类。",
+{id:"p31",n:31,act:6,stage:37,title:"证据可信度",type:"match",desc:"陈启明警告：真实、错误、被错误解释的记录混在一起。把八份证据分类。",
  fields:[["尸检体征","verified"],["登记表火化日期","time"],["N-17论坛帖子","unknown"],["顾承业打火机","misread"],["未知号码短信","insufficient"],["火化炉设备日志","verified"],["署名顾承业的邮件","time"],["语音备忘录标注地点","misread"]],
  options:[["verified","已验证真实"],["unknown","来源不明"],["time","时间存在矛盾"],["misread","被错误解释"],["insufficient","无法独立证明结论"]],pass:6,explain:"分类成立。你开始证明自己为什么相信每份证据。"},
 {id:"p32",n:32,act:6,stage:38,title:"人物关系终局",type:"match",desc:"补上档案室那条线，提交完整人物关系。",
@@ -969,7 +976,7 @@ function reportFormHTML(){
  return REPORT_FIELDS.map(([label],i)=>`<label style="display:block;font-size:13.5px">${label}</label><select class="txt" id="rep-${i}"><option value="">— 请选择 —</option>${REPORT_FIELDS[i][2].map(([v,t])=>`<option value="${v}">${t}</option>`).join("")}</select>`).join("")+
  `<label style="display:block;font-size:13.5px">报告正文（发生了什么、证据来自哪里、为什么其他解释不成立，至少30字）</label>
  <textarea class="txt" id="repText" rows="5" placeholder="例：河岸遗体体征四项指向梁广义，打火机是被放进衣袋的；火化炉日志证明…"></textarea>
- <p class="muted">隐藏档案 ${S.hidden.size}/6。集齐隐藏档案且报告完整，才能打开隐藏结局。提交后可返回继续调查、重新提交。</p>
+ <p class="muted">隐藏档案 ${S.hidden.size}/6。集齐5份以上隐藏档案且报告完整，才能打开隐藏结局。提交后可返回继续调查、重新提交。</p>
  <button class="winbtn" data-xact="reportSubmit" style="margin-top:8px;font-size:15px">提交完整调查报告</button><div class="feedback" id="fb-p35"></div>`}
 function showEnding(score){
  S.reportScore=score;
@@ -1095,18 +1102,24 @@ function maillabHTML(){
  <div class="feedback" id="fb-lab"></div></div>`}
 /* 存档码 */
 function savecodeHTML(){return `<div class="pad"><h2>存档码</h2>
- <p class="muted">六幕很长。把存档码复制保存，下次粘贴导入即可恢复进度（证据、谜题、隐藏档案）。存档码只存在你手里。</p>
+ <p class="muted">六幕很长。把存档码复制保存，下次粘贴导入即可恢复进度（证据、谜题、隐藏档案、笔记）。存档码只存在你手里。</p>
  <label>导出（复制保存）</label><textarea class="txt" id="saveOut" rows="4" readonly></textarea>
  <button class="winbtn" data-xact="saveExport" style="margin-top:8px">生成存档码</button>
  <label style="display:block;margin-top:16px">导入（粘贴存档码）</label><textarea class="txt" id="saveIn" rows="4" placeholder="粘贴之前保存的存档码"></textarea>
  <button class="winbtn" data-xact="saveImport" style="margin-top:8px">导入并恢复</button>
  <div class="feedback" id="fb-save"></div></div>`}
 function exportSave(){const data={stage:S.stage,solved:[...S.solved],evidence:[...S.evidence],hidden:[...S.hidden],
- zip:S.zip,backup:S.backup,memo:S.memo,netOk:S.netOk,forumIn:S.forumIn,cred:S.cred,pinged:[...S.pinged]};
+ zip:S.zip,backup:S.backup,memo:S.memo,memo2:!!S.memo2,notes:S.notes||"",mailRead:[...S.mailRead],
+ seq:S.seq||{},hintLv:S.hintLv||{},netOk:S.netOk,forumIn:S.forumIn,cred:S.cred,pinged:[...S.pinged]};
  return btoa(unescape(encodeURIComponent(JSON.stringify(data))))}
 function importSave(code){const d=JSON.parse(decodeURIComponent(escape(atob(code.trim()))));
  S.stage=d.stage;S.solved=new Set(d.solved);S.evidence=new Set(d.evidence);S.hidden=new Set(d.hidden||[]);
- S.zip=d.zip;S.backup=d.backup;S.memo=d.memo;S.netOk=d.netOk;S.forumIn=d.forumIn;S.cred=d.cred;S.pinged=new Set(d.pinged||[]);
+ S.zip=d.zip;S.backup=d.backup;S.memo=d.memo;S.memo2=!!d.memo2;
+ S.notes=typeof d.notes==="string"?d.notes:"";S.mailRead=new Set(Array.isArray(d.mailRead)?d.mailRead:[]);
+ S.seq=(d.seq&&typeof d.seq==="object"&&!Array.isArray(d.seq))?d.seq:{};
+ S.hintLv=(d.hintLv&&typeof d.hintLv==="object"&&!Array.isArray(d.hintLv))?d.hintLv:{};
+ S.netOk=d.netOk;S.forumIn=d.forumIn;S.cred=d.cred;S.pinged=new Set(d.pinged||[]);
+ const na=$("#notesArea");if(na)na.value=S.notes;
  if(S.stage>=11)unlockActs();renderDesk();renderPhone();updateGadget();
  if(openWins.reasoning)setBody("reasoning",reasoningHTML())}
 const _openApp=openApp;
@@ -1374,19 +1387,19 @@ ieHTML=function(){
  if(!S.loggedIn){
   return `<div class="addr"><span>🌐</span><input class="txt" id="ieAddr" style="flex:1;min-width:150px" value="http://archive.local/login">
   <button class="winbtn" data-xact="ieGo" style="flex:none">转到</button></div>
-  <div class="pad" style="text-align:center;padding-top:26px">
-   <div style="letter-spacing:.4em;font-size:12px;color:#5a6d7a">六幕完整版 · 35道核心谜题</div>
-   <h2 style="font-size:30px;letter-spacing:.18em;margin:8px 0 4px">烟锁殡仪馆</h2>
-   <p class="muted">2010年7月 · 山东商河县（虚构）<br>一具无名尸，一份对不上的档案，六幕追到底。电脑与手机，缺一不可。</p>
-   <div style="max-width:340px;margin:18px auto;text-align:left;background:#fff;border:1px solid #c4d3de;border-radius:8px;padding:18px 20px;box-shadow:0 8px 24px rgba(20,60,90,.18)">
-    <div style="text-align:center"><img src="${IMG.chen}" alt="陈启明" style="width:84px;height:84px;object-fit:cover;border-radius:8px;border:2px solid #d7e6f0;margin:0 auto 8px">
+  <div class="pad" style="text-align:center;padding:8px 18px 14px">
+   <div class="sysKicker" style="letter-spacing:.4em;font-size:11px;color:#5a6d7a">六幕完整版 · 35道核心谜题</div>
+   <h2 style="font-size:24px;line-height:1.3;letter-spacing:.18em;margin:4px 0 2px">烟锁殡仪馆</h2>
+   <p class="muted sysSub" style="margin:0;line-height:1.5">2010年7月 · 山东商河县（虚构）<br>一具无名尸，一份对不上的档案。电脑与手机，缺一不可。</p>
+   <div style="max-width:340px;margin:9px auto 0;text-align:left;background:#fff;border:1px solid #c4d3de;border-radius:8px;padding:11px 18px;box-shadow:0 8px 24px rgba(20,60,90,.18)">
+    <div style="text-align:center"><img class="sysAvatar" src="${IMG.chen}" alt="陈启明" style="width:44px;height:44px;object-fit:cover;border-radius:8px;border:2px solid #d7e6f0;margin:0 auto 4px">
     <b>档案系统登录</b><div class="muted">陈启明（档案整理员，2006年入职）已为你开通</div></div>
-    <label style="display:block;font-size:12.5px;margin:12px 0 3px">账号（已填好）</label>
+    <label style="display:block;font-size:12.5px;margin:7px 0 3px">账号（已填好）</label>
     <input class="txt" value="chenqm_archive" readonly>
-    <label style="display:block;font-size:12.5px;margin:10px 0 3px">密码</label>
+    <label style="display:block;font-size:12.5px;margin:6px 0 3px">密码</label>
     <input class="txt" id="sysPw" type="password" inputmode="numeric" placeholder="8位数字 · 先看手机短信">
-    <button class="winbtn" data-xact="sysLogin" style="width:100%;margin-top:14px;font-size:15px;padding:10px">登录 →</button>
-    <div id="sysErr" style="color:#b03a2a;min-height:20px;font-size:13px;margin-top:6px"></div>
+    <button class="winbtn" data-xact="sysLogin" style="width:100%;margin-top:9px;font-size:15px;padding:8px">登录 →</button>
+    <div id="sysErr" style="color:#b03a2a;min-height:18px;font-size:13px;margin-top:5px"></div>
     <label style="display:block;font-size:12.5px;margin:10px 0 3px">已有存档码？粘贴恢复进度</label>
     <textarea class="txt" id="sysSave" rows="2" placeholder="粘贴存档码" style="font-size:12px"></textarea>
     <button class="winbtn" data-xact="sysImport" style="width:100%;margin-top:8px">导入存档码并继续</button>
@@ -1556,10 +1569,12 @@ function refreshLocks(){
  menu.querySelectorAll("[data-sm]").forEach(b=>{
   b.classList.toggle("locked",!!(LOCKED[b.dataset.sm]&&!S.loggedIn))})}
 function openMenu(){
+ document.body.classList.add("overlay-open");
  refreshLocks();search.value="";filterSearch("");
  menu.classList.add("open");orb.classList.add("on");orb.setAttribute("aria-expanded","true");
  if(innerWidth>900)setTimeout(()=>search.focus(),30)}
 function closeMenu(){
+ document.body.classList.remove("overlay-open");
  menu.classList.remove("open");orb.classList.remove("on");orb.setAttribute("aria-expanded","false");
  pMenu.classList.remove("open");arrow.setAttribute("aria-expanded","false")}
 function menuOpen(){return menu.classList.contains("open")}
@@ -1707,8 +1722,9 @@ document.addEventListener("click",e=>{
 });
 /* ---- 电源：关机 / 重启 / 注销 / 锁定 / 睡眠 ---- */
 function showPower(html,state){
+ document.body.classList.add("overlay-open");
  powerState=state||"";pInner.innerHTML=html;pScreen.classList.add("show")}
-function hidePower(){pScreen.classList.remove("show");pInner.innerHTML="";powerState="";powerBusy=false}
+function hidePower(){document.body.classList.remove("overlay-open");pScreen.classList.remove("show");pInner.innerHTML="";powerState="";powerBusy=false}
 function auroraHTML(msg,sub){
  return `<div class="pw-aurora"><div class="pw-spin"></div><div class="pw-msg">${msg}</div>${sub?`<div class="pw-sub">${sub}</div>`:""}</div>`}
 function bootSequence(){

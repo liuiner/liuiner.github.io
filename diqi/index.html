@@ -10,7 +10,9 @@
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0;background:#0b0d0c;color:var(--ink);font-family:"PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;font-size:15px;line-height:1.65}
 button{font-family:inherit;cursor:pointer}
-input,textarea,select{font-family:inherit;font-size:15px}
+input,textarea,select{font-family:inherit;font-size:15px;color:#2c2a24;background:#fffdf4;caret-color:#2c2a24}
+input::placeholder,textarea::placeholder{color:#8a8271;opacity:1}
+input:not(#lockInput):-webkit-autofill{-webkit-text-fill-color:#2c2a24;caret-color:#2c2a24}
 img{max-width:100%;display:block}
 .screen{display:none;min-height:100dvh}
 .screen.on{display:block}
@@ -107,7 +109,7 @@ figure.ph figcaption{font-size:12.5px;color:#7c7562;margin-top:5px}
 .bubble.me{background:#cfe0cf;border:1px solid #a9c2ab;margin-left:auto;border-radius:12px 3px 12px 12px}
 .bubble.sys{background:transparent;border:none;color:#938c74;font-size:12.5px;text-align:center;max-width:100%}
 .chatInput{display:flex;gap:8px;padding:10px;border-top:1px solid var(--line);background:#f4efdd;flex:none}
-.chatInput input{flex:1;padding:11px;border:1px solid #b3aa8f;background:#fbf7ea;outline:none;min-width:0}
+.chatInput input{flex:1;padding:11px;border:1px solid #b3aa8f;background:#fbf7ea;color:#2c2a24;outline:none;min-width:0}
 @media(max-width:640px){.contacts{width:126px}.contact .pv{display:none}.contact img{width:32px;height:40px}}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px;padding:16px}
 .tile{background:#f7f2e2;border:1px solid #d8d0b6;padding:10px;text-align:center;color:#2c2a24;font-size:13.5px;min-height:120px}
@@ -121,7 +123,7 @@ figure.ph figcaption{font-size:12.5px;color:#7c7562;margin-top:5px}
 .fnav button{background:rgba(255,255,255,.12);color:#f2f0df;border:1px solid rgba(255,255,255,.35);padding:8px 13px;font-size:13.5px;min-height:38px}
 .fnav button.on{background:#f2f0df;color:#33503c;font-weight:700}
 .searchbar{display:flex;gap:8px;padding:14px 16px 6px}
-.searchbar input{flex:1;padding:11px 12px;border:1px solid #a9b39e;background:#fffdf4;outline:none;min-width:0}
+.searchbar input{flex:1;padding:11px 12px;border:1px solid #a9b39e;background:#fffdf4;color:#2c2a24;outline:none;min-width:0}
 .searchbar button{background:#3d5a45;color:#fff;border:none;padding:0 20px;font-size:15px;min-height:44px}
 .searchHint{padding:0 16px 10px;font-size:12.5px;color:#7c8574}
 .postRow{display:block;width:100%;text-align:left;background:#fbfaf2;border:none;border-bottom:1px solid #dde0cd;padding:13px 16px;color:#2c2a24}
@@ -179,7 +181,7 @@ table.plain th{background:#e9e1cb}
 #exitConfirm{background:#7a3325;color:#f6e8dd;border:none}
 #exitCancel{background:transparent;color:#3d4a42;border:1px solid #8d9a8c}
 .toast{position:fixed;z-index:200;left:50%;bottom:80px;transform:translateX(-50%);background:rgba(18,22,19,.95);color:#eee7d3;border:1px solid #6d7a6c;padding:11px 20px;font-size:14px;max-width:90vw;text-align:center;display:none}
-textarea.note{width:100%;height:46dvh;padding:14px;border:1px solid #b3aa8f;background:#fdfaf0;outline:none;line-height:1.9;resize:vertical}
+textarea.note{width:100%;height:46dvh;padding:14px;border:1px solid #b3aa8f;background:#fdfaf0;color:#2c2a24;outline:none;line-height:1.9;resize:vertical}
 </style>
 </head>
 <body>

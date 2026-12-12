@@ -1899,6 +1899,37 @@ confirmBox.addEventListener("click",e=>{if(e.target===confirmBox){closeConfirm()
 document.addEventListener("keydown",e=>{
  if(e.key==="Escape"&&confirmBox.classList.contains("open")){closeConfirm();orb.focus()}});
 pcOk.onclick=()=>{const kind=pendingPower;closeConfirm();if(kind)executePower(kind)};
+/* ---- 原地重置进度：不清刷新页面 ----
+   旧做法是先硬等1.6秒再 location.reload()，整页（222KB代码+28张图）
+   重新下载、解析、渲染，网慢时要等好几秒。改为直接把状态清回开局，
+   不发任何网络请求，点完立刻回到桌面。
+   INITIAL_CHATS 在此快照：此时陈启明短信已是开局文案，且存档恢复
+   （下一段脚本）还没往 CHATS 里加老罗等后期联系人。 */
+const INITIAL_CHATS=JSON.parse(JSON.stringify(CHATS));
+function resetInPlace(){
+ clearLocalSave();
+ Object.keys(openWins).forEach(id=>{openWins[id].remove();delete openWins[id]});
+ renderTask();
+ Object.assign(S,{stage:0,evidence:new Set(),solved:new Set(),hidden:new Set(),
+  mailRead:new Set(),pinged:new Set(),chainSel:new Set(),
+  zip:false,backup:false,memo:false,memo2:false,ended:false,
+  netOk:false,forumIn:false,cred:false,act2:false,loggedIn:false,
+  photoSeq:[],tlSeq:[],cmdLog:[],seq:{},hintLv:{},notes:"",
+  evTab:"board",explorerPath:"root",forumPage:"loginSys",
+  reportScore:null,reportAnswers:[],reportText:"",finalPick:null,finalNum:""});
+ Object.keys(CHATS).forEach(id=>{if(!INITIAL_CHATS[id])delete CHATS[id]});
+ Object.entries(INITIAL_CHATS).forEach(([id,c])=>{CHATS[id]=JSON.parse(JSON.stringify(c))});
+ $("#ending").style.display="none";$("#endingCard").innerHTML="";
+ const t=$("#toast");clearTimeout(t._h);t.style.display="none";
+ $("#login").style.display="none";$("#desktop").style.display="block";$("#taskbar").style.display="flex";
+ limitDesk();updateGadget();
+ phonePage="lock";phoneThread=null;phoneImg="";phoneNm="";renderPhone();
+ /* clearLocalSave 会关掉自动保存（旧版靠刷新恢复）；原地重置必须重新打开，
+    并立刻存一份开局进度，免得关页时把旧进度又写回来 */
+ saveSuppressed=false;lastSavedJson="";saveLocal(true)}
+/* 结局页的「重新开始」按钮也走原地重置，不再整页刷新 */
+window.resetGame=function(){resetInPlace();
+ toast("<b>已重置进度</b><br>先解锁手机，看陈启明的短信，他写了从哪儿进。")};
 /* ---- 电源：关机 / 重启 / 注销 / 锁定 / 睡眠 ---- */
 function showPower(html,state){
  document.body.classList.add("overlay-open");
@@ -1938,9 +1969,10 @@ function executePower(kind){
    $("#powerOnBtn").onclick=()=>bootSequence();
   },1700)}
  else if(kind==="restart"){
-  clearLocalSave();
+  resetInPlace();
   showPower(auroraHTML("正在重新启动…","正在重置当前进度"),"boot");
-  setTimeout(()=>location.reload(),1600)}
+  setTimeout(()=>{hidePower();
+   toast("<b>已重置进度</b><br>先解锁手机，看陈启明的短信，他写了从哪儿进。")},450)}
  else if(kind==="logoff"){
   showPower(auroraHTML("正在注销…"),"off");
   setTimeout(()=>{

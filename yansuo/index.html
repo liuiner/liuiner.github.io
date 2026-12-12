@@ -1680,7 +1680,7 @@ document.addEventListener("keydown",e=>{
  <div class="sm-foot">
   <label class="sm-search"><span>⌕</span><input id="smSearch" type="text" placeholder="搜索程序和文件" autocomplete="off" aria-label="搜索程序和文件"></label>
   <div class="sm-power">
-   <button id="shutdownBtn" data-pw="shutdown" title="关机：退出游戏并保存当前进度">⏻ 关机</button>
+   <button id="shutdownBtn" data-pw="shutdown" title="关机：保存当前进度并退出这个网站">⏻ 关机</button>
    <button id="powerArrow" title="更多电源选项" aria-haspopup="true" aria-expanded="false">▶</button>
   </div>
   <div id="powerMenu" role="menu" aria-label="电源选项">
@@ -1814,8 +1814,8 @@ function openHelp(){
  openWin("help","Windows 帮助和支持","?",`<div class="pad"><h2>帮助和支持</h2>
  <h3>怎么调查</h3><p>单击桌面图标打开程序。电脑与手机缺一不可：有些线索在 Foxmail 和档案里，有些在手机短信、相册和备忘录里。关键信息用「收入证据」存进证据板，推理提交时要用。</p>
  <h3>卡关怎么办</h3><p>在手机短信里问林若岚「提示」，连问三次，提示会从方向逐级具体到地址和拼法。</p>
- <h3>保存进度</h3><p>点开始菜单右下角「关机」，确认后退出游戏，当前进度会自动保存在本机；下次打开本页，会自动恢复到当前进度，什么都不用填。直接关闭网页也会保留进度。「重新启动」则会清空本机保存的进度、从头开始。</p>
- <h3>开始菜单</h3><p>点任务栏左下角的 Windows 按钮：常用程序、文档、图片、控制面板都在里面，底部可以搜索。右下角「关机」是退出游戏并保存进度，「重新启动」会重置全部进度，两者都会先弹出确认提示；另外还有注销、锁定、睡眠。</p>
+ <h3>保存进度</h3><p>点开始菜单右下角「关机」，确认后当前进度会保存在本机，并直接退出这个网站；下次打开本页，会自动恢复到当前进度，什么都不用填。直接关闭网页也会保留进度。「重新启动」则会清空本机保存的进度、从头开始。</p>
+ <h3>开始菜单</h3><p>点任务栏左下角的 Windows 按钮：常用程序、文档、图片、控制面板都在里面，底部可以搜索。右下角「关机」是保存进度并直接退出这个网站，「重新启动」会重置全部进度，两者都会先弹出确认提示；另外还有注销、锁定、睡眠。</p>
  <p class="muted">本作人物、机构、通信记录均为虚构。</p></div>`,620,540)}
 function openDocs(){
  const items=S.zip
@@ -1882,10 +1882,10 @@ function askPower(kind){
  $("#pcTitle").textContent=shutdown?"关机":"重新启动";
  $("#pcHead").textContent=shutdown?"退出游戏，并保存当前进度？":"重新启动，并重置当前进度？";
  $("#pcMsg").textContent=shutdown
-  ?"确认后将退出游戏，当前进度会自动保存在本机。下次打开本页，会自动恢复到当前进度，什么都不用填。"
+  ?"确认后将保存当前进度，并直接退出这个网站。下次打开本页，会自动恢复到当前进度，什么都不用填。"
   :"重新启动会清空当前全部进度：已解谜题、证据、隐藏档案、调查笔记和调查报告都会重置，本机保存的进度也会一并清除，且无法恢复。想保留进度，请先取消，再用「关机」退出保存。";
  $("#pcMeta").textContent=progressMeta();
- pcOk.textContent=shutdown?"退出并保存":"重置并重新启动";
+ pcOk.textContent=shutdown?"保存并退出":"重置并重新启动";
  pcOk.classList.toggle("danger",!shutdown);
  document.body.classList.add("overlay-open");
  confirmBox.classList.add("open");
@@ -1957,17 +1957,20 @@ function powerAction(kind){
 function executePower(kind){
  if(powerBusy)return;powerBusy=true;
  if(kind==="shutdown"){
+  /* 关机 = 保存进度后直接退出这个网站：先尝试关闭页面，
+     浏览器不让关（不是脚本打开的标签页）就跳到空白页；
+     连跳转都被拦下时，最后把页面本身清空成白页。 */
   saveLocal(true);
-  showPower(auroraHTML("正在退出游戏…","正在保存当前进度到本机"),"off");
+  showPower(auroraHTML("正在退出游戏…","进度已保存到本机"),"off");
   setTimeout(()=>{
-   showPower(`<div class="pw-black" style="overflow-y:auto;padding:24px 14px;box-sizing:border-box">
-    <button id="powerOnBtn" title="开机" aria-label="开机">⏻</button>
-    <div class="pw-msg" style="font-size:18px">已退出游戏 · 进度已保存到本机</div>
-    <div class="pw-sub" style="max-width:420px;line-height:1.7">${progressMeta()}<br>下次打开本页，会自动恢复到当前进度，什么都不用填。<br>现在可以直接关闭这个网页。</div>
-    <div class="pw-sub">点电源键可回到桌面，继续本次调查。</div>
-    <div class="pw-sub" style="opacity:.55">手机在右边，还亮着。</div></div>`,"off");
-   $("#powerOnBtn").onclick=()=>bootSequence();
-  },1700)}
+   try{window.close()}catch(err){}
+   setTimeout(()=>{
+    try{window.location.replace("about:blank")}catch(err){}
+    setTimeout(()=>{
+     try{document.documentElement.innerHTML='<head><title></title></head><body style="margin:0;background:#fff"></body>'}catch(err){}
+    },500);
+   },400);
+  },600)}
  else if(kind==="restart"){
   resetInPlace();
   showPower(auroraHTML("正在重新启动…","正在重置当前进度"),"boot");

@@ -24,6 +24,8 @@ img{max-width:100%;display:block}
 .bigbtn{display:block;width:min(320px,86vw);margin:12px auto;padding:14px 0;background:rgba(20,26,22,.82);color:#ece5d2;border:1px solid #6d7a6c;font-size:17px;letter-spacing:.4em;text-indent:.4em;min-height:52px}
 .bigbtn:hover{background:#2a362e;border-color:var(--accent)}
 .bigbtn:disabled{opacity:.35;cursor:default}
+.bigbtn.nosave{opacity:.45}
+#saveInfo{margin-top:14px;color:#9a937e;font-size:12.5px;letter-spacing:.08em;min-height:20px}
 #title .foot{margin-top:44px;color:#7d7869;font-size:12px;line-height:1.9}
 #intro{background:#101210}
 #intro .wrap{max-width:720px;margin:0 auto;padding:26px 18px 60px}
@@ -176,7 +178,8 @@ textarea.note{width:100%;height:46dvh;padding:14px;border:1px solid #b3aa8f;back
 <div class="sub">青 藤 B B S</div>
 <p class="warn">转学第一天，班主任只交代了一句话：<br>「晚上十点后，不要去第七教学楼。」<br>可学校平面图上，只有六栋楼。</p>
 <button class="bigbtn" id="startBtn">开 始 游 戏</button>
-<button class="bigbtn" id="continueBtn" disabled>继 续 游 戏</button>
+<button class="bigbtn nosave" id="continueBtn">继 续 游 戏</button>
+<div id="saveInfo"></div>
 <div class="foot">校园怪谈 · 论坛搜证 · 无跳吓，恐怖在字里行间<br>建议佩戴耳机，在夜里一个人玩。记得准备纸笔。</div>
 </div>
 </section>
@@ -253,10 +256,25 @@ function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;")}
 var toastTimer=null;
 function toast(t){var el=$("toast");el.textContent=t;el.style.display="block";clearTimeout(toastTimer);toastTimer=setTimeout(function(){el.style.display="none"},3400)}
 var SAVE_KEY="diqijiaoxuelou_save_v1";
-function freshState(){return{started:true,desktop:false,folder:false,forumLogin:false,verified:false,admin:false,truth:false,visited:false,hasPrint:false,originals:{},searched:{},readPosts:{},chatLog:{},hintStage:"",hintCount:0,note:"",endings:{},qingheStage:0,sound:false,clockFrozen:false}}
+function freshState(){return{started:true,screen:"intro",desktop:false,folder:false,forumLogin:false,verified:false,admin:false,truth:false,visited:false,hasPrint:false,originals:{},searched:{},readPosts:{},chatLog:{},hintStage:"",hintCount:0,note:"",endings:{},qingheStage:0,sound:false,clockFrozen:false}}
 var S=freshState();
-function save(){try{localStorage.setItem(SAVE_KEY,JSON.stringify(S))}catch(e){}}
-function loadSave(){try{var raw=localStorage.getItem(SAVE_KEY);if(!raw)return null;var o=JSON.parse(raw);if(!o||!o.started)return null;var f=freshState();for(var k in f){if(o[k]!==undefined)f[k]=o[k]}return f}catch(e){return null}}
+var memSave=null,inGame=false;
+function storeSet(v){memSave=v;try{localStorage.setItem(SAVE_KEY,v);return true}catch(e){}try{sessionStorage.setItem(SAVE_KEY,v);return true}catch(e){}return false}
+function storeGet(){try{var v=localStorage.getItem(SAVE_KEY);if(v)return v}catch(e){}try{var v2=sessionStorage.getItem(SAVE_KEY);if(v2)return v2}catch(e){}return memSave}
+function save(){S.savedAt=Date.now();storeSet(JSON.stringify(S))}
+function clearSave(){memSave=null;try{localStorage.removeItem(SAVE_KEY)}catch(e){}try{sessionStorage.removeItem(SAVE_KEY)}catch(e){}}
+function loadSave(){try{var raw=storeGet();if(!raw)return null;var o=JSON.parse(raw);if(!o||!o.started)return null;var f=freshState();for(var k in f){if(o[k]!==undefined)f[k]=o[k]}if(o.savedAt)f.savedAt=o.savedAt;return f}catch(e){return null}}
+function hasProgress(sv){return !!(sv&&sv.started)}
+function refreshContinue(){var sv=loadSave(),btn=$("continueBtn"),info=$("saveInfo");if(!btn)return sv;if(hasProgress(sv)){btn.classList.remove("nosave");btn.textContent="继 续 游 戏";var n=0;for(var k in sv.originals)if(sv.originals[k])n++;info.textContent="存档已保存"+(sv.desktop?" · 已进入桌面":"")+" · 原版帖 "+n+" / 7 · 结局 "+Object.keys(sv.endings||{}).length+" / 5"}else{btn.classList.add("nosave");btn.textContent="继 续 游 戏";info.textContent="暂无存档"}return sv}
+/* 游玩中持续存档：任何点击/输入/按键后（等本帧处理完）都写一次，关页/切后台再补写 */
+var autosaveTimer=null;
+function queueAutosave(){if(!inGame)return;clearTimeout(autosaveTimer);autosaveTimer=setTimeout(function(){if(inGame)save()},60)}
+document.addEventListener("click",queueAutosave);
+document.addEventListener("input",queueAutosave);
+document.addEventListener("keydown",queueAutosave);
+document.addEventListener("visibilitychange",function(){if(document.hidden&&inGame)save()});
+window.addEventListener("pagehide",function(){if(inGame)save()});
+window.addEventListener("beforeunload",function(){if(inGame)save()});
 function origCount(){var n=0;for(var k in S.originals)if(S.originals[k])n++;return n}
 var AC=null,rainNode=null;
 function audioInit(){if(AC)return;try{AC=new(window.AudioContext||window.webkitAudioContext)()}catch(e){}}
@@ -465,15 +483,14 @@ final:["该知道的你都知道了。论坛导航里「写帖子」，就是终
 /* ---------- 屏幕切换 ---------- */
 function show(id){var ss=document.querySelectorAll(".screen");for(var i=0;i<ss.length;i++)ss[i].classList.remove("on");$(id).classList.add("on");window.scrollTo(0,0)}
 $("titleBg").src=IMG.A1;$("introImg").src=IMG.A2;$("lockBg").src=IMG.A3;$("lockAvatar").src=IMG.B1;$("noticeImg").src=IMG.D1;$("deskBg").src=IMG.A3;
-var existing=loadSave();
-if(existing&&existing.desktop){$("continueBtn").disabled=false;$("continueBtn").textContent="继 续 游 戏"}
-$("startBtn").addEventListener("click",function(){audioInit();if(existing&&existing.desktop){if(!confirmStart())return}S=freshState();save();show("intro")});
+refreshContinue();
+$("startBtn").addEventListener("click",function(){audioInit();if(hasProgress(loadSave())){if(!confirmStart())return}S=freshState();inGame=true;save();refreshContinue();show("intro")});
 var startArmed=false;
 function confirmStart(){if(startArmed)return true;startArmed=true;$("startBtn").textContent="有存档，再点一次覆盖";setTimeout(function(){startArmed=false;$("startBtn").textContent="开 始 游 戏"},3000);return false}
-$("continueBtn").addEventListener("click",function(){audioInit();var sv=loadSave();if(sv){S=sv;enterDesktop()}else show("intro")});
-$("toLockBtn").addEventListener("click",function(){show("lock");setTimeout(function(){$("lockInput").focus()},60)});
+$("continueBtn").addEventListener("click",function(){audioInit();var sv=loadSave();if(!hasProgress(sv)){refreshContinue();toast("还没有存档。先点「开始游戏」，进度会自动保存，之后就能从这里继续。");return}S=sv;inGame=true;if(S.desktop||S.screen==="desktop"){enterDesktop();toast("已恢复存档，回到那天晚上。")}else if(S.screen==="lock"){show("lock");setTimeout(function(){$("lockInput").focus()},60)}else show("intro")});
+$("toLockBtn").addEventListener("click",function(){S.screen="lock";save();show("lock");setTimeout(function(){$("lockInput").focus()},60)});
 $("noticeBtn").addEventListener("click",function(){var c=$("noticeCard");c.style.display=c.style.display==="block"?"none":"block"});
-function tryUnlock(){var v=$("lockInput").value.trim();if(v==="402177"){S.desktop=true;save();sndBell();enterDesktop()}else{$("lockMsg").textContent="密码错误。学号后六位——入学通知书上写着呢。";sndKey()}}
+function tryUnlock(){var v=$("lockInput").value.trim();if(v==="402177"){S.desktop=true;S.screen="desktop";inGame=true;save();sndBell();enterDesktop()}else{$("lockMsg").textContent="密码错误。学号后六位——入学通知书上写着呢。";sndKey()}}
 $("unlockBtn").addEventListener("click",tryUnlock);
 $("lockInput").addEventListener("keydown",function(e){if(e.key==="Enter")tryUnlock()});
 /* ---------- 桌面 ---------- */
@@ -508,6 +525,7 @@ el.textContent=(h<10?"0":"")+h+":"+(m<10?"0":"")+m;
 }
 setInterval(tickClock,10000);
 function enterDesktop(){
+inGame=true;S.desktop=true;S.screen="desktop";save();
 show("desktop");renderIcons();tickClock();
 $("soundBtn").textContent=S.sound?"🔊 环境音":"🔇 环境音";
 if(S.sound){audioInit();rainStart()}
@@ -985,7 +1003,7 @@ show("ending");window.scrollTo(0,0);
 if(n===5)sndBell();else sndStep();
 }
 $("endingBackBtn").addEventListener("click",function(){enterDesktop();if(openWins.forum)focusWin("forum")});
-$("endingRestartBtn").addEventListener("click",function(){S=freshState();save();Object.keys(openWins).forEach(function(id){openWins[id].remove()});openWins={};forumView="list";forumPostId=null;searchResults=null;show("title");$("continueBtn").disabled=true;$("continueBtn").textContent="继 续 游 戏"});
+$("endingRestartBtn").addEventListener("click",function(){S=freshState();inGame=false;clearSave();Object.keys(openWins).forEach(function(id){openWins[id].remove()});openWins={};forumView="list";forumPostId=null;searchResults=null;show("title");refreshContinue()});
 document.addEventListener("keydown",function(e){if(e.key&&e.key.length===1)sndKey()});
 </script>
 </body>

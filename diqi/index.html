@@ -27,7 +27,7 @@ img{max-width:100%;display:block}
 .bigbtn.nosave{opacity:.45}
 #saveInfo{margin-top:14px;color:#9a937e;font-size:12.5px;letter-spacing:.08em;min-height:20px}
 #title .foot{margin-top:44px;color:#7d7869;font-size:12px;line-height:1.9}
-#intro{background:#101210}
+#intro{position:relative;background:#101210}
 #intro .wrap{max-width:720px;margin:0 auto;padding:26px 18px 60px}
 #intro img.hero{width:100%;height:300px;object-fit:cover;filter:saturate(.75)}
 .arch{background:var(--paper);color:#2c2a24;padding:26px 24px;margin-top:-46px;position:relative;box-shadow:0 10px 34px rgba(0,0,0,.55)}
@@ -165,6 +165,19 @@ table.plain th{background:#e9e1cb}
 #ending .morph img.top{animation:morphfade 9s ease-in-out infinite alternate}
 @keyframes morphfade{0%,35%{opacity:1}65%,100%{opacity:0}}
 @media(prefers-reduced-motion:reduce){#ending .morph img.top{animation:none;opacity:.45}}
+#taskbar .tb-btn.exit{background:#3a2c28;border-color:#8a4a3a;color:#f0c9bb}
+#taskbar .tb-btn.exit:hover{background:#4a342c;border-color:#b8452f}
+.exitCorner{position:absolute;top:12px;right:12px;z-index:5;background:rgba(20,26,22,.85);color:#f0c9bb;border:1px solid #8a4a3a;padding:9px 16px;font-size:14px;letter-spacing:.2em;text-indent:.2em;min-height:42px}
+.exitCorner:hover{background:#4a342c}
+#exitModal{position:fixed;inset:0;z-index:300;background:rgba(5,7,6,.72);display:none;align-items:center;justify-content:center;padding:20px}
+#exitModal.on{display:flex}
+#exitModal .card{background:var(--paper);color:#2c2a24;max-width:340px;width:100%;padding:26px 24px 22px;text-align:center;box-shadow:0 14px 44px rgba(0,0,0,.6)}
+#exitModal .card p{margin:0 0 6px;font-size:16.5px}
+#exitModal .card .sub2{font-size:13px;color:#7c7562;margin-bottom:20px}
+#exitModal .row{display:flex;gap:10px}
+#exitModal .row button{flex:1;padding:12px 0;font-size:15px;letter-spacing:.12em;min-height:48px}
+#exitConfirm{background:#7a3325;color:#f6e8dd;border:none}
+#exitCancel{background:transparent;color:#3d4a42;border:1px solid #8d9a8c}
 .toast{position:fixed;z-index:200;left:50%;bottom:80px;transform:translateX(-50%);background:rgba(18,22,19,.95);color:#eee7d3;border:1px solid #6d7a6c;padding:11px 20px;font-size:14px;max-width:90vw;text-align:center;display:none}
 textarea.note{width:100%;height:46dvh;padding:14px;border:1px solid #b3aa8f;background:#fdfaf0;outline:none;line-height:1.9;resize:vertical}
 </style>
@@ -184,6 +197,7 @@ textarea.note{width:100%;height:46dvh;padding:14px;border:1px solid #b3aa8f;back
 </div>
 </section>
 <section id="intro" class="screen">
+<button class="exitBtn exitCorner" type="button">⏻ 退出</button>
 <div class="wrap">
 <img class="hero" id="introImg" alt="黄昏的校门">
 <div class="arch">
@@ -208,6 +222,7 @@ textarea.note{width:100%;height:46dvh;padding:14px;border:1px solid #b3aa8f;back
 </div>
 </section>
 <section id="lock" class="screen">
+<button class="exitBtn exitCorner" type="button">⏻ 退出</button>
 <img class="bg" id="lockBg" alt="">
 <div class="inner">
 <img class="avatar" id="lockAvatar" alt="林小满证件照">
@@ -232,6 +247,7 @@ textarea.note{width:100%;height:46dvh;padding:14px;border:1px solid #b3aa8f;back
 <div id="winLayer"></div>
 <div id="taskbar">
 <button class="tb-btn" id="soundBtn" title="环境音开关">🔇 环境音</button>
+<button class="tb-btn exit exitBtn" type="button" title="存档并退出到标题页">⏻ 退出</button>
 <span class="sp"></span>
 <span id="clock">21:47</span>
 </div>
@@ -247,6 +263,16 @@ textarea.note{width:100%;height:46dvh;padding:14px;border:1px solid #b3aa8f;back
 <button class="bigbtn" id="endingRestartBtn">从 头 开 始</button>
 </div>
 </section>
+<div id="exitModal" role="dialog" aria-modal="true" aria-label="退出确认">
+<div class="card">
+<p>已存档，退出到标题页？</p>
+<div class="sub2">进度已经保存，之后点「继续游戏」就能回到这里。</div>
+<div class="row">
+<button id="exitCancel" type="button">继续玩</button>
+<button id="exitConfirm" type="button">退出到标题页</button>
+</div>
+</div>
+</div>
 <div class="toast" id="toast"></div>
 <script>
 "use strict";
@@ -1004,6 +1030,13 @@ if(n===5)sndBell();else sndStep();
 }
 $("endingBackBtn").addEventListener("click",function(){enterDesktop();if(openWins.forum)focusWin("forum")});
 $("endingRestartBtn").addEventListener("click",function(){S=freshState();inGame=false;clearSave();Object.keys(openWins).forEach(function(id){openWins[id].remove()});openWins={};forumView="list";forumPostId=null;searchResults=null;show("title");refreshContinue()});
+/* ---------- 退出键：先存档，确认后回标题页，不清存档 ---------- */
+function askExit(){save();$("exitModal").classList.add("on");setTimeout(function(){$("exitCancel").focus()},60)}
+document.querySelectorAll(".exitBtn").forEach(function(b){b.addEventListener("click",askExit)});
+$("exitCancel").addEventListener("click",function(){$("exitModal").classList.remove("on")});
+$("exitModal").addEventListener("click",function(e){if(e.target===$("exitModal"))$("exitModal").classList.remove("on")});
+document.addEventListener("keydown",function(e){if(e.key==="Escape")$("exitModal").classList.remove("on")});
+$("exitConfirm").addEventListener("click",function(){save();inGame=false;rainStop();$("exitModal").classList.remove("on");show("title");refreshContinue();toast("已存档。点「继续游戏」就能回到那天晚上。")});
 document.addEventListener("keydown",function(e){if(e.key&&e.key.length===1)sndKey()});
 </script>
 </body>

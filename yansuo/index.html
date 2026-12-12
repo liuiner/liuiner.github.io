@@ -122,7 +122,20 @@ input.txt,textarea.txt{width:100%;padding:9px 11px;border:1px solid #a9c0cf;bord
 .pphotos{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;padding:3px;background:#000}
 .pphotos button{border:none;padding:0;background:none}.pphotos img{width:100%;height:82px;object-fit:cover}
 .note{background:repeating-linear-gradient(#fffbe8 0 27px,#e8dfae 27px 28px);min-height:100%;padding:14px 16px;font-size:14.5px;line-height:28px;color:#333}
-#phoneToggle{display:none}
+#phoneWrap{transition:transform .38s ease,opacity .3s ease,visibility 0s}
+#desktop{transition:right .38s ease}
+#phoneCollapseBtn{position:absolute;left:-30px;top:96px;z-index:5;width:30px;min-height:104px;border:1px solid rgba(255,255,255,.55);border-right:none;border-radius:10px 0 0 10px;background:linear-gradient(rgba(38,68,92,.88),rgba(16,36,52,.92));color:#eaf5fc;font-size:12.5px;letter-spacing:.18em;writing-mode:vertical-rl;padding:12px 0;box-shadow:-6px 8px 20px #0007}
+#phoneCollapseBtn:hover{filter:brightness(1.25)}
+#phoneTab{position:absolute;right:0;top:50%;transform:translateY(-50%);z-index:135;display:none;width:38px;min-height:132px;border:1px solid rgba(255,255,255,.6);border-right:none;border-radius:12px 0 0 12px;background:linear-gradient(rgba(38,68,92,.92),rgba(16,36,52,.95));color:#fff;font-size:13px;letter-spacing:.2em;writing-mode:vertical-rl;padding:14px 0;box-shadow:-8px 10px 26px #0008}
+#phoneTab:hover{filter:brightness(1.3)}
+@media(min-width:901px){
+ body.phone-collapsed #phoneWrap{transform:translate(calc(100% + 56px),-50%);opacity:0;visibility:hidden;pointer-events:none;transition:transform .38s ease,opacity .3s ease,visibility 0s linear .38s}
+ body.phone-collapsed #desktop{right:0}
+ body.phone-collapsed #toast{right:54px}
+ body.phone-collapsed #powerScreen{right:0}
+ body.phone-collapsed #phoneTab{display:block}
+}
+@media(prefers-reduced-motion:reduce){#phoneWrap,#desktop{transition:none}}
 #ending{position:absolute;inset:0;z-index:100;background:rgba(4,8,12,.95);display:none;align-items:flex-start;justify-content:center;padding:22px;color:#e8e2d2;overflow-y:auto}
 #ending .card{max-width:780px;width:100%;margin:auto;text-align:center;line-height:1.9}
 #ending .truth{text-align:left;margin:26px auto;max-width:720px;font-size:14.5px;line-height:1.85}
@@ -209,9 +222,10 @@ select.txt{width:100%;padding:9px 11px;border:1px solid #a9c0cf;border-radius:4p
   <div id="wins"></div>
  </div>
  <div id="taskbar"><button id="orb" title="开始">⊞</button><span id="taskBtns" style="display:flex;gap:6px"></span>
-  <button class="tbtn" id="phoneToggle">📱 手机</button><div id="clock">21:47<br>2010/7/16</div></div>
+  <button class="tbtn" id="phoneToggle" aria-expanded="true" title="收起 / 展开手机">📱 收起手机</button><div id="clock">21:47<br>2010/7/16</div></div>
  <div id="toast"></div><button id="mobilePhoneBtn" style="display:none;position:absolute;right:14px;bottom:calc(56px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:90;background:linear-gradient(#fdfdfd,#b9d4e8);border:1px solid #5b7d94;border-radius:22px;padding:11px 18px;min-height:44px;color:#123;font-size:14.5px;box-shadow:0 8px 24px #0008">📱 手机（看短信）</button>
- <div id="phoneWrap"><div id="phone"><div id="screen">
+ <button id="phoneTab" aria-expanded="false" title="展开手机">展开手机</button>
+ <div id="phoneWrap"><button id="phoneCollapseBtn" aria-expanded="true" title="收起手机">收起手机</button><div id="phone"><div id="screen">
    <div id="statusbar"><span class="sig"><i></i><i></i><i></i><i></i><i class="off"></i></span><span>中国联通</span><span>3G</span><span class="tm">21:47</span><span>65%</span><span id="batt"><i></i></span></div>
    <div id="phoneBody"></div></div>
   <button id="homeBtn" title="主屏幕">▢</button></div></div>
@@ -290,7 +304,7 @@ const DESK=[["computer","🖥️","计算机"],["mail","✉️","Foxmail"],["exp
 function renderDesk(){$("#dicons").innerHTML=DESK.map(([id,ic,nm])=>`<button class="dicon" data-app="${id}"><span class="ic">${ic}</span>${nm}${id==="mail"&&S.mailRead.size<2?'<span class="badge">2</span>':""}</button>`).join("");
  document.querySelectorAll("[data-app]").forEach(b=>b.onclick=()=>openApp(b.dataset.app))}
 function openApp(id){
- if(id==="explorer"&&!S.loggedIn){toast("<b>需要先登录档案系统</b><br>在 IE 里打开 archive.local/login，密码一半在登录页、一半在手机里。");openApp("ie");return}
+ if(id==="explorer"&&!S.loggedIn){toast("<b>还没登录</b><br>先解锁手机，看陈启明的短信，他写了从哪儿进。");return}
  if(id==="mail")openWin("mail","Foxmail — 收件箱","✉️",mailList(),680,540);
  if(id==="explorer"){S.explorerPath=S.zip?"case":"root";openWin("explorer","档案委托 — Windows 资源管理器","📁",explorerHTML(),720,560)}
  if(id==="computer")openWin("computer","计算机","🖥️",`<div class="pad"><h2>计算机</h2><div class="files">
@@ -674,8 +688,23 @@ document.addEventListener("click",e=>{
   else $("#memoFb").textContent="密码不对。想想谁的号码后四位最常被提及。"}
 });
 $("#homeBtn").onclick=()=>{phonePage="home";phoneThread=null;renderPhone()};
-$("#phoneToggle").onclick=()=>$("#phoneWrap").classList.toggle("show");
-$("#mobilePhoneBtn").onclick=()=>$("#phoneWrap").classList.toggle("show");
+function syncPhoneBtns(){
+ const open=innerWidth<=900?$("#phoneWrap").classList.contains("show"):!document.body.classList.contains("phone-collapsed");
+ $("#phoneToggle").textContent=open?"📱 收起手机":"📱 展开手机";
+ $("#mobilePhoneBtn").textContent=open?"📱 收起手机":"📱 手机（看短信）";
+ ["#phoneToggle","#mobilePhoneBtn","#phoneTab","#phoneCollapseBtn"].forEach(sel=>$(sel).setAttribute("aria-expanded",open))}
+function setPhoneOpen(open){
+ if(innerWidth<=900){$("#phoneWrap").classList.toggle("show",open);if(open)document.body.classList.remove("phone-collapsed")}
+ else{document.body.classList.toggle("phone-collapsed",!open);if(open)$("#phoneWrap").classList.remove("show")}
+ syncPhoneBtns()}
+function togglePhone(){
+ const open=innerWidth<=900?$("#phoneWrap").classList.contains("show"):!document.body.classList.contains("phone-collapsed");
+ setPhoneOpen(!open)}
+$("#phoneToggle").onclick=togglePhone;
+$("#mobilePhoneBtn").onclick=togglePhone;
+$("#phoneTab").onclick=()=>setPhoneOpen(true);
+$("#phoneCollapseBtn").onclick=()=>setPhoneOpen(false);
+addEventListener("resize",syncPhoneBtns);syncPhoneBtns();
 /* login */
 function tryLogin(){
  const v=$("#loginPw").value.trim();
@@ -1466,9 +1495,11 @@ phonePage="lock";renderPhone();
 <script>
 /* ===== 开场：直接Win7桌面 + IE档案系统登录页 ===== */
 S.loggedIn=false;
-OBJECTIVES[0]="在IE里登录档案系统（先解锁手机看短信）";
+OBJECTIVES[0]="先解锁手机，看陈启明的短信";
 HINTS[0]=["密码两半：一半在IE登录页，一半在手机里。","前半：陈启明的入职年份（IE登录页写着）。后半：你本机号码后四位（手机 设置→关于本机）。","2006 + 4729 = 20064729。"];
-if(CHATS.chen)CHATS.chen.msgs.forEach(m=>{m[1]=m[1].replace("登录界面有","浏览器登录页有").replace("账号给你写好了：chenqm_archive，正常填。","档案系统地址在IE地址栏里，账号给你写好了：chenqm_archive，正常填。")});
+if(CHATS.chen){CHATS.chen.msgs[0][1]="档案系统地址是 archive.local/login，账号给你写好了：chenqm_archive，正常填。";
+CHATS.chen.msgs[1][1]=CHATS.chen.msgs[1][1].replace("登录界面有","浏览器登录页上写着");
+CHATS.chen.msgs[2][1]="两边拼起来，8位。电脑不会自己弹页面——你点桌面上的「Internet Explorer」图标，把浏览器打开登录，登录后先看邮件。"}
 const FULL_DESK=DESK.slice();
 function limitDesk(){DESK.length=0;DESK.push(["computer","🖥️","计算机"],["ie","🌐","Internet Explorer"],["notepad","📝","记事本"]);renderDesk()}
 function restoreDesk(){DESK.length=0;FULL_DESK.forEach(d=>DESK.push(d));renderDesk();
@@ -1517,14 +1548,13 @@ document.addEventListener("click",e=>{
   catch(err){const e2=$("#sysErr");if(e2)e2.textContent="存档码无法识别，检查是否复制完整。"}}});
 document.addEventListener("keydown",e=>{
  if(e.key==="Enter"&&document.activeElement&&document.activeElement.id==="sysPw")tryLogin()});
-/* 初始状态：Win7桌面 + IE登录页 + 手机锁屏 */
+/* 初始状态：Win7桌面 + 手机锁屏。IE 不自动打开，玩家按手机短信自己点开 */
 (function(){
  $("#login").style.display="none";
  $("#desktop").style.display="block";
  $("#taskbar").style.display="flex";
  S.forumPage="loginSys";
  limitDesk();updateGadget();
- openApp("ie");
  phonePage="lock";renderPhone();
 })();
 </script>
@@ -1809,8 +1839,8 @@ document.addEventListener("click",e=>{
  if(sm){
   const id=sm.dataset.sm;closeMenu();
   if(LOCKED[id]&&!S.loggedIn){
-   toast("<b>需要先登录档案系统</b><br>在 IE 里打开 archive.local/login，密码一半在登录页、一半在手机里。");
-   openApp("ie");return}
+   toast("<b>还没登录</b><br>先解锁手机，看陈启明的短信，他写了从哪儿进。");
+   return}
   if(id==="docs")openDocs();
   else if(id==="pics")openPics();
   else if(id==="music")openMusic();
@@ -1860,9 +1890,9 @@ function powerAction(kind){
   showPower(auroraHTML("正在注销…"),"off");
   setTimeout(()=>{
    Object.keys(openWins).forEach(id=>{openWins[id].remove();delete openWins[id]});
-   renderTask();S.loggedIn=false;S.forumPage="loginSys";limitDesk();openApp("ie");
+   renderTask();S.loggedIn=false;S.forumPage="loginSys";limitDesk();
    hidePower();
-   toast("<b>已注销</b><br>档案系统已退出。在 IE 里重新登录，桌面和调查进度都会恢复。");
+   toast("<b>已注销</b><br>档案系统已退出。自己点桌面上的 Internet Explorer 重新登录，桌面和调查进度都会恢复。");
   },1400)}
  else if(kind==="lock"){
   showPower(`<div class="pw-aurora">

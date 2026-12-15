@@ -146,15 +146,39 @@ input.txt,textarea.txt{width:100%;padding:9px 11px;border:1px solid #a9c0cf;bord
 }
 @media(prefers-reduced-motion:reduce){#phoneWrap,#desktop{transition:none}}
 #ending{position:absolute;inset:0;z-index:1000;background:rgba(4,8,12,.95);display:none;align-items:flex-start;justify-content:center;padding:22px;color:#e8e2d2;overflow-y:auto}
-#ending .card{max-width:780px;width:100%;margin:auto;text-align:center;line-height:1.9}
+#ending{--accent:#ffd98a;--panel:#16222e;--line:#3a4a55}
+#ending[data-kind="wrong"]{--accent:#ff7a6b;--panel:#2a100d;--line:#6e2a22;background:radial-gradient(120% 90% at 50% 0%,rgba(120,20,12,.55),rgba(10,3,3,.97) 70%)}
+#ending[data-kind="surface"]{--accent:#d8c26a;--panel:#242114;--line:#5c532e;background:radial-gradient(120% 90% at 50% 0%,rgba(110,96,40,.4),rgba(12,11,6,.97) 70%)}
+#ending[data-kind="full"]{--accent:#ffd98a;--panel:#16222e;--line:#3a4a55;background:radial-gradient(120% 90% at 50% 0%,rgba(30,60,90,.5),rgba(4,8,12,.97) 70%)}
+#ending[data-kind="hidden"]{--accent:#7fe0c3;--panel:#0d2420;--line:#2c5a4c;background:radial-gradient(120% 90% at 50% 0%,rgba(16,90,70,.5),rgba(2,10,8,.98) 72%)}
+#ending .card{position:relative;max-width:780px;width:100%;margin:auto;text-align:center;line-height:1.9}
 #ending .truth{text-align:left;margin:26px auto;max-width:720px;font-size:14.5px;line-height:1.85}
-#ending .truth h3{color:#ffd98a;letter-spacing:.12em;margin:24px 0 8px;font-size:16px}
+#ending .truth h3{color:var(--accent);letter-spacing:.12em;margin:24px 0 8px;font-size:16px}
 #ending .ttable{width:100%;border-collapse:collapse;margin:8px 0 14px;font-size:13.5px}
-#ending .ttable th,#ending .ttable td{border:1px solid #3a4a55;padding:7px 9px;vertical-align:top;text-align:left}
-#ending .ttable th{background:#16222e;color:#cfe6f4;white-space:nowrap}
+#ending .ttable th,#ending .ttable td{border:1px solid var(--line);padding:7px 9px;vertical-align:top;text-align:left}
+#ending .ttable th{background:var(--panel);color:#cfe6f4;white-space:nowrap}
 @media(max-width:560px){#ending{padding:14px 10px}#ending .ttable th{white-space:normal}}
 #ending h2{letter-spacing:.3em;font-size:28px;color:#fff}
 #ending .sms{background:#1c2a1c;border:1px solid #4a6a4a;border-radius:14px;padding:13px 18px;margin:18px auto;max-width:440px;text-align:left}
+#ending .epilogue{font-size:19px;letter-spacing:.14em;color:var(--accent);margin:14px auto 4px;max-width:640px}
+#ending .seal{position:absolute;top:2px;right:2px;transform:rotate(8deg);color:var(--accent);border:2px solid var(--accent);padding:6px 10px;font-size:14px;letter-spacing:.3em;text-indent:.3em;opacity:.92;pointer-events:none}
+#ending[data-kind="wrong"] .seal{border-style:double;border-width:4px;border-radius:3px}
+#ending[data-kind="surface"] .seal{border-style:dashed;border-radius:3px;transform:rotate(-6deg)}
+#ending[data-kind="full"] .seal{border-radius:50%;width:86px;height:86px;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.5;padding:8px;box-sizing:border-box}
+#ending[data-kind="hidden"] .seal{border-color:#e8c476;color:#e8c476;border-radius:6px;box-shadow:0 0 18px rgba(232,196,118,.35) inset}
+#ending .consequence{text-align:left;margin:22px auto;max-width:720px;border:1px solid var(--line);border-top:3px solid var(--accent);background:var(--panel);padding:14px 18px;font-size:14.5px;line-height:1.85}
+#ending .consequence b{color:var(--accent);letter-spacing:.15em}
+#ending .mark{display:inline-block;vertical-align:2px;margin-left:10px;padding:1px 8px;font-size:11.5px;letter-spacing:.08em;border:1px solid var(--accent);color:var(--accent);border-radius:2px;white-space:nowrap}
+#ending .legend{text-align:left;max-width:720px;margin:18px auto 0;font-size:13px;color:#cbb}
+#ending tr.bad td{background:rgba(255,90,70,.09)}
+#ending[data-kind="surface"] tr.bad td{background:rgba(216,194,106,.1)}
+#ending .doorNote{margin:26px auto;max-width:640px;border:1px dashed var(--accent);padding:16px 20px;color:#f0e6cc;line-height:1.9}
+#ending .cabinet{margin:24px auto 6px;max-width:420px;border:2px solid #2c5a4c;background:linear-gradient(#12312a,#0a1f1a);padding:14px}
+#ending .cabinet .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+#ending .cabinet .drawer{border:1px solid #356354;color:#7fae9d;padding:12px 0;font-size:13px;letter-spacing:.2em;background:#0e2822}
+#ending .cabinet .drawer.open{color:#0a1f1a;background:linear-gradient(#ffe9b0,#e8c476);border-color:#ffe9b0;font-weight:bold;box-shadow:0 0 22px rgba(232,196,118,.65);transform:translateY(3px)}
+#ending .cabinet .cap{margin-top:12px;color:#bfe8d8;font-size:13px;letter-spacing:.25em}
+@media(max-width:560px){#ending .seal{position:static;display:inline-block;margin-bottom:10px}#ending[data-kind="full"] .seal{display:flex;margin:0 auto 10px}#ending .epilogue{font-size:16.5px}}
 .cmd{background:#0c0c0c;color:#c8f0c8;font-family:Consolas,"Courier New",monospace;font-size:13.5px;line-height:1.65;padding:14px 16px;min-height:340px;white-space:pre-wrap;word-break:break-all}
 .cmd .dim{color:#7a9a7a}.cmd .warn{color:#ffd98a}
 .cmdbar{display:flex;gap:8px;padding:10px;background:#1a1a1a}
@@ -670,7 +694,7 @@ function ending(){S.ended=true;updateGadget();
  <p>桌面上多了一个从未见过的文件夹：<b>OLD_NETWORK</b></p>
  <p class="muted" style="color:#aab">已解谜题 ${S.solved.size}/11 · 收集证据 ${S.evidence.size}/${Object.keys(EVIDENCE).length}<br>第二幕《不存在的网络》待开发。</p>
  <button class="winbtn" onclick="resetGame()">重新开始第一幕</button>`;
- $("#ending").style.display="flex"}
+ $("#ending").dataset.kind="";$("#ending").style.display="flex"}
 </script>
 <script>
 /* iPhone 4 / iOS 4 */
@@ -1026,7 +1050,7 @@ ending=function(){S.ended=true;updateGadget();
  <p>桌面上多了一个从未见过的文件夹：<b>OLD_NETWORK</b></p>
  <p style="color:#aab">核心谜题 ${coreCount()}/35 · 证据 ${S.evidence.size}/${Object.keys(EVIDENCE).length} · 隐藏档案 ${S.hidden.size}/6</p>
  <button class="winbtn" data-xact="enterAct2" style="font-size:16px;padding:12px 26px">进入第二幕《不存在的网络》→</button>`;
- $("#ending").style.display="flex"};
+ $("#ending").dataset.kind="";$("#ending").style.display="flex"};
 </script>
 <script>
 /* ===== 谜题定义 06-35 ===== */
@@ -1154,11 +1178,14 @@ const REPORT_CONTRA=[
 "顾承业3月16日已死，3月20日的短信只能由拿走他手机的赵德顺冒充发出；3月19日23:47赵德顺拨打该号码，是在确认手机仍在自己控制中。",
 "N-17注册邮箱尾号8821对应顾承业，但3月登录来自县城南（赵德顺使用）、7月登录来自档案室网段（周敬川留痕），凭证只对应一次7月会话——注册人、设备主人、使用者不是同一个人，林秀琴只是4月后接手旧手机的无辜者。",
 "罗建民收到的具体金额、许曼秋是否知晓顾承业已死，现有证据无法独立证明；报告必须保留不确定性，不能写成全部确定。"];
-function truthSectionsHTML(){
+function truthSectionsHTML(kind,ans){
+ const wrongIdx=REPORT_FIELDS.map((f,i)=>i).filter(i=>!ans||ans[i]!==REPORT_FIELDS[i][1]);
+ const mark=idx=>(kind==="wrong"||kind==="surface")&&idx.some(i=>wrongIdx.includes(i))?`<span class="mark">${kind==="wrong"?"与你的结论不符":"你未揭开"}</span>`:"";
+ const legend=kind==="wrong"?`<p class="legend">以下复盘中，标有「与你的结论不符」的段落，正是你的报告与证据对不上的地方。</p>`:kind==="surface"?`<p class="legend">以下复盘中，标有「你未揭开」的段落，是你的报告没有触及、被表面结论盖住的部分。</p>`:"";
  return `<div class="truth">
- <h3>完整真相复盘</h3>
+ <h3>完整真相复盘${mark([0,1,2,3,4,5,6,7,8])}</h3>${legend}
  <p>这不是一起命案，是<b>两起命案被一份档案装在了一起</b>。第一案：有人雇凶杀沈怀山，接活的梁广义反悔后被同伙周世昌杀害，遗体被伪装成顾承业。第二案：顾承业本人死于鸡场，沈怀山与赵德顺把他的遗体以无名尸送进殡仪馆，与河岸遗体共用同一个编号、同一天火化。登记表上的每一个矛盾，都是人为制造的。</p>
- <h3>一、完整时间线</h3>
+ <h3>一、完整时间线${mark([0,1,2,3,6,7])}</h3>
  <table class="ttable">
  <tr><th>时间</th><th>发生了什么</th></tr>
  <tr><td>3月上旬</td><td>许曼秋与顾承业出钱雇凶，目标是沈怀山；罗建民牵线，周世昌与梁广义接活。通话链：许→罗14次、罗→周11次、周→梁9次、顾→罗6次，许曼秋从不直接联系周世昌。</td></tr>
@@ -1177,9 +1204,9 @@ function truthSectionsHTML(){
  <tr><td>7月15日</td><td>档案柜07盘点：应有41份、实有40份，缺失的是3月20日原始火化日志复印件。23:12有人访问登记表扫描件，未知号码短信也在此时发出。</td></tr>
  <tr><td>7月16—17日</td><td>陈启明委托你查清档案为何对不上；周敬川提醒「不要把未经核实的推断写进正式报告」；陈启明随后警告：真实记录、错误记录和被错误解释的记录被混在了一起。</td></tr>
  </table>
- <h3>二、两案的关系</h3>
+ <h3>二、两案的关系${mark([0,1,2,3,4])}</h3>
  <p><b>第一案（梁广义案）</b>：雇凶链条的末端。许曼秋与顾承业出钱、罗建民牵线、周世昌与梁广义接活，目标原本是沈怀山；梁广义反悔后被周世昌杀害，遗体被伪装成出资人顾承业——顾已失联两天，是现成的身份；雇主「已死」，雇凶链条便断在死人身上，周世昌好拿尾款脱身，梁只算失踪，无人深究。<b>第二案（顾承业案）</b>：雇凶目标沈怀山反杀入局——他与赵德顺参与了顾承业之死，并利用殡葬店身份与殡仪馆流程造假。<b>交叉点在3月17日的登记表</b>：一个编号SH-2010-0417装下两具遗体，假顾承业（梁广义）的「已火化」记录，掩护了真顾承业以无名尸送交、双遗体同日火化；死后短信与假邮件则让顾承业在通信记录里「活」到了3月21日。</p>
- <h3>三、每个人做了什么</h3>
+ <h3>三、每个人做了什么${mark([2,3,4,5,6,7])}</h3>
  <table class="ttable">
  <tr><th>人物</th><th>真实角色</th></tr>
  <tr><td>沈怀山</td><td>雇凶的目标，也是第二案参与者与档案造假者：3月16日晚与赵德顺去鸡场，送交顾承业遗体，模仿刘师傅签字，改写火化日期。</td></tr>
@@ -1195,9 +1222,9 @@ function truthSectionsHTML(){
  <tr><td>林若岚</td><td>数字取证顾问；她曾接触过论坛备份索引的残片，所以知道这批数据不干净。</td></tr>
  <tr><td>周敬川</td><td>档案室负责人，删页者也是留门者：7月10日删掉登记页副本、整理收藏夹、用N-17留痕——他掩盖了真相，也留了一扇门。</td></tr>
  </table>
- <h3>四、证据链（为什么可信）</h3>
+ <h3>四、证据链（为什么可信）${mark([0,1,5,6,7,8])}</h3>
  <p><b>身份</b>：尸检体征四项（168cm/40码/O型/左臂旧骨折）与梁广义逐项吻合，身体不会说谎；打火机可以被放进衣袋，所以物品证据被错误解释了。<b>火化</b>：停炉检修记录、刘师傅休假记录与火化炉设备日志互相印证（3月20日0417-A/B双火化），设备日志比登记表可信；签字笔迹走势指向沈怀山。<b>通信</b>：通话密度还原雇凶链条；短信真实顺序（雇凶→牵线→约人→反悔→警告→假短信）与死亡日期冲突，证明死后短信是冒充；邮件附件早于邮件十天、发信IP在宿舍区，证明假邮件是拼凑；语音环境音证明录音地点是鸡场而非标注的殡仪馆。<b>账号</b>：N-17注册邮箱尾号8821对应顾承业，但3月与7月登录地点不同、凭证只对应一次7月会话——账号、设备、使用者必须分开。<b>档案</b>：同号两页登记、尸检编号0471的末两位调换、死亡证明日期、文件创建/修改/访问三时间与回收站删页日期（7月10日）互锁，证明每一处异常都有人为原因，没有一处是录入粗糙。</p>
- <h3>五、仍未解的不确定性</h3>
+ <h3>五、仍未解的不确定性${mark([8])}</h3>
  <p>以下部分现有证据<b>无法独立证明</b>，报告中不应写成定论：罗建民收到的具体金额；许曼秋是否知晓顾承业已死（她收到的短信是假的，但她信了几分，无从证明）；3月16日晚鸡场里谁亲手动的手、具体经过如何；打火机由谁放进梁广义衣袋；尸检编号0471由谁调换；周敬川删页留痕的真实动机——掩盖，还是留门；未知号码短信的发送者；两份骨灰确切的去向；林若岚接触过的论坛残片从何而来。</p>
  </div>`}
 function showEnding(score,answers,text){
@@ -1208,10 +1235,16 @@ function showEnding(score,answers,text){
  const kind=hiddenOk?"hidden":score>=8?"full":score>=5?"surface":"wrong";
  const titles={wrong:"结局一 · 错误定案",surface:"结局二 · 表面真相",full:"结局三 · 完整真相",hidden:"结局四 · 隐藏档案"};
  const bodies={
- wrong:"报告交上去了。身份判断是错的——登记表骗了你。下面是复核：你的结论哪里和证据对不上。返回可改，可重交。",
- surface:"主要关系找到了。通信记录和档案的矛盾，还没解释完。下面是复核。返回可补，可重交。",
- full:"人物、两条时间线、证据链，都对上了。两起命案，完整成立。下面是复盘。"+(S.hidden.size<5?"隐藏档案目前 "+S.hidden.size+"/6——返回继续收集，集齐5份以上后在推理系统重新提交同一份报告，即可重判隐藏结局。":""),
- hidden:"案件还原了。隐藏档案也找齐了：柜07缺失的日志、被删的帖子、语音尾段那句话。整理档案的人，掩盖了真相，也留了一扇门。下面是复盘和隐藏档案全文。"};
+ wrong:"报告交上去了，并被采纳。登记表骗了你，你的结论写进了正式档案。",
+ surface:"主要关系找到了，第一案成立。但通信记录和档案的矛盾还没解释完——第二案仍被盖在编号下面。",
+ full:"人物、两条时间线、证据链，都对上了。两起命案，完整成立。下面是复盘。",
+ hidden:"案件还原了。隐藏档案也找齐了：柜07缺失的日志、被删的帖子、语音尾段那句话。整理档案的人，掩盖了真相，也留了一扇门。"};
+ const epilogues={wrong:"烟散了，错的人被留在了烟里。",surface:"一具遗体有了名字，另一具还躺在编号下面。",full:"两起命案都对上了，只剩一扇柜门没有开。",hidden:"柜07开了。留门的人，也在门后留了话。"};
+ const seals={wrong:"误判封存",surface:"未竟待查",full:"完整成立",hidden:"柜07开启"};
+ const consequences={
+ wrong:`<div class="consequence"><b>定案之后</b><p>按你的结论，案子结了。被你写进报告的人被带走问话，真正动手、造假的人却不在名单上——他们看着档案封存，转身走进人群。编号 SH-2010-0417 按错误结论归档，柜07的缺页再无人追问。两具遗体，继续共用一个名字。</p></div>`,
+ surface:`<div class="consequence"><b>归档之后</b><p>第一案破了，报告写得通顺，档案就此归档。可第二案被「无名尸已火化」五个字盖住了：顾承业仍是失踪人口，沈怀山与赵德顺全身而退，周玉兰领到的骨灰也无人再提。表面真相最危险的地方，是它看起来已经足够。</p></div>`,
+ full:"",hidden:""};
  if(score>=8&&!S.solved.has("p35"))solve("p35",42);
  const ans=S.reportAnswers||[];
  let playerHTML="";
@@ -1219,23 +1252,28 @@ function showEnding(score,answers,text){
   const rows=REPORT_FIELDS.map(([label,correct,opts],i)=>{
    const mine=(opts.find(o=>o[0]===ans[i])||[null,"（未填）"])[1];
    const ok=ans[i]===correct;
-   return `<tr><td>${label}</td><td>${mine}</td><td>${ok?"✓ 与证据一致":"✗ "+REPORT_CONTRA[i]}</td></tr>`}).join("");
-  playerHTML=`<div class="truth"><h3>你的报告结论 · 与证据的矛盾（完整度 ${score}/9）</h3>
+   return `<tr class="${ok?"":"bad"}"><td>${label}</td><td>${mine}</td><td>${ok?"✓ 与证据一致":"✗ "+REPORT_CONTRA[i]}</td></tr>`}).join("");
+  playerHTML=`<div class="truth"><h3>${kind==="wrong"?"先看你的结论错在哪":"你的报告还差在哪"} · 与证据的矛盾（完整度 ${score}/9）</h3>
   <table class="ttable"><tr><th>报告项</th><th>你的结论</th><th>档案复核</th></tr>${rows}</table>
   ${S.reportText?`<p><b>你的报告正文：</b>${S.reportText.replace(/&/g,"&amp;").replace(/</g,"&lt;")}</p>`:""}</div>`}
- let hiddenHTML="";
+ let hiddenHTML="",cabinetHTML="",doorHTML="";
+ if(kind==="full"){
+  doorHTML=`<div class="doorNote">案件到此完整成立。但隐藏档案只集齐 <b>${S.hidden.size}/6</b>——档案柜07还有一扇门没有开。返回继续收集，集齐 5 份以上后在推理系统重新提交同一份报告，即可重判隐藏结局。</div>`}
  if(kind==="hidden"){
+  cabinetHTML=`<div class="cabinet"><div class="grid">${[1,2,3,4,5,6,7,8].map(n=>`<div class="drawer${n===7?" open":""}">0${n}</div>`).join("")}</div><div class="cap">档案柜07 · 已开启</div></div>`;
   const rows=["hidden1","hidden2","hidden3","hidden4","hidden5","hidden6"].map(id=>
    `<tr><td>${EVIDENCE[id].t}${S.hidden.has(id)?"":"（未收集）"}</td><td>${EVIDENCE[id].d}</td></tr>`).join("");
   hiddenHTML=`<div class="truth"><h3>隐藏档案全文（${S.hidden.size}/6）</h3>
   <table class="ttable"><tr><th>档案</th><th>内容</th></tr>${rows}</table>
   <p>六份隐藏档案拼出的，是档案室那条线：柜07缺失的3月20日原始火化日志复印件、N-17被删帖《柜07盘点，别信登记表》、语音尾段那句「编号别改，改了就对不上了」、收藏夹上周敬川7月10日的整理注释、节点.17回包里的「柜07少的那份，在论坛里」，以及陈启明附件提前一周被整理过的异常。整理档案的人删掉了能定案的那一页，却把指向它的线索，一处一处留在了角落里。</p></div>
-  <div class="sms"><span style="color:#9db89d">手机 · 未知号码 · 刚刚</span><br>你确定，自己看到的就是全部吗？</div>
+  <div class="sms"><span style="color:#9db89d">手机 · 未知号码 · 刚刚</span><br>柜07你打开了。<br>那你确定，自己看到的就是全部吗？</div>
   <p style="color:#ffd98a">电脑屏幕自动黑屏。烟散之后，还有一层。</p>`}
- $("#endingCard").innerHTML=`<div style="letter-spacing:.4em;font-size:13px">第六幕 · 烟散之后</div><h2>${titles[kind]}</h2>
+ $("#ending").dataset.kind=kind;
+ $("#endingCard").innerHTML=`<div class="seal">${seals[kind]}</div><div style="letter-spacing:.4em;font-size:13px">第六幕 · 烟散之后</div><h2>${titles[kind]}</h2>
+ <p class="epilogue">${epilogues[kind]}</p>
  <p>${bodies[kind]}</p>
  <p style="color:#aab">报告完整度 ${score}/9 · 核心谜题 ${coreCount()}/35 · 证据 ${S.evidence.size}/${Object.keys(EVIDENCE).length} · 隐藏档案 ${S.hidden.size}/6</p>
- ${playerHTML}${truthSectionsHTML()}${hiddenHTML}
+ ${cabinetHTML}${consequences[kind]}${playerHTML}${truthSectionsHTML(kind,ans)}${doorHTML}${hiddenHTML}
  <div style="margin:22px 0 8px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
  <button class="winbtn" data-xact="endingClose">返回继续调查</button>
  <button class="winbtn" data-xact="openAppX" data-id="reasoning">${kind==="hidden"?"查看 / 修改报告":"修正报告并重新提交"}</button>

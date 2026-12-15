@@ -86,7 +86,7 @@ body.overlay-open #mobilePhoneBtn{display:none!important}
 input.txt,textarea.txt{width:100%;padding:9px 11px;border:1px solid #a9c0cf;border-radius:4px;background:#fff;color:#122;font-size:14.5px}
 .bigimg{width:100%;border-radius:4px;border:1px solid #9db8c8}
 .seq{position:relative}.seq .num{position:absolute;top:6px;left:6px;background:#2b6ea3;color:#fff;border-radius:50%;width:26px;height:26px;display:flex;align-items:center;justify-content:center;font-weight:700;z-index:2}
-#toast{position:absolute;right:344px;bottom:56px;z-index:80;width:300px;background:linear-gradient(#fdfdf5,#f2ecd8);border:1px solid #b8ad86;border-radius:8px;box-shadow:0 10px 30px #0007;padding:12px 15px;font-size:13.5px;line-height:1.6;display:none}
+#toast{position:absolute;right:344px;bottom:56px;z-index:930;width:300px;background:linear-gradient(#fdfdf5,#f2ecd8);border:1px solid #b8ad86;border-radius:8px;box-shadow:0 10px 30px #0007;padding:12px 15px;font-size:13.5px;line-height:1.6;display:none}
 #toast b{color:#6b5510}
 #phoneWrap{position:absolute;right:18px;top:50%;transform:translateY(-50%);z-index:70;width:296px}
 #phone{background:linear-gradient(160deg,#3a3f44,#0c0d0e 30%,#1c1f22 70%,#050606);border-radius:44px;padding:52px 13px 58px;box-shadow:0 24px 60px #000c,inset 0 0 0 2px #555c62;position:relative}
@@ -115,7 +115,10 @@ input.txt,textarea.txt{width:100%;padding:9px 11px;border:1px solid #a9c0cf;bord
 .pnav button{background:linear-gradient(#9db4c6,#5f7a90);border:1px solid #4c6579;color:#fff;border-radius:6px;padding:6px 12px;font-size:13px;min-height:34px}
 .plist{background:#fff;min-height:100%}
 .prow{display:flex;gap:10px;width:100%;text-align:left;background:#fff;border:none;border-bottom:1px solid #ddd;padding:11px 13px;align-items:center;font-size:14px;color:#111}
-.prow .grow{flex:1;min-width:0}.prow .sm{color:#888;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.prow .grow{flex:1;min-width:0}.prow .grow b{display:block;overflow-wrap:break-word}.prow .sm{display:block;color:#888;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.prow>button.winbtn{flex:none;max-width:44%;white-space:nowrap;padding:7px 10px}
+.plist,.prow,#phoneBody button{touch-action:pan-y}
+.pnav span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .prow img.av{width:42px;height:42px;border-radius:6px;object-fit:cover}
 .chat{padding:12px 10px 74px;background:repeating-linear-gradient(0deg,#dbe2ea 0 3px,#d3dce5 3px 6px);min-height:100%}
 .bub{max-width:78%;padding:8px 12px;border-radius:16px;margin:6px 0;font-size:14.5px;line-height:1.55;clear:both}
@@ -132,7 +135,7 @@ input.txt,textarea.txt{width:100%;padding:9px 11px;border:1px solid #a9c0cf;bord
 #desktop{transition:right .38s ease}
 #phoneCollapseBtn{position:absolute;left:-30px;top:96px;z-index:5;width:30px;min-height:104px;border:1px solid rgba(255,255,255,.55);border-right:none;border-radius:10px 0 0 10px;background:linear-gradient(rgba(38,68,92,.88),rgba(16,36,52,.92));color:#eaf5fc;font-size:12.5px;letter-spacing:.18em;writing-mode:vertical-rl;padding:12px 0;box-shadow:-6px 8px 20px #0007}
 #phoneCollapseBtn:hover{filter:brightness(1.25)}
-#phoneTab{position:absolute;right:0;top:50%;transform:translateY(-50%);z-index:135;display:none;width:38px;min-height:132px;border:1px solid rgba(255,255,255,.6);border-right:none;border-radius:12px 0 0 12px;background:linear-gradient(rgba(38,68,92,.92),rgba(16,36,52,.95));color:#fff;font-size:13px;letter-spacing:.2em;writing-mode:vertical-rl;padding:14px 0;box-shadow:-8px 10px 26px #0008}
+#phoneTab{position:absolute;right:0;top:50%;transform:translateY(-50%);z-index:920;display:none;width:38px;min-height:132px;border:1px solid rgba(255,255,255,.6);border-right:none;border-radius:12px 0 0 12px;background:linear-gradient(rgba(38,68,92,.92),rgba(16,36,52,.95));color:#fff;font-size:13px;letter-spacing:.2em;writing-mode:vertical-rl;padding:14px 0;box-shadow:-8px 10px 26px #0008}
 #phoneTab:hover{filter:brightness(1.3)}
 @media(min-width:901px){
  body.phone-collapsed #phoneWrap{transform:translate(calc(100% + 56px),-50%);opacity:0;visibility:hidden;pointer-events:none;transition:transform .38s ease,opacity .3s ease,visibility 0s linear .38s}
@@ -142,7 +145,7 @@ input.txt,textarea.txt{width:100%;padding:9px 11px;border:1px solid #a9c0cf;bord
  body.phone-collapsed #phoneTab{display:block}
 }
 @media(prefers-reduced-motion:reduce){#phoneWrap,#desktop{transition:none}}
-#ending{position:absolute;inset:0;z-index:100;background:rgba(4,8,12,.95);display:none;align-items:flex-start;justify-content:center;padding:22px;color:#e8e2d2;overflow-y:auto}
+#ending{position:absolute;inset:0;z-index:1000;background:rgba(4,8,12,.95);display:none;align-items:flex-start;justify-content:center;padding:22px;color:#e8e2d2;overflow-y:auto}
 #ending .card{max-width:780px;width:100%;margin:auto;text-align:center;line-height:1.9}
 #ending .truth{text-align:left;margin:26px auto;max-width:720px;font-size:14.5px;line-height:1.85}
 #ending .truth h3{color:#ffd98a;letter-spacing:.12em;margin:24px 0 8px;font-size:16px}
@@ -275,24 +278,26 @@ function toast(html){const t=$("#toast");t.innerHTML=html;t.style.display="block
 function refreshEvBtns(){document.querySelectorAll('[data-act="evidence"],[data-xact="hidden"]').forEach(b=>{
  const id=b.dataset.id;if(!id||!EVIDENCE[id])return;
  const got=b.dataset.xact==="hidden"?(S.hidden&&S.hidden.has(id)):S.evidence.has(id);
- if(got){const label="✓ 已收录 · "+EVIDENCE[id].t;
+ if(got){const label=b.dataset.short?"✓ 已收录":"✓ 已收录 · "+EVIDENCE[id].t;
   if(b.textContent!==label)b.textContent=label;
   if(!b.classList.contains("got"))b.classList.add("got");
   if(!b.disabled)b.disabled=true}})}
-function addEvidence(id){if(S.evidence.has(id)){refreshEvBtns();return}S.evidence.add(id);toast("<b>已收录</b><br>"+EVIDENCE[id].t);refreshEvBtns();updateGadget()}
+function addEvidence(id){if(S.evidence.has(id)){syncStateUI();return}S.evidence.add(id);toast("<b>已收录</b><br>"+EVIDENCE[id].t);syncStateUI()}
 function evBtn(id){return `<button class="evbtn ${S.evidence.has(id)?"got":""}" data-act="evidence" data-id="${id}"${S.evidence.has(id)?" disabled":""}>${S.evidence.has(id)?"✓ 已收录 · "+EVIDENCE[id].t:"＋ 收入证据："+EVIDENCE[id].t}</button>`}
 new MutationObserver(()=>refreshEvBtns()).observe(document.body,{childList:true,subtree:true});
 function updateGadget(){$("#objText").textContent=OBJECTIVES[Math.min(S.stage,11)];$("#progBar").style.width=(S.solved.size/11*100)+"%";$("#gadgetMeta").textContent="已解谜题 "+S.solved.size+" / 11 · 证据 "+S.evidence.size+" / "+Object.keys(EVIDENCE).length}
-function solve(id,next,msg){if(!S.solved.has(id)){S.solved.add(id);if(msg)toast(msg)}if(next>S.stage)S.stage=next;updateGadget()}
+function solve(id,next,msg){if(!S.solved.has(id)){S.solved.add(id);if(msg)toast(msg)}if(next>S.stage)S.stage=next;syncStateUI()}
 /* window manager */
 let zTop=10;const openWins={};
+/* 窗口层级封顶回收：幕间/结局弹窗(z1000)永远在所有窗口之上 */
+function nextZ(){if(zTop>=900){Object.values(openWins).sort((a,b)=>(+a.style.zIndex||0)-(+b.style.zIndex||0)).forEach((w,i)=>w.style.zIndex=10+i);zTop=10+Object.keys(openWins).length}return ++zTop}
 function openWin(id,title,icon,html,w,h){
  if(openWins[id]){focusWin(id);if(html)openWins[id].querySelector(".body").innerHTML=html;return openWins[id]}
  const desk=$("#desktop"),dw=desk.clientWidth,dh=desk.clientHeight;
  w=Math.min(w||640,dw-16);h=Math.min(h||520,dh-16);
  const el=document.createElement("div");el.className="win";el.id="win-"+id;
  const off=(Object.keys(openWins).length%5)*34;
- el.style.cssText=`left:${Math.max(8,(dw-w)/2+off-60)}px;top:${Math.max(8,(dh-h)/2+off-40)}px;width:${w}px;height:${h}px;z-index:${++zTop}`;
+ el.style.cssText=`left:${Math.max(8,(dw-w)/2+off-60)}px;top:${Math.max(8,(dh-h)/2+off-40)}px;width:${w}px;height:${h}px;z-index:${nextZ()}`;
  el.innerHTML=`<div class="bar"><span>${icon}</span><span class="t">${title}</span><button data-wact="min" title="最小化">—</button><button data-wact="max" title="最大化">▢</button><button class="x" data-wact="close" title="关闭">✕</button></div><div class="body">${html}</div>`;
  desk.appendChild(el);openWins[id]=el;
  el.addEventListener("pointerdown",()=>focusWin(id));
@@ -307,11 +312,42 @@ function openWin(id,title,icon,html,w,h){
   if(b.dataset.wact==="max"){const m=el.dataset.max==="1";el.dataset.max=m?"0":"1";el.classList.toggle("maxed",!m);
    if(m){el.style.cssText=el.dataset.prev}else{el.dataset.prev=el.style.cssText;el.style.left="6px";el.style.top="6px";el.style.width=(desk.clientWidth-12)+"px";el.style.height=(desk.clientHeight-12)+"px"}focusWin(id)}});
  renderTask();return el}
-function focusWin(id){const el=openWins[id];if(!el)return;el.style.display="flex";el.style.zIndex=++zTop;renderTask()}
+function focusWin(id){const el=openWins[id];if(!el)return;el.style.display="flex";el.style.zIndex=nextZ();renderTask()}
 function setBody(id,html){if(openWins[id])openWins[id].querySelector(".body").innerHTML=html}
 function renderTask(){$("#taskBtns").innerHTML=Object.entries(openWins).map(([id,el])=>`<button class="tbtn ${el.style.display!=="none"?"on":""}" data-task="${id}" title="${el.querySelector(".t").textContent}">${el.querySelector(".t").textContent}</button>`).join("");
  document.querySelectorAll("[data-task]").forEach(b=>b.onclick=()=>focusWin(b.dataset.task))}
 function fb(id,ok,html){const f=document.getElementById(id);if(f){f.className="feedback "+(ok?"ok":"no");f.innerHTML=html}}
+/* ===== 状态同步：收录/解题/阶段变化后，已打开的窗口实时刷新 =====
+   证据板、推理系统（含报告页脚计数）、OLD_NETWORK 文件夹（解锁即现）、
+   时间线、邮件实验室、C/D 盘，以及控制面板/文档（由开始菜单脚本挂钩）。
+   刷新时保留滚动位置、表单已填值与反馈提示，不打断正在填写的内容。 */
+function captureWinState(el){const body=el.querySelector(".body");const vals={},fbs={};
+ el.querySelectorAll("input[id],select[id],textarea[id]").forEach(f=>vals[f.id]=f.value);
+ el.querySelectorAll(".feedback[id]").forEach(f=>{if(f.innerHTML)fbs[f.id]=[f.className,f.innerHTML]});
+ return {top:body?body.scrollTop:0,vals,fbs}}
+function restoreWinState(el,st){Object.entries(st.vals).forEach(([id,v])=>{const f=document.getElementById(id);if(f&&el.contains(f))f.value=v});
+ Object.entries(st.fbs).forEach(([id,[cls,html]])=>{const f=document.getElementById(id);if(f&&el.contains(f)){f.className=cls;f.innerHTML=html}});
+ const body=el.querySelector(".body");if(body)body.scrollTop=st.top}
+function refreshWin(id,htmlFn,title){const el=openWins[id];if(!el||typeof htmlFn!=="function")return;
+ const st=captureWinState(el);
+ if(title){const t=el.querySelector(".bar .t");if(t&&t.textContent!==title)t.textContent=title}
+ setBody(id,htmlFn());restoreWinState(el,st)}
+let syncingUI=false;
+function syncStateUI(){
+ if(syncingUI)return;syncingUI=true;
+ try{
+  updateGadget();refreshEvBtns();
+  if(typeof evidenceHTML==="function")
+   refreshWin("evidence",evidenceHTML,"证据板（"+S.evidence.size+"/"+Object.keys(EVIDENCE).length+"）");
+  if(openWins.reasoning&&typeof reasoningHTML==="function"&&typeof coreCount==="function")
+   refreshWin("reasoning",reasoningHTML,"推理系统 — "+ACTNAMES[actOf(Math.max(S.stage,1))]+" · 核心谜题 "+coreCount()+"/35");
+  if(typeof oldnetHTML==="function")refreshWin("oldnet",oldnetHTML);
+  if(typeof timelineHTML==="function")refreshWin("timeline",timelineHTML);
+  if(typeof maillabHTML==="function")refreshWin("maillab",maillabHTML);
+  if(typeof driveHTML==="function"){refreshWin("drive-c",()=>driveHTML("c"));refreshWin("drive-d",()=>driveHTML("d"))}
+  if(window.__syncExtraWins)window.__syncExtraWins(refreshWin);
+  renderTask();
+ }finally{syncingUI=false}}
 </script>
 <script>
 const DESK=[["computer","🖥️","计算机"],["mail","✉️","Foxmail"],["explorer","📁","档案委托"],["ie","🌐","Internet Explorer"],["people","🗂️","人物档案"],["evidence","📌","证据板"],["timeline","🕰️","时间线"],["notepad","📝","记事本"],["recycle","🗑️","回收站"]];
@@ -322,13 +358,13 @@ function openApp(id){
  if(id==="mail")openWin("mail","Foxmail — 收件箱","✉️",mailList(),680,540);
  if(id==="explorer"){S.explorerPath=S.zip?"case":"root";openWin("explorer","档案委托 — Windows 资源管理器","📁",explorerHTML(),720,560)}
  if(id==="computer")openWin("computer","计算机","🖥️",`<div class="pad"><h2>计算机</h2><div class="files">
-   <button class="file" data-act="openExplorer"><span class="ic">💽</span>本地磁盘 (C:)<br><span class="muted">Windows 7 旗舰版</span></button>
-   <button class="file" data-act="openExplorer"><span class="ic">💽</span>档案 (D:)<br><span class="muted">委托资料所在盘</span></button>
+   <button class="file" data-act="drive" data-id="c"><span class="ic">💽</span>本地磁盘 (C:)<br><span class="muted">Windows 7 旗舰版</span></button>
+   <button class="file" data-act="drive" data-id="d"><span class="ic">💽</span>档案 (D:)<br><span class="muted">委托资料所在盘</span></button>
    <button class="file" data-act="doc" data-id="archive_room"><img src="${IMG.archive_room}" alt="档案室">档案室照片.jpg</button></div>
    <p class="muted">系统：Windows 7 · 2010年7月16日 21:47。桌面上所有资料均为本案虚构档案。</p></div>`,620,440);
  if(id==="ie")openWin("ie","Internet Explorer — 档案内网","🌐",ieHTML(),700,540);
  if(id==="people")openWin("people","人物档案 — 公开层","🗂️",peopleHTML(),720,560);
- if(id==="evidence")openWin("evidence","证据板","📌",evidenceHTML(),720,580);
+ if(id==="evidence")openWin("evidence","证据板（"+S.evidence.size+"/"+Object.keys(EVIDENCE).length+"）","📌",evidenceHTML(),720,580);
  if(id==="timeline")openWin("timeline","时间线系统","🕰️",timelineHTML(),680,560);
  if(id==="notepad")openWin("notepad","记事本 — 调查笔记","📝",`<div class="pad"><h2>调查笔记</h2><p class="muted">记下编号、日期和你不相信的解释。笔记会随进度一起保存在本机，关机退出后下次打开还在。</p><textarea class="txt" id="notesArea" rows="14" placeholder="例：登记编号 SH-2010-____；火化日期与____冲突……">${(S.notes||"").replace(/&/g,"&amp;").replace(/</g,"&lt;")}</textarea></div>`,560,480),
    setTimeout(()=>{const a=$("#notesArea");if(a)a.oninput=()=>S.notes=a.value},0);
@@ -354,6 +390,17 @@ const CASE_FILES=[
 ["archive","📕","历史档案.pdf"],["register","📗","殡仪馆登记记录.xls"],["autopsy","📕","尸检报告.pdf"],
 ["missing","📘","失踪人员名单.doc"],["duty","📗","值班与检修记录.xls"],["cert","🖼️","死亡证明扫描.jpg"],
 ["calls","📗","通话清单.xls"],["backup","❓","手机备份.dat"],["photos","📁","现场照片（4）"]];
+/* 计算机 C/D 盘各自的内容：C 是系统盘，D 是委托资料盘 */
+function driveHTML(d){
+ if(d==="c")return `<div class="addr"><span class="path">C:\\</span><span class="muted">本地磁盘 · Windows 7 旗舰版</span></div><div class="files">
+  <button class="file" data-act="driveFolder" data-id="windows"><span class="ic">📁</span>Windows</button>
+  <button class="file" data-act="driveFolder" data-id="programs"><span class="ic">📁</span>Program Files</button>
+  <button class="file" data-act="driveFolder" data-id="users"><span class="ic">📁</span>Users</button></div>
+  <p class="pad muted drive-info">系统盘。委托资料不在这里，在 D 盘。</p>`;
+ return `<div class="addr"><span class="path">D:\\</span><span class="muted">档案 · 委托资料所在盘</span></div><div class="files">
+  <button class="file" data-act="openExplorer"><span class="ic">📁</span>档案委托</button>
+  ${S.stage>=12?`<button class="file" data-act="openOldnet"><span class="ic">🗂️</span>OLD_NETWORK</button>`:""}</div>
+  <p class="pad muted drive-info">陈启明转交的资料都在「档案委托」里。</p>`}
 function explorerHTML(){
  if(S.explorerPath==="root")return `<div class="addr"><span class="path">D:\\档案委托</span></div><div class="files">
   <button class="file" data-act="zip"><span class="ic">🗜️</span>历史档案.zip<br><span class="muted">需要密码</span></button>
@@ -556,6 +603,12 @@ document.addEventListener("click",e=>{
  if(act==="mail")setBody("mail",mailView(id));
  if(act==="mailBack")setBody("mail",mailList());
  if(act==="openExplorer")openApp("explorer");
+ if(act==="openOldnet")openApp("oldnet");
+ if(act==="drive")openWin("drive-"+id,id==="c"?"本地磁盘 (C:) — Windows 资源管理器":"档案 (D:) — Windows 资源管理器","💽",driveHTML(id),640,440);
+ if(act==="driveFolder"){const info=b.closest(".win")&&b.closest(".win").querySelector(".drive-info");
+  if(info)info.textContent={windows:"Windows 系统文件夹。改动系统文件需要管理员权限，这里没有你要找的档案。",
+   programs:"Program Files：Foxmail、邮件实验室（模拟）装在这里。程序本身不存案件资料。",
+   users:"Users\\chenqm_archive：桌面、文档、图片都在这个账户下，开始菜单里能打开。"}[id]||""}
  if(act==="path"){S.explorerPath=id;setBody("explorer",explorerHTML())}
  if(act==="doc")openDoc(id);
  if(act==="person")setBody("people",personHTML(id));
@@ -667,7 +720,7 @@ function renderPhone(){
   $("#smsInput").addEventListener("keydown",e=>{if(e.key==="Enter")sendSMS()});return}
  if(phonePage==="calls"){
   B.innerHTML=`<div class="ppage"><div class="plist">${pNav("通话记录",1)}
-  ${[["未知号码 135****6093","3月19日 23:47 · 41秒","call"],["陈启明","7月16日 08:55 · 2分10秒",""],["林若岚","7月16日 10:01 · 未接",""],["未知号码","7月15日 23:12 · 未接",""]].map(([n,t,ev])=>`<div class="prow"><span class="grow"><b style="${n.includes("未知")?"color:#c62828":""}">${n}</b><br><span class="sm">${t}</span></span>${ev?`<button class="winbtn" data-act="evidence" data-id="${ev}">收入证据</button>`:""}</div>`).join("")}
+  ${[["未知号码 135****6093","3月19日 23:47 · 41秒","call"],["陈启明","7月16日 08:55 · 2分10秒",""],["林若岚","7月16日 10:01 · 未接",""],["未知号码","7月15日 23:12 · 未接",""]].map(([n,t,ev])=>`<div class="prow"><span class="grow"><b style="${n.includes("未知")?"color:#c62828":""}">${n}</b><br><span class="sm">${t}</span></span>${ev?`<button class="winbtn ${S.evidence.has(ev)?"got":""}" data-act="evidence" data-id="${ev}" data-short="1"${S.evidence.has(ev)?" disabled":""}>${S.evidence.has(ev)?"✓ 已收录":"收入证据"}</button>`:""}</div>`).join("")}
 </div></div>`;return}
  if(phonePage==="contacts"){
   const list=[["chen","陈启明","138****2210"],["lin_rl","林若岚","139****5567"],["xu","许曼秋","138****1147"],["gu","顾承业","139****8821"],["zhao","赵德顺",(S.solved.has("caller")||S.stage>=8)?"135****6093":"号码未保存"],["lin_xq","林秀琴","136****7732"],["shen","沈怀山","138****9026"],["zhou_jc","周敬川","137****0081"]];
@@ -691,7 +744,7 @@ function renderPhone(){
   B.innerHTML=`<div class="ppage"><div class="plist">${pNav("设置",1)}
   <div class="prow"><span class="grow">关于本机</span><span style="color:#bbb">›</span></div>
   <div style="padding:14px;font-size:14px;line-height:2;background:#fff">
-  型号：iPhone 4<br>版本：iOS 4.3.5<br>本机号码：<b>138****4729</b><br>运营商：中国联通<br>容量：16 GB</div>
+  型号：iPhone 4<br>版本：iOS 4.3.5<br>本机号码：<b>186****4729</b><br>运营商：中国联通<br>容量：16 GB</div>
 </div></div>`;return}
  if(phonePage==="mail"){
   B.innerHTML=`<div class="ppage"><div class="plist">${pNav("邮件",1)}
@@ -950,8 +1003,8 @@ fileDoc:{t:"文件属性汇总",h:`<div class="doc"><h3>登记表扫描件属性
 <tr><th>项目</th><th>时间</th></tr><tr><td>创建</td><td>2010-03-17 15:20</td></tr>
 <tr><td>修改</td><td>2010-07-10 21:05</td></tr><tr><td>访问</td><td>2010-07-15 23:12</td></tr></table>
 <p>7月10日，回收站出现被删登记页。7月15日 23:12，未知号码短信。</p></div>${evBtn("filetime")}`}});
-function addHidden(id){if(S.hidden.has(id)){refreshEvBtns();return}S.hidden.add(id);addEvidence(id);
- toast("<b>隐藏档案 "+S.hidden.size+" / 6</b><br>"+EVIDENCE[id].t);refreshEvBtns();updateGadget()}
+function addHidden(id){if(S.hidden.has(id)){syncStateUI();return}S.hidden.add(id);addEvidence(id);
+ toast("<b>隐藏档案 "+S.hidden.size+" / 6</b><br>"+EVIDENCE[id].t);syncStateUI()}
 /* gadget */
 const CORE1=["number","photo","identity","contra","chain"];
 const CORE_NEW=["p06","p07","p08","p09","p10","p11","p12","p13","p14","p15","p16","p17","p18","p19","p20","p21","p22","p23","p24","p25","p26","p27","p28","p29","p30","p31","p32","p33","p34","p35"];
@@ -963,7 +1016,7 @@ updateGadget=function(){const st=Math.min(S.stage,42);
  $("#gadgetMeta").textContent="核心谜题 "+coreCount()+" / 35 · 证据 "+S.evidence.size+" / "+Object.keys(EVIDENCE).length+" · 隐藏档案 "+S.hidden.size+" / 6"};
 function unlockActs(){if(S.act2)return;S.act2=true;
  DESK.push(["oldnet","🗂️","OLD_NETWORK"],["cmd","⬛","CMD"],["maillab","🧪","邮件实验室"],["reasoning","🧩","推理系统"]);
- renderDesk();updateGadget()}
+ renderDesk();syncStateUI()}
 /* 第一幕结尾改为进入第二幕 */
 ending=function(){S.ended=true;updateGadget();
  $("#endingCard").innerHTML=`<div style="letter-spacing:.4em;font-size:13px">第一幕 · 无名尸</div><h2>报告已提交</h2>
@@ -1039,7 +1092,7 @@ function scrollToCurrentPuzzle(){setTimeout(()=>{const p=PUZZLES.find(x=>x.stage
  const el=p&&document.getElementById("card-"+p.id);
  if(el)el.scrollIntoView({block:"start"})},60)}
 function reasoningHTML(){
- let h=`<div class="pad"><h2>推理系统</h2><p class="muted">${ACTNAMES[actOf(Math.max(S.stage,1))]} · 核心谜题 ${coreCount()}/35 · 隐藏档案 ${S.hidden.size}/6</p>`;
+ let h=`<div class="pad"><h2>推理系统</h2><p class="muted">${ACTNAMES[actOf(Math.max(S.stage,1))]} · 核心谜题 ${coreCount()}/35 · 证据 ${S.evidence.size}/${Object.keys(EVIDENCE).length} · 隐藏档案 ${S.hidden.size}/6</p>`;
  for(let act=2;act<=6;act++){
   h+=`<h3 style="margin-top:20px">${ACTNAMES[act]}</h3>`;
   PUZZLES.filter(p=>p.act===act).forEach(p=>{
@@ -1089,7 +1142,7 @@ function reportFormHTML(){
  return REPORT_FIELDS.map(([label],i)=>`<label style="display:block;font-size:13.5px">${label}</label><select class="txt" id="rep-${i}"><option value="">— 请选择 —</option>${REPORT_FIELDS[i][2].map(([v,t])=>`<option value="${v}"${ans[i]===v?" selected":""}>${t}</option>`).join("")}</select>`).join("")+
  `<label style="display:block;font-size:13.5px">报告正文（发生了什么、证据来自哪里、为什么其他解释不成立，至少30字）</label>
  <textarea class="txt" id="repText" rows="5" placeholder="例：河岸遗体体征四项指向梁广义，打火机是被放进衣袋的；火化炉日志证明…">${(S.reportText||"").replace(/&/g,"&amp;").replace(/</g,"&lt;")}</textarea>
- <p class="muted">隐藏档案 ${S.hidden.size}/6。报告可改，可重交。</p>
+ <p class="muted">核心谜题 ${coreCount()}/35 · 证据 ${S.evidence.size}/${Object.keys(EVIDENCE).length} · 隐藏档案 ${S.hidden.size}/6。报告可改，可重交。</p>
  <button class="winbtn" data-xact="reportSubmit" style="margin-top:8px;font-size:15px">${S.reportScore==null?"提交完整调查报告":"重新提交完整调查报告"}</button><div class="feedback" id="fb-p35"></div>`}
 const REPORT_CONTRA=[
 "尸检四项体征（168cm/40码/O型/左臂旧骨折）与梁广义逐项吻合，与顾承业（175cm/43码/B型）全对不上——河岸遗体不可能是顾承业，衣袋里的打火机是被放进去的。",
@@ -1224,6 +1277,7 @@ function runCmd(raw){const cmd=(raw||"").trim();if(!cmd)return;
   if(arg==="192.168.7.17"){cmdPrint("来自 192.168.7.17 的回复: 字节=32 时间<1ms\n回包附言：柜07少的那份，在论坛里。");addHidden("hidden1");return}
   if(known[arg]){S.pinged.add(arg==="bbs.0417.local"?"192.168.7.99":arg);
    cmdPrint("正在 Ping "+arg+" 具有 32 字节的数据:\n来自 "+arg+" 的回复: 字节=32 时间=1ms TTL=64\n"+known[arg]+" 节点连通。（已验证 "+S.pinged.size+"/3）");
+   syncStateUI();
    if(S.pinged.size>=3&&S.stage===13){solvePuzzle("p07","<b>节点都通了</b>");cmdPrint("全部关键节点连通。")}
    return}
   cmdPrint("请求超时。");return}
@@ -1334,14 +1388,14 @@ openApp=function(id){
  else if(id==="cmd"){openWin("cmd","命令提示符","⬛",cmdHTML(),680,520);
   setTimeout(()=>{const i=$("#cmdInput");if(i){i.focus();i.addEventListener("keydown",e=>{if(e.key==="Enter"){runCmd(i.value);i.value=""}})}},0)}
  else if(id==="maillab")openWin("maillab","邮件实验室（模拟）","🧪",maillabHTML(),640,620);
- else if(id==="reasoning"){openWin("reasoning","推理系统 — 六幕35道核心谜题","🧩",reasoningHTML(),720,620);scrollToCurrentPuzzle()}
+ else if(id==="reasoning"){openWin("reasoning","推理系统 — "+ACTNAMES[actOf(Math.max(S.stage,1))]+" · 核心谜题 "+coreCount()+"/35","🧩",reasoningHTML(),720,620);scrollToCurrentPuzzle()}
  else _openApp(id)};
 /* ===== 扩展动作 ===== */
 document.addEventListener("click",e=>{
  const b=e.target.closest("[data-xact]");if(!b)return;const act=b.dataset.xact,id=b.dataset.id;
  if(act==="enterAct2"){$("#ending").style.display="none";S.stage=Math.max(S.stage,12);unlockActs();
   toast("<b>第二幕 · 不存在的网络</b><br>桌面上多了几个没见过的图标。");
-  updateGadget()}
+  syncStateUI()}
  if(act==="endingClose")$("#ending").style.display="none";
  if(act==="hidden")addHidden(id);
  if(act==="openAppX"){$("#ending").style.display="none";openApp(id);
@@ -1437,7 +1491,7 @@ renderPhone=function(){
    btn.innerHTML=`<span class="pic" style="background:linear-gradient(#f07070,#c02a2a)">🎙️</span>语音备忘录`;grid.appendChild(btn)}}
  if(phonePage==="contacts"&&S.stage>=17)
   add(".plist",`<div class="prow"><img class="av" src="${IMG.oldphone}" alt=""><span class="grow"><b>17（无姓名）</b><br><span class="sm">139****8821 · 与N-17有关</span></span></div>
-  <div class="prow"><img class="av" src="${IMG.lin_xq}" alt=""><span class="grow"><b>林秀琴（手机来源）</b><br><span class="sm">2010年4月，赵德顺送的旧机</span></span><button class="winbtn" data-act="evidence" data-id="linphone">收入证据</button></div>`,"phoneContactsX");
+  <div class="prow"><img class="av" src="${IMG.lin_xq}" alt=""><span class="grow"><b>林秀琴（手机来源）</b><br><span class="sm">2010年4月，赵德顺送的旧机</span></span><button class="winbtn ${S.evidence.has("linphone")?"got":""}" data-act="evidence" data-id="linphone" data-short="1"${S.evidence.has("linphone")?" disabled":""}>${S.evidence.has("linphone")?"✓ 已收录":"收入证据"}</button></div>`,"phoneContactsX");
  if(phonePage==="notes"&&S.stage>=12)
   add(".note",`<br><b>旧备忘录（网络）</b><br>不要直接打开那个地址，先检查本地配置。<br>网段不是1，是7。本机尾数17，网关尾数1，DNS尾数53。
   ${S.stage>=30?`<br><br><b>🔒 第二份加密备忘录</b><br>${S.memo2?"「沈怀山和赵德顺，不只是朋友。3月16日晚，他们一起去过鸡场。」<br>"+evBtn("memo2"):'需要4位密码。提示：档案编号后四位。<div style="display:flex;gap:7px;margin-top:8px"><input class="txt" id="memo2Pw" inputmode="numeric" placeholder="4位密码" style="flex:1"><button class="winbtn" data-xact="memo2Try">解锁</button></div><div id="memo2Fb" style="color:#b03a2a"></div>'}`:""}`,"phoneNotesX");
@@ -1567,7 +1621,7 @@ function restoreDesk(){DESK.length=0;FULL_DESK.forEach(d=>DESK.push(d));renderDe
  if(S.stage>=12){S.act2=false;unlockActs()}}
 function loginSuccess(){
  S.loggedIn=true;if(phonePage==="lock"){phonePage="home";phoneThread=null}
- restoreDesk();updateGadget();renderPhone();
+ restoreDesk();syncStateUI();renderPhone();
  S.forumPage="search";if(openWins.ie)setBody("ie",ieHTML());
  toast("Foxmail 有2封未读。");
 }
@@ -1626,9 +1680,9 @@ document.addEventListener("keydown",e=>{
 .winflag i:nth-child(4){background:linear-gradient(135deg,#ffd94d,#ffbb00)}
 .winflag.big{width:92px;height:82px;gap:5px;margin:0 auto}
 .winflag.big i{border-radius:5px 9px 5px 5px}
-#phoneWrap{z-index:130}
-#mobilePhoneBtn{z-index:140!important}
-#startMenu{position:fixed;left:6px;bottom:50px;z-index:120;width:min(540px,calc(100vw - 12px));display:none;border-radius:11px 11px 9px 9px;border:1px solid rgba(255,255,255,.55);background:linear-gradient(rgba(70,110,140,.72),rgba(24,48,70,.82) 55%,rgba(14,34,52,.88));backdrop-filter:blur(14px);box-shadow:0 18px 50px #000b,inset 0 1px 1px #ffffff88;padding:9px;color:#fff;font-size:14px}
+#phoneWrap{z-index:910}
+#mobilePhoneBtn{z-index:920!important}
+#startMenu{position:fixed;left:6px;bottom:50px;z-index:950;width:min(540px,calc(100vw - 12px));display:none;border-radius:11px 11px 9px 9px;border:1px solid rgba(255,255,255,.55);background:linear-gradient(rgba(70,110,140,.72),rgba(24,48,70,.82) 55%,rgba(14,34,52,.88));backdrop-filter:blur(14px);box-shadow:0 18px 50px #000b,inset 0 1px 1px #ffffff88;padding:9px;color:#fff;font-size:14px}
 #startMenu.open{display:block;animation:smIn .16s ease-out}
 @keyframes smIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 .sm-cols{display:grid;grid-template-columns:1.18fr .82fr;gap:9px;max-height:calc(100dvh - 150px)}
@@ -1667,7 +1721,7 @@ document.addEventListener("keydown",e=>{
 #powerMenu.open{display:block}
 #powerMenu button{display:flex;gap:9px;align-items:center;width:100%;text-align:left;background:none;border:1px solid transparent;border-radius:5px;padding:9px 11px;color:#17303f;font-size:13.5px;min-height:40px;white-space:nowrap}
 #powerMenu button:hover{background:linear-gradient(#eaf5fd,#cfe8f8);border-color:#8fc0e0}
-#powerScreen{position:fixed;inset:0;right:330px;z-index:125;display:none;color:#fff;text-align:center}
+#powerScreen{position:fixed;inset:0;right:330px;z-index:940;display:none;color:#fff;text-align:center}
 #powerScreen.show{display:block}
 .pw-aurora{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:radial-gradient(620px 340px at 78% 8%,rgba(150,230,200,.55),transparent 65%),radial-gradient(720px 420px at 12% 88%,rgba(80,180,240,.5),transparent 65%),linear-gradient(160deg,#1d6f7a,#14507e 52%,#0d3a63)}
 .pw-black{position:absolute;inset:0;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px}
@@ -1683,7 +1737,7 @@ document.addEventListener("keydown",e=>{
 .pw-lockav{width:118px;height:118px;object-fit:cover;border-radius:12px;border:3px solid rgba(255,255,255,.85);box-shadow:0 14px 40px #000a}
 #unlockBtn{background:linear-gradient(#fdfdfd,#cfe2ef 48%,#a9c8dc 52%,#e6f2fa);border:1px solid #5b7d94;border-radius:6px;padding:11px 42px;font-size:16px;color:#123;box-shadow:0 8px 24px #0007}
 #powerMenu .pw-note{margin-left:auto;font-size:11.5px;color:#8a6d1a;background:#fdf3d0;border:1px solid #e3cf8a;border-radius:8px;padding:1px 7px;white-space:nowrap}
-#powerConfirm{position:fixed;inset:0;z-index:160;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(6,18,30,.5);backdrop-filter:blur(3px)}
+#powerConfirm{position:fixed;inset:0;z-index:1100;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(6,18,30,.5);backdrop-filter:blur(3px)}
 #powerConfirm.open{display:flex}
 .pc-card{width:min(470px,100%);max-height:calc(100dvh - 36px);overflow-y:auto;border-radius:10px 10px 7px 7px;border:1px solid rgba(255,255,255,.6);background:rgba(215,233,244,.92);box-shadow:0 22px 60px #000c;backdrop-filter:blur(14px)}
 .pc-bar{display:flex;align-items:center;gap:8px;padding:8px 8px 8px 13px;color:#0d2c42;font-size:13.5px}
@@ -1878,8 +1932,10 @@ function cpDetail(cat){
  return `<h2>调整计算机的设置</h2><div class="cp-grid">
   ${CP_CATS.map(([id,ic,bg,nm,sub])=>`<button class="cp-cat" data-cp="${id}"><span class="sm-ic" style="background:linear-gradient(${bg},${bg}cc)">${ic}</span><span><b>${nm}</b><span>${sub}</span></span></button>`).join("")}
   </div><p class="muted" style="margin-top:12px">查看方式：类别 · Windows 7 控制面板</p>`}
+let cpCat="home";
 function openControl(cat){
- openWin("control","控制面板","⚙",`<div class="pad">${cpDetail(cat||"home")}</div>`,700,560)}
+ cpCat=cat||"home";
+ openWin("control","控制面板","⚙",`<div class="pad">${cpDetail(cpCat)}</div>`,700,560)}
 function openHelp(){
  openWin("help","Windows 帮助和支持","?",`<div class="pad"><h2>帮助和支持</h2>
  <h3>怎么调查</h3><p>单击桌面图标打开程序。电脑与手机缺一不可：有些线索在 Foxmail 和档案里，有些在手机短信、相册和备忘录里。关键信息用「收入证据」存进证据板，推理提交时要用。</p>
@@ -1887,14 +1943,19 @@ function openHelp(){
  <h3>保存进度</h3><p>点开始菜单右下角「关机」，确认后当前进度会保存在本机，并直接退出这个网站；下次打开本页，会自动恢复到当前进度，什么都不用填。直接关闭网页也会保留进度。「重新启动」则会清空本机保存的进度、从头开始。</p>
  <h3>开始菜单</h3><p>点任务栏左下角的 Windows 按钮：常用程序、文档、图片、控制面板都在里面，底部可以搜索。右下角「关机」是保存进度并直接退出这个网站，「重新启动」会重置全部进度，两者都会先弹出确认提示；另外还有注销、锁定、睡眠。</p>
  <p class="muted">本作人物、机构、通信记录均为虚构。</p></div>`,620,540)}
-function openDocs(){
+function docsHTML(){
  const items=S.zip
   ?[["summary","📄","初步报告摘要.txt"],["archive","📕","历史档案.pdf"],["register","📗","殡仪馆登记记录.xls"],["autopsy","📕","尸检报告.pdf"],["missing","📘","失踪人员名单.doc"],["duty","📗","值班与检修记录.xls"],["calls","📗","通话清单.xls"]]
   :[["summary","📄","初步报告摘要.txt"]];
- openWin("docs","文档 — Windows 资源管理器","▤",
-  `<div class="addr"><span class="path">库 \\ 文档</span></div><div class="files">
+ return `<div class="addr"><span class="path">库 \\ 文档</span></div><div class="files">
    ${items.map(([id,ic,nm])=>`<button class="file" data-act="doc" data-id="${id}"><span class="ic">${ic}</span>${nm}</button>`).join("")}
-   </div><p class="pad muted">${S.zip?"历史档案已解压，文档都在这里。":"其余档案还在桌面「档案委托」的压缩包里，密码是无名尸登记日期（四位月日）。"}</p>`,640,480)}
+   </div><p class="pad muted">${S.zip?"历史档案已解压，文档都在这里。":"其余档案还在桌面「档案委托」的压缩包里，密码是无名尸登记日期（四位月日）。"}</p>`}
+function openDocs(){
+ openWin("docs","文档 — Windows 资源管理器","▤",docsHTML(),640,480)}
+/* 状态同步挂钩：控制面板（网络状态随恢复/ping 实时变）与文档（解压后文件即现），开着也不用关掉重开 */
+window.__syncExtraWins=function(refreshWin){
+ refreshWin("control",()=>`<div class="pad">${cpDetail(cpCat)}</div>`);
+ refreshWin("docs",docsHTML)};
 function openPics(){
  const pics=[["gate","殡仪馆大门"],["street","商河县街道"],["archive_room","档案室"],["shop","沈记殡葬店"],["family","顾家全家福"],["chicken","养鸡场"],["river","河岸芦苇"],["register_book","登记簿"]];
  openWin("pics","图片 — Windows 资源管理器","▦",

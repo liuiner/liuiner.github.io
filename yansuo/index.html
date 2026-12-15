@@ -76,6 +76,10 @@ body.overlay-open #mobilePhoneBtn{display:none!important}
 .evgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:9px}
 .evcard{background:#fffdf4;border:1px solid #ddd3b8;border-radius:6px;padding:10px 12px;font-size:13px;line-height:1.55}
 .evcard b{color:#6b5510}
+.evcard.miss{background:#f0f0ec;border:1px dashed #a8a89c;color:#5c5c54}
+.evcard.miss b{color:#77776c}
+.evstamp.miss{background:#e4e4dc;border-color:#a8a89c;color:#5c5c54}
+.evsrc{display:block;margin-top:5px;font-size:12px;color:#6a6a60}
 .tabs{display:flex;gap:4px;padding:8px 10px 0;background:#e8f1f7;border-bottom:1px solid #c4d3de;flex-wrap:wrap}
 .tabs button{border:1px solid #b9cdd9;border-bottom:none;background:#d7e6f0;border-radius:6px 6px 0 0;padding:8px 15px;color:#16222e}
 .tabs button.on{background:#f4f8fb;font-weight:600}
@@ -448,11 +452,37 @@ const IE_DB=[["沈怀山","沈记殡葬店经营者。与殡仪馆有长期业�
 </script>
 <script>
 /* evidence board + reasoning */
+/* 未收录占位只给含糊来源方向：所在幕 / 设备 / 文件类型，不露标题与内容 */
+const EV_SOURCE={
+ reg:"第一幕 · 电脑 · 档案文件（登记类）",autopsy:"第一幕 · 电脑 · 档案文件（报告类）",
+ missing:"第一幕 · 电脑 · 档案文件（名单类）",photo:"第一幕 · 电脑 · 现场照片文件夹",
+ duty:"第一幕 · 电脑 · 表格文件（值班类）",cert:"第一幕 · 电脑 · 扫描图片文件",
+ sms_gu:"第一幕 · 手机 · 已恢复短信",call:"第一幕 · 手机 · 通话记录，或证据板推理",
+ dup:"第一幕 · 电脑 · 回收站图片文件",shoe:"第一幕 · 电脑 · 档案文件（报告类）",
+ notebook:"第一幕 · 电脑 · 回收站 / 人物档案照片",family:"第一幕 · 电脑 · 人物档案里的照片",
+ oldphone:"第一幕 · 电脑 · 备份文件",gate:"第一幕 · 电脑 · 历史档案文件里的照片",
+ netcfg:"第二幕 · 电脑 · OLD_NETWORK 文本文件，或推理系统",nodes:"第二幕 · 电脑 · OLD_NETWORK 数据文件",
+ domain:"第二幕 · 电脑浏览器 · 地址栏",forumidx:"第二幕 · 推理系统 · 损坏文件恢复",
+ n17log:"第二幕起 · 电脑浏览器 · 论坛帖子",guemail:"第二幕起 · 电脑浏览器 · 论坛帖子",
+ luohabit:"第二幕起 · 电脑浏览器 · 论坛帖子",credential:"第三幕 · 电脑 · 邮件实验室",
+ linphone:"第三幕起 · 手机 · 通讯录（回看）",hire:"第三幕起 · 电脑浏览器 · 论坛索引页（拿到凭证后回看）",
+ mailheader:"第四幕 · 电脑 · Foxmail 邮件",filetime:"第四幕 · 电脑 · OLD_NETWORK 文本文件",
+ callgraph:"第四幕 · 电脑 · OLD_NETWORK 表格文件",voice:"第四幕 · 手机 · 语音备忘录",
+ paradox:"第四幕起 · 手机 · 已恢复短信（回看）",signature:"第四幕末起 · 电脑 · OLD_NETWORK 图片文件",
+ cremlog:"第五幕 · 电脑 · OLD_NETWORK 日志图片",secondbody:"第五幕 · 电脑 · OLD_NETWORK 日志图片（同一文件还有一份）",
+ items:"第五幕 · 电脑 · OLD_NETWORK 文本文件",tailpay:"第五幕 · 电脑 · OLD_NETWORK 文本文件（同一文件还有一份）",
+ memo2:"第五幕 · 手机 · 备忘录（加密）",
+ hidden1:"第二幕起 · 电脑 · 命令行工具",hidden2:"第二幕起 · 电脑浏览器 · 论坛已删除帖子",
+ hidden3:"第四幕 · 手机 · 语音备忘录",hidden4:"电脑浏览器 · 档案内网检索",
+ hidden5:"第二幕 · 电脑 · OLD_NETWORK 收藏夹文件",hidden6:"第六幕 · 电脑 · Foxmail 邮件"};
 function evidenceHTML(){
- const tabs=`<div class="tabs"><button class="${S.evTab==="board"?"on":""}" data-act="evTab" data-id="board">证据（${S.evidence.size}）</button><button class="${S.evTab==="reason"?"on":""}" data-act="evTab" data-id="reason">推理提交</button></div>`;
+ const total=Object.keys(EVIDENCE).length;
+ const tabs=`<div class="tabs"><button class="${S.evTab==="board"?"on":""}" data-act="evTab" data-id="board">证据（${S.evidence.size}/${total}）</button><button class="${S.evTab==="reason"?"on":""}" data-act="evTab" data-id="reason">推理提交</button></div>`;
  if(S.evTab==="board"){
-  if(!S.evidence.size)return tabs+`<div class="pad"><h2>证据板还是空的</h2><p>文件里点「收入证据」，存到这里。</p></div>`;
-  return tabs+`<div class="pad"><h2>证据</h2><div class="evgrid">${[...S.evidence].map(id=>`<div class="evcard"><b>📌 ${EVIDENCE[id].t}</b><span class="evstamp">✓ 已收录</span><br>${EVIDENCE[id].d}</div>`).join("")}</div></div>`}
+  const cards=Object.keys(EVIDENCE).map(id=>S.evidence.has(id)
+   ?`<div class="evcard"><b>📌 ${EVIDENCE[id].t}</b><span class="evstamp">✓ 已收录</span><br>${EVIDENCE[id].d}</div>`
+   :`<div class="evcard miss"><b>？ 未收录</b><span class="evstamp miss">未收录</span><span class="evsrc">大致来源：${EV_SOURCE[id]||"来源不明"}</span></div>`).join("");
+  return tabs+`<div class="pad"><h2>证据 ${S.evidence.size}/${total}</h2><p class="muted">文件里点「收入证据」，存到这里。未收录的只标大致来源。</p><div class="evgrid">${cards}</div></div>`}
  return tabs+`<div class="pad"><h2>推理提交</h2>${reasonHTML()}</div>`}
 function locked(n){return S.stage<n}
 function reasonHTML(){
@@ -1345,7 +1375,8 @@ document.addEventListener("click",e=>{
  if(act==="ieGo"){const v=($("#ieAddr").value||"").trim().toLowerCase();
   if(v.includes("bbs.0417.local")){
    if(S.netOk&&S.pinged.size>=3){
-    if(!S.solved.has("p08")&&S.stage>=14){addEvidence("domain");solvePuzzle("p08","<b>域名成立</b><br>bbs.0417.local")}
+    addEvidence("domain");if(S.solved.has("p09"))addEvidence("forumidx");
+    if(!S.solved.has("p08")&&S.stage>=14)solvePuzzle("p08","<b>域名成立</b><br>bbs.0417.local")
     S.forumPage=S.forumIn?"posts":"forumHome"}
    else S.forumPage="error"}
   else if(v.includes("archive.local"))S.forumPage="search";
@@ -1409,7 +1440,7 @@ renderPhone=function(){
   <div class="prow"><img class="av" src="${IMG.lin_xq}" alt=""><span class="grow"><b>林秀琴（手机来源）</b><br><span class="sm">2010年4月，赵德顺送的旧机</span></span><button class="winbtn" data-act="evidence" data-id="linphone">收入证据</button></div>`,"phoneContactsX");
  if(phonePage==="notes"&&S.stage>=12)
   add(".note",`<br><b>旧备忘录（网络）</b><br>不要直接打开那个地址，先检查本地配置。<br>网段不是1，是7。本机尾数17，网关尾数1，DNS尾数53。
-  ${S.stage>=30?`<br><br><b>🔒 第二份加密备忘录</b><br>${S.memo2?"「沈怀山和赵德顺，不只是朋友。3月16日晚，他们一起去过鸡场。」":'需要4位密码。提示：档案编号后四位。<div style="display:flex;gap:7px;margin-top:8px"><input class="txt" id="memo2Pw" inputmode="numeric" placeholder="4位密码" style="flex:1"><button class="winbtn" data-xact="memo2Try">解锁</button></div><div id="memo2Fb" style="color:#b03a2a"></div>'}`:""}`,"phoneNotesX");
+  ${S.stage>=30?`<br><br><b>🔒 第二份加密备忘录</b><br>${S.memo2?"「沈怀山和赵德顺，不只是朋友。3月16日晚，他们一起去过鸡场。」<br>"+evBtn("memo2"):'需要4位密码。提示：档案编号后四位。<div style="display:flex;gap:7px;margin-top:8px"><input class="txt" id="memo2Pw" inputmode="numeric" placeholder="4位密码" style="flex:1"><button class="winbtn" data-xact="memo2Try">解锁</button></div><div id="memo2Fb" style="color:#b03a2a"></div>'}`:""}`,"phoneNotesX");
  if(phonePage==="settings"&&S.stage>=12)
   add(".plist",`<div style="padding:14px;font-size:14px;line-height:2;background:#fff;border-top:1px solid #ddd">
   Wi-Fi：OLD_NETWORK<br>IP地址：<b>192.168.7.17</b><br>子网掩码：255.255.255.0</div>`,"phoneSettingsX");
@@ -1488,7 +1519,7 @@ setBody=function(id,html){const el=openWins[id];const body=el?el.querySelector("
 document.addEventListener("click",e=>{
  const b=e.target.closest('[data-act="ieSearch"]');if(!b)return;
  const q=($("#ieQ")&&$("#ieQ").value||"").trim();
- if(q.includes("柜07")||q.includes("盘点")){
+ if(/柜\s*0?7|盘点|档案柜|缺失/.test(q)){
   const res=$("#ieRes");
   if(res&&!document.getElementById("hidden4Btn")){
    const btn=document.createElement("button");btn.id="hidden4Btn";btn.className="evbtn";

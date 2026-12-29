@@ -323,7 +323,54 @@ body.trueend #wall::before{opacity:.25}
 .side{background:linear-gradient(180deg,#f2f7fb,#e2edf5)}
 #start .srch{border-top-color:rgba(255,255,255,.22)}
 #start .l button{display:flex;align-items:center;gap:10px;padding:4px 10px}#start .sic{width:28px;height:28px;flex:0 0 28px;display:grid;place-items:center}#start .sic svg{width:26px;height:26px;filter:drop-shadow(0 2px 3px rgba(0,0,0,.45))}
-</style></head><body>
+
+/* ===== 千禧监控质感 v3（自写，借视觉语言不抄素材） ===== */
+#wall{background:
+ linear-gradient(180deg,rgba(2,6,16,.25),rgba(2,6,16,.72) 78%),
+ repeating-linear-gradient(90deg,transparent 0 118px,rgba(0,0,0,.55) 118px 150px,transparent 150px 260px),
+ radial-gradient(ellipse 60% 34% at 72% 8%,rgba(90,140,190,.28),transparent 65%),
+ linear-gradient(180deg,#050d1d 0%,#0a1e38 46%,#102a4a 72%,#050b16 100%)}
+#wall::before{inset:auto;background:none;filter:none;content:"● REC   CAM 01 · 陆川的桌面   2016.11.18";position:absolute;top:14px;left:50%;transform:translateX(-50%);font:700 13px Consolas,monospace;letter-spacing:1px;color:#ff4b3e;text-shadow:0 0 6px rgba(255,60,40,.55);z-index:1}
+#wall::after{background:repeating-linear-gradient(0deg,rgba(255,255,255,.022) 0 1px,transparent 1px 4px),radial-gradient(ellipse at center,transparent 52%,rgba(0,0,0,.62) 100%)}
+body::after{content:"治育 · 调查档案系统　　　　　　　　　在线 9/9　　线索板已启用　　2016-11-18 夜";position:fixed;left:0;right:0;bottom:44px;height:22px;z-index:8999;display:flex;align-items:center;padding:0 12px;background:#c0c0c0;color:#18222e;font:12px SimSun,serif;border-top:1px solid #fff;box-shadow:inset 0 1px 0 #dfdfdf;pointer-events:none}
+.win{border-radius:2px;border:2px solid;border-color:#dfdfdf #404040 #404040 #dfdfdf;background:#c0c0c0;backdrop-filter:none;box-shadow:inset 1px 1px 0 #fff,inset -1px -1px 0 #808080,6px 8px 24px rgba(0,0,0,.55)}
+.win.inactive{filter:none;opacity:.94}
+.tbar{height:28px;flex-basis:28px;background:linear-gradient(90deg,#000080,#1084d0);color:#fff;font:700 13px SimSun,serif;text-shadow:none;margin:2px 2px 0;padding-left:8px}
+.win.inactive .tbar{background:linear-gradient(90deg,#5a5a5a,#9a9a9a)}
+.body{margin:4px;background:#f4f4f0;border:2px solid;border-color:#808080 #fff #fff #808080}
+.wbtns{margin:0;border:0;gap:2px}
+.wbtns button,.wbtns .x{width:22px;height:20px;background:#c0c0c0;color:#000;border:1px solid;border-color:#fff #404040 #404040 #fff;box-shadow:inset 1px 1px 0 #dfdfdf;font-weight:700}
+.wbtns button:active{border-color:#404040 #fff #fff #404040}
+.wbtns .x:hover{background:#c0c0c0;color:#a00}
+.btn{border-radius:0;background:#c0c0c0;border:1px solid;border-color:#fff #404040 #404040 #fff;box-shadow:inset 1px 1px 0 #dfdfdf}
+.btn:active{border-color:#404040 #fff #fff #404040}
+.btn.primary{background:#000080;color:#fff}
+.toolbar,.tabs{background:#c0c0c0;border-bottom:1px solid #808080}
+.tabs button{border-radius:0;background:#c0c0c0}
+.side{background:#e8e8e0}
+#taskbar{height:44px;background:#c0c0c0;backdrop-filter:none;border-top:2px solid #dfdfdf;box-shadow:inset 0 1px 0 #fff;padding-left:76px}
+#orb{left:6px;bottom:6px;width:64px;height:32px;border-radius:0;background:#c0c0c0;border:1px solid;border-color:#fff #404040 #404040 #fff;box-shadow:inset 1px 1px 0 #dfdfdf;color:#000;font:700 13px SimSun,serif}
+#orb i{display:none}#orb::after{content:"▦ 开始"}
+#orb:hover{filter:none;background:#c8c8c8;box-shadow:inset 1px 1px 0 #dfdfdf}
+.tbtn{margin:6px 0;background:#c0c0c0;color:#000;text-shadow:none;border:1px solid;border-color:#fff #404040 #404040 #fff;border-radius:0;font-family:SimSun,serif}
+.tbtn.on{background:#d8d8d8;border-color:#404040 #fff #fff #404040;box-shadow:inset 1px 1px 0 #808080}
+#tray,#clock{color:#000;text-shadow:none;font-family:Consolas,monospace}
+#start{bottom:52px;border-radius:2px;background:#c0c0c0;backdrop-filter:none;border:2px solid;border-color:#dfdfdf #404040 #404040 #dfdfdf;box-shadow:inset 1px 1px 0 #fff,8px 10px 28px rgba(0,0,0,.6)}
+#start .hd{color:#fff;background:linear-gradient(90deg,#000080,#1084d0);margin:2px 2px 0;font-family:SimSun,serif}
+#start .cols{border-radius:0;box-shadow:none;margin:4px}
+#start .r{background:#b8b8b0;color:#18222e}#start .r button{color:#18222e}
+#start .r button:hover,#start .l button:hover{background:#000080;color:#fff;border-color:#000080}
+#start #st-shut{background:#c0c0c0;color:#000;border:1px solid;border-color:#fff #404040 #404040 #fff;border-radius:0}
+.dicon{font-family:SimSun,serif;border-radius:0}
+.dicon svg{border-radius:2px;background:rgba(192,192,192,.92);box-shadow:inset 1px 1px 0 #fff,2px 3px 6px rgba(0,0,0,.55);filter:none}
+.dicon:hover,.dicon.sel{background:rgba(0,0,128,.45);border-color:#fff;box-shadow:none}
+#gadget{transform:none;border-radius:0;box-shadow:4px 5px 14px rgba(0,0,0,.55);font-family:SimSun,serif}
+#ctxmenu{border-radius:0;background:#c0c0c0;border:2px solid;border-color:#dfdfdf #404040 #404040 #dfdfdf;font-family:SimSun,serif}
+#ctxmenu button:hover{background:#000080;color:#fff;border-color:#000080}
+.pop,#toast,#mailnote{border-radius:0;background:#ffffe1;color:#18222e;border:1px solid #000;box-shadow:4px 5px 16px rgba(0,0,0,.5)}
+#toast{color:#18222e}#mailnote b{color:#18222e}
+h1,h2,h3{font-family:SimSun,serif}
+</style><style>@media (max-width:640px){#wall::before{left:auto;right:10px;transform:none;font-size:11px;white-space:nowrap;text-align:right}body::after{white-space:nowrap;overflow:hidden;font-size:11px;padding:0 8px}}</style></head><body>
 <div id="boot"><div class="core"><div class="orb4"><b></b><b></b><b></b><b></b></div><h1>正在启动调查桌面</h1><p>治育 · 2016-11-18 夜</p><div class="bar2"><i></i></div></div><div class="skip">点击跳过</div></div>
 <div id="login"><div class="core"><div class="avatar">陆</div><h1>陆川</h1><p>调查记者 · 晨风都市报</p><span class="enter">登录</span><div class="spin"></div><p id="welcome" style="display:none;margin-top:18px;font-size:18px;color:#f5f9ff">欢迎</p></div><div class="foot">2016-11-18 00:12　·　先看邮件，再开浏览器</div></div>
 <div id="wall"></div><div id="icons"></div>

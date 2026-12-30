@@ -59,11 +59,18 @@ img{max-width:100%;display:block}
 #desktop{position:relative;height:100dvh;overflow:hidden;background:#000}
 #desktop .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.62;filter:saturate(.65) brightness(.8)}
 #icons{position:absolute;z-index:3;top:12px;left:10px;display:grid;grid-template-columns:repeat(2,86px);gap:4px}
-@media(min-width:760px){#icons{grid-template-columns:repeat(1,94px)}}
-.dicon{background:transparent;border:none;color:#f2eddd;text-align:center;padding:8px 2px 6px;font-size:13px;text-shadow:0 1px 5px #000;min-height:74px}
-.dicon .glyph{display:block;font-size:28px;line-height:1.25;filter:drop-shadow(0 2px 4px rgba(0,0,0,.7))}
-.dicon:hover{background:rgba(255,255,255,.13)}
-.dicon .dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--red);margin-left:4px;vertical-align:2px}
+@media(min-width:760px){#icons{grid-template-columns:repeat(2,92px);grid-template-rows:repeat(5,auto);grid-auto-flow:column}}
+.dicon{background:transparent;border:1px solid transparent;color:#f2eddd;text-align:center;padding:6px 2px 5px;font-size:12.5px;line-height:1.35;text-shadow:0 1px 5px #000}
+.dicon .glyph{position:relative;display:block;width:50px;height:50px;margin:0 auto 3px}
+.dicon .glyph svg.appic{width:50px;height:50px;filter:drop-shadow(0 3px 4px rgba(0,0,0,.55));transition:transform .12s ease}
+.dicon:hover{background:rgba(242,236,220,.13);border-color:rgba(242,236,220,.28)}
+.dicon:hover .glyph svg.appic{transform:translateY(-1px)}
+.dicon .dlabel{display:block;text-shadow:0 1px 4px #000,0 0 8px rgba(0,0,0,.65)}
+.dicon .dot{position:absolute;top:-3px;right:-5px;width:11px;height:11px;border-radius:50%;background:#c0392b;border:2px solid #f2ecdc}
+.dicon .lockb{position:absolute;right:-8px;bottom:-3px;width:21px;height:21px;filter:drop-shadow(0 2px 2px rgba(0,0,0,.6))}
+.win .head svg.appic{width:22px;height:22px;flex:none;filter:drop-shadow(0 1px 2px rgba(0,0,0,.5))}
+#taskbar .tb-btn svg.appic{width:17px;height:17px;vertical-align:-4px;margin-right:5px}
+@media(prefers-reduced-motion:reduce){.dicon .glyph svg.appic{transition:none}}
 #deskNote{position:absolute;z-index:2;right:16px;top:18px;max-width:230px;background:rgba(242,236,220,.92);color:#3a372c;padding:12px 14px;font-size:13px;line-height:1.8;transform:rotate(1.2deg);box-shadow:0 6px 18px rgba(0,0,0,.45)}
 @media(max-width:640px){#deskNote{display:none}}
 #taskbar{position:absolute;z-index:60;left:0;right:0;bottom:0;min-height:52px;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));background:rgba(24,30,26,.94);border-top:1px solid #4a564c;display:flex;align-items:center;gap:6px;padding-left:10px;padding-right:10px;flex-wrap:wrap}
@@ -114,7 +121,7 @@ figure.ph figcaption{font-size:12.5px;color:#7c7562;margin-top:5px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px;padding:16px}
 .tile{background:#f7f2e2;border:1px solid #d8d0b6;padding:10px;text-align:center;color:#2c2a24;font-size:13.5px;min-height:120px}
 .tile img{width:100%;height:88px;object-fit:cover;margin-bottom:7px}
-.tile .glyph{font-size:36px;display:block;line-height:1.5}
+.tile .glyph{font-size:22px;display:flex;align-items:center;justify-content:center;width:48px;height:48px;margin:0 auto 8px;background:#efe9d8;color:#33503c;border:1px solid #b3aa8f;border-radius:3px;font-family:"SimSun","Songti SC",serif;font-weight:700;box-shadow:2px 2px 0 rgba(44,42,36,.25)}
 .forum{background:#eef0e6;min-height:100%}
 .fhead{background:#3d5a45;color:#f2f0df;padding:14px 18px 12px}
 .fhead .logo{font-size:22px;letter-spacing:.3em;font-weight:700}
@@ -198,9 +205,169 @@ textarea.note{width:100%;height:46dvh;padding:14px;border:1px solid #b3aa8f;back
 .cmpHead{display:none}
 @media(min-width:760px){.cmpHead{display:grid;grid-template-columns:150px 1fr 1fr;gap:14px;color:#9a937e;font-size:12.5px;letter-spacing:.12em;padding-bottom:6px}}
 .review .tl{margin-top:16px;color:#d8d1bc;font-size:14.5px;border-top:1px solid #4a564c;padding-top:14px}
+
+/* 旧校园BBS质感：纸面/墨绿/虚线分隔，方角，无辉光 */
+.forum{background:#e8ead9;background-image:repeating-linear-gradient(0deg,rgba(61,90,69,.035) 0 1px,transparent 1px 28px);font-family:"Microsoft YaHei","PingFang SC",sans-serif}
+.fhead{background:#33503c;border-bottom:3px double #c9c0a6;padding:16px 18px 12px}
+.fhead .logo{font-family:"SimSun","Songti SC",serif;font-size:24px;letter-spacing:.18em}
+.fhead .slogan{font-family:Consolas,"Courier New",monospace;font-size:12px;letter-spacing:.04em}
+.fnav button{border-radius:2px;background:#2b4433}
+.fnav button.on{background:#f2ecdc}
+.searchbar input{border-radius:2px;box-shadow:inset 0 1px 3px rgba(44,42,36,.18)}
+.searchbar button,.btn,.darkbtn,.bigbtn{border-radius:2px}
+.postRow{border-left:3px solid transparent;padding:12px 16px}
+.postRow:hover{border-left-color:#7fae8e;background:#f6f3e3}
+.postRow .tt{font-family:"SimSun","Songti SC",serif;font-size:16px}
+.postRow .meta,.floor .mt,.floor .fl{font-family:Consolas,"Courier New",monospace;font-size:12px}
+.floor{background:#fbfaf0}
+.floor .who img{border:1px solid #b3aa8f;padding:2px;background:#fff}
+.postTitle{font-family:"SimSun","Songti SC",serif;letter-spacing:.04em}
+.sysfeed{border-left:4px solid #b8452f;background:#f7efcf;border-radius:0}
+.collectBar{border-left:4px solid #3d5a45;border-radius:0}
+.win{border-radius:3px;border-color:#5c6658}
+.win .head{background:linear-gradient(180deg,#46584c,#36463b);font-family:"SimSun","Songti SC",serif}
+.win .head button{border-radius:2px}
+#taskbar{background:rgba(31,40,34,.97);border-top:2px solid #5c6658}
+#taskbar .tb-btn{border-radius:2px}
+/* 桌面图标为手绘SVG图像（见body内sprite），透明底，无文字方块 */
+.bubble{border-radius:3px}
+.bubble.them{border-radius:3px}.bubble.me{border-radius:3px}
+.choice,.quizOpt,.field,.chatInput input{border-radius:2px}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid #7fae8e;outline-offset:1px}
+.quizPick{font-family:Consolas,"Courier New",monospace;color:#33503c;min-height:24px;margin:8px 0}
+.quizOpt.picked{opacity:.45}
+#deskNote{border:1px solid #c9c0a6}
+.crumb{padding:8px 16px;font-size:12.5px;color:#6d7a5e;border-bottom:1px solid #d8dcc4;background:#eef0e0;font-family:Consolas,"Courier New",monospace}
+.colhead{display:flex;justify-content:space-between;padding:7px 16px;background:#dde2c8;border-bottom:1px solid #c3c9a6;font-size:12px;color:#4c5a44;letter-spacing:.08em}
+.fbot{padding:14px 16px 20px;text-align:center;font-size:12px;color:#8a8f7c;line-height:1.9;border-top:1px solid #d8dcc4;font-family:Consolas,"Courier New",monospace}
+.postRow .meta{font-variant-numeric:tabular-nums;word-break:keep-all;overflow-wrap:break-word}
+@media(max-width:640px){.postRow .meta{font-size:11.5px}}
+.floor .bd{line-height:1.8}
+#title h1{text-wrap:balance}
+.bigbtn{letter-spacing:.18em;text-indent:.18em}
+#title .sub{letter-spacing:.32em;text-indent:.32em}
+@media(max-width:640px){.fhead .logo{font-size:20px}.postRow{padding:12px 14px}.floor{padding:12px 14px}.searchbar{padding:12px 14px 6px}.searchHint{padding:0 14px 10px}}
 </style>
 </head>
 <body>
+<!-- 桌面软件图标：手绘SVG，统一旧电脑图标质感（柔和渐变+描边+高光），透明底 -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<linearGradient id="icg-teal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#93c4bf"/><stop offset="1" stop-color="#3e7a7d"/></linearGradient>
+<linearGradient id="icg-cream" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff8e6"/><stop offset="1" stop-color="#e6d9ba"/></linearGradient>
+<linearGradient id="icg-paper" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffdf4"/><stop offset="1" stop-color="#e9e2cc"/></linearGradient>
+<linearGradient id="icg-sticky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f8e58f"/><stop offset="1" stop-color="#e6c452"/></linearGradient>
+<linearGradient id="icg-folder" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4d98c"/><stop offset="1" stop-color="#d9a94e"/></linearGradient>
+<linearGradient id="icg-folderb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e2bc62"/><stop offset="1" stop-color="#b98a34"/></linearGradient>
+<linearGradient id="icg-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c2dbe8"/><stop offset="1" stop-color="#7fa8bd"/></linearGradient>
+<linearGradient id="icg-bin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d3dad6"/><stop offset="1" stop-color="#8d9993"/></linearGradient>
+<linearGradient id="icg-binrim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#aeb9b2"/><stop offset="1" stop-color="#75837b"/></linearGradient>
+<linearGradient id="icg-book" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#648c6e"/><stop offset="1" stop-color="#33503c"/></linearGradient>
+<linearGradient id="icg-red" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c65b45"/><stop offset="1" stop-color="#9c3a2a"/></linearGradient>
+<linearGradient id="icg-blue" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a8c0da"/><stop offset="1" stop-color="#5b7fa6"/></linearGradient>
+<linearGradient id="icg-pencil" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e8a84e"/><stop offset="1" stop-color="#c47f2e"/></linearGradient>
+</defs>
+<symbol id="ic-chat" viewBox="0 0 64 64">
+<path d="M14 7h20a8 8 0 0 1 8 8v11a8 8 0 0 1-8 8H21l-9 8v-8a8 8 0 0 1-6-8V15a8 8 0 0 1 8-8z" fill="url(#icg-teal)" stroke="#2e4a4c" stroke-width="1.4" stroke-linejoin="round"/>
+<ellipse cx="22" cy="13" rx="11" ry="4" fill="#fff" opacity=".28" transform="rotate(-10 22 13)"/>
+<path d="M30 24h20a8 8 0 0 1 8 8v10a8 8 0 0 1-8 8h-4v7l-9-7h-7a8 8 0 0 1-8-8V32a8 8 0 0 1 8-8z" fill="url(#icg-cream)" stroke="#8a7a55" stroke-width="1.4" stroke-linejoin="round"/>
+<circle cx="32" cy="37" r="2.7" fill="#4f7d5c"/><circle cx="40" cy="37" r="2.7" fill="#4f7d5c"/><circle cx="48" cy="37" r="2.7" fill="#4f7d5c"/>
+</symbol>
+<symbol id="ic-forum" viewBox="0 0 64 64">
+<rect x="8" y="9" width="48" height="44" rx="4" fill="url(#icg-paper)" stroke="#5c6658" stroke-width="1.4"/>
+<path d="M8 13a4 4 0 0 1 4-4h40a4 4 0 0 1 4 4v7H8z" fill="url(#icg-teal)"/>
+<circle cx="44" cy="14.5" r="2.2" fill="#e8d28a"/><circle cx="51" cy="14.5" r="2.2" fill="#c65b45"/>
+<rect x="14" y="24" width="36" height="6.5" rx="3.2" fill="#fffdf4" stroke="#b3aa8f"/>
+<circle cx="18.6" cy="27.2" r="1.9" fill="#3e7a7d"/><rect x="23" y="26" width="22" height="2.4" rx="1.2" fill="#b9c4ae"/>
+<rect x="21" y="36" width="24" height="3" rx="1.5" fill="#9db29b"/><rect x="21" y="42" width="29" height="3" rx="1.5" fill="#c3c9a6"/><rect x="21" y="48" width="18" height="3" rx="1.5" fill="#c3c9a6"/>
+<path d="M12 55C8 45 16 41 12 32 9 25 14 21 13 14" fill="none" stroke="#4f7d5c" stroke-width="2.4" stroke-linecap="round"/>
+<ellipse cx="17" cy="48" rx="5" ry="2.8" fill="#6f9a72" transform="rotate(-35 17 48)"/>
+<ellipse cx="9" cy="39" rx="4.6" ry="2.6" fill="#557f5e" transform="rotate(32 9 39)"/>
+<ellipse cx="17" cy="29" rx="4.6" ry="2.6" fill="#6f9a72" transform="rotate(-32 17 29)"/>
+<ellipse cx="9.5" cy="20" rx="4" ry="2.3" fill="#557f5e" transform="rotate(28 9.5 20)"/>
+</symbol>
+<symbol id="ic-memo" viewBox="0 0 64 64">
+<g transform="rotate(-4 32 32)">
+<rect x="15" y="11" width="34" height="42" rx="2" fill="url(#icg-sticky)" stroke="#a98f3f" stroke-width="1.4"/>
+<polygon points="38,53 49,42 49,53" fill="#d9b84e" stroke="#a98f3f" stroke-width="1.2" stroke-linejoin="round"/>
+<rect x="21" y="24" width="22" height="2.6" rx="1.3" fill="#8a7a45" opacity=".75"/>
+<rect x="21" y="31" width="22" height="2.6" rx="1.3" fill="#8a7a45" opacity=".6"/>
+<rect x="21" y="38" width="15" height="2.6" rx="1.3" fill="#8a7a45" opacity=".6"/>
+<ellipse cx="33.5" cy="19.5" rx="4" ry="1.5" fill="#000" opacity=".15"/>
+<circle cx="32" cy="15" r="4.6" fill="url(#icg-red)" stroke="#7a3325" stroke-width="1.2"/>
+<circle cx="30.4" cy="13.4" r="1.4" fill="#fff" opacity=".85"/>
+</g>
+</symbol>
+<symbol id="ic-folder" viewBox="0 0 64 64">
+<path d="M7 50V17a3 3 0 0 1 3-3h13l5 6h26a3 3 0 0 1 3 3v27z" fill="url(#icg-folderb)" stroke="#9a742f" stroke-width="1.4" stroke-linejoin="round"/>
+<g transform="rotate(-2 32 30)"><rect x="16" y="16" width="32" height="27" fill="url(#icg-paper)" stroke="#b3aa8f"/><rect x="21" y="22" width="22" height="2.4" rx="1.2" fill="#b9c4ae"/><rect x="21" y="28" width="17" height="2.4" rx="1.2" fill="#c9c0a6"/></g>
+<path d="M5 27h54l-4.5 25a3 3 0 0 1-3 2.5h-39a3 3 0 0 1-3-2.5z" fill="url(#icg-folder)" stroke="#9a742f" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M7.5 29.5h49" stroke="#fff" stroke-width="2" opacity=".45" stroke-linecap="round"/>
+<rect x="24" y="38" width="16" height="7" rx="1" fill="#f7efcf" opacity=".9" stroke="#c9a44e"/>
+</symbol>
+<symbol id="ic-album" viewBox="0 0 64 64">
+<g transform="rotate(9 32 32)"><rect x="17" y="8" width="34" height="42" fill="#f7f2e2" stroke="#a89f83" stroke-width="1.3"/><rect x="21" y="12" width="26" height="30" fill="url(#icg-sky)"/></g>
+<g transform="rotate(-6 30 34)">
+<rect x="11" y="14" width="40" height="40" fill="#fffdf4" stroke="#a89f83" stroke-width="1.4"/>
+<rect x="15" y="18" width="32" height="28" fill="url(#icg-sky)"/>
+<circle cx="40" cy="25" r="4.5" fill="#e8c95a" stroke="#c9a44e"/>
+<polygon points="15,46 26,31 34,40 40,33 47,46" fill="#5f8a6a"/>
+<polygon points="15,46 23,36 31,46" fill="#33503c" opacity=".85"/>
+<rect x="22" y="49.5" width="18" height="2.4" rx="1.2" fill="#b3aa8f"/>
+</g>
+</symbol>
+<symbol id="ic-trash" viewBox="0 0 64 64">
+<circle cx="32" cy="12" r="7.5" fill="url(#icg-paper)" stroke="#a89f83" stroke-width="1.3"/>
+<path d="M27 8l5 4 5-3M27 16.5l5-4.5 4.5 5" fill="none" stroke="#b3aa8f" stroke-width="1.2"/>
+<path d="M17 23h30l-2.6 29a4 4 0 0 1-4 3.6H23.6a4 4 0 0 1-4-3.6z" fill="url(#icg-bin)" stroke="#6d7a72" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M24.5 30l1 19M32 30v19M39.5 30l-1 19" stroke="#7d8a80" stroke-width="2.2" stroke-linecap="round" opacity=".65"/>
+<rect x="13.5" y="18.5" width="37" height="7" rx="3" fill="url(#icg-binrim)" stroke="#5c6658" stroke-width="1.3"/>
+<path d="M17 20.8h30" stroke="#fff" stroke-width="1.6" opacity=".4" stroke-linecap="round"/>
+</symbol>
+<symbol id="ic-lyric" viewBox="0 0 64 64">
+<rect x="20" y="10" width="34" height="44" rx="2" fill="url(#icg-paper)" stroke="#a89f83" stroke-width="1.2"/>
+<rect x="13" y="8" width="36" height="48" rx="3" fill="url(#icg-book)" stroke="#26332a" stroke-width="1.4"/>
+<rect x="13" y="8" width="6" height="48" fill="#000" opacity=".22"/>
+<rect x="24" y="14" width="20" height="36" fill="none" stroke="#d9c27a" stroke-width="1.4" opacity=".8"/>
+<polygon points="43,8 48,8 48,20 45.5,16.5 43,20" fill="url(#icg-red)"/>
+<path d="M39 22v18" stroke="#e8d28a" stroke-width="3" stroke-linecap="round"/>
+<path d="M39 22c4 1 6 3.5 5.5 8-1.5-3-3.5-4.2-5.5-4.6z" fill="#e8d28a"/>
+<ellipse cx="34.5" cy="41" rx="5.2" ry="3.8" fill="#e8d28a" transform="rotate(-18 34.5 41)"/>
+</symbol>
+<symbol id="ic-calendar" viewBox="0 0 64 64">
+<rect x="20" y="7" width="4.5" height="11" rx="2.2" fill="url(#icg-bin)" stroke="#6d7a72"/>
+<rect x="39.5" y="7" width="4.5" height="11" rx="2.2" fill="url(#icg-bin)" stroke="#6d7a72"/>
+<rect x="11" y="13" width="42" height="43" rx="3" fill="url(#icg-paper)" stroke="#a89f83" stroke-width="1.4"/>
+<path d="M11 16a3 3 0 0 1 3-3h36a3 3 0 0 1 3 3v8H11z" fill="url(#icg-red)"/>
+<circle cx="22.2" cy="18.5" r="1.6" fill="#f2ecdc"/><circle cx="41.7" cy="18.5" r="1.6" fill="#f2ecdc"/>
+<g fill="#c3c9a6"><rect x="17" y="29" width="5.5" height="5" rx="1"/><rect x="26" y="29" width="5.5" height="5" rx="1"/><rect x="35" y="29" width="5.5" height="5" rx="1"/><rect x="44" y="29" width="5.5" height="5" rx="1"/><rect x="17" y="37" width="5.5" height="5" rx="1"/><rect x="26" y="37" width="5.5" height="5" rx="1"/><rect x="44" y="37" width="5.5" height="5" rx="1"/><rect x="17" y="45" width="5.5" height="5" rx="1"/><rect x="26" y="45" width="5.5" height="5" rx="1"/><rect x="35" y="45" width="5.5" height="5" rx="1"/></g>
+<rect x="35" y="37" width="5.5" height="5" rx="1" fill="#9db29b"/>
+<circle cx="37.7" cy="39.5" r="6.2" fill="none" stroke="#b8452f" stroke-width="2.2" transform="rotate(-6 37.7 39.5)"/>
+</symbol>
+<symbol id="ic-note" viewBox="0 0 64 64">
+<rect x="14" y="9" width="35" height="47" rx="3" fill="url(#icg-paper)" stroke="#a89f83" stroke-width="1.4"/>
+<rect x="14" y="9" width="7" height="47" fill="#dfe4d2"/>
+<g fill="#d8d0b6" stroke="#a89f83"><circle cx="17.5" cy="16" r="1.8"/><circle cx="17.5" cy="24" r="1.8"/><circle cx="17.5" cy="32" r="1.8"/><circle cx="17.5" cy="40" r="1.8"/><circle cx="17.5" cy="48" r="1.8"/></g>
+<path d="M25 12v41" stroke="#d8a294" stroke-width="1.4"/>
+<rect x="28" y="19" width="17" height="2.4" rx="1.2" fill="#8fa3b8"/>
+<rect x="28" y="27" width="17" height="2.4" rx="1.2" fill="#a8b8c8"/>
+<rect x="28" y="35" width="13" height="2.4" rx="1.2" fill="#a8b8c8"/>
+<rect x="28" y="43" width="15" height="2.4" rx="1.2" fill="#a8b8c8"/>
+<g transform="rotate(32 46 44)">
+<rect x="42.5" y="21.5" width="7" height="5" fill="#d89a94" stroke="#a8706a"/>
+<rect x="42.5" y="26.5" width="7" height="2.8" fill="#b9c0ba" stroke="#8d9993"/>
+<rect x="42.5" y="29.3" width="7" height="20.7" fill="url(#icg-pencil)" stroke="#9a6a2f"/>
+<rect x="45.2" y="29.3" width="1.6" height="20.7" fill="#fff" opacity=".35"/>
+<polygon points="42.5,50 49.5,50 46,58" fill="#f0dcba" stroke="#b89a6a" stroke-linejoin="round"/>
+<polygon points="44.8,55.4 47.2,55.4 46,58" fill="#3a372c"/>
+</g>
+</symbol>
+<symbol id="ic-lock" viewBox="0 0 64 64">
+<path d="M20 30v-8a12 12 0 0 1 24 0v8" fill="none" stroke="#5c6658" stroke-width="7"/>
+<rect x="14" y="29" width="36" height="28" rx="5" fill="url(#icg-folder)" stroke="#9a742f" stroke-width="2"/>
+<circle cx="32" cy="41" r="4" fill="#5c4a1e"/><rect x="30.4" y="43" width="3.2" height="7" rx="1.6" fill="#5c4a1e"/>
+</symbol>
+</svg>
 <section id="title" class="screen on">
 <img class="bg" id="titleBg" alt="">
 <div class="veil"></div>
@@ -211,11 +378,11 @@ textarea.note{width:100%;height:46dvh;padding:14px;border:1px solid #b3aa8f;back
 <button class="bigbtn" id="startBtn">开 始 游 戏</button>
 <button class="bigbtn nosave" id="continueBtn">继 续 游 戏</button>
 <div id="saveInfo"></div>
-<div class="foot">校园怪谈 · 论坛搜证 · 无跳吓，恐怖在字里行间<br>建议佩戴耳机，在夜里一个人玩。记得准备纸笔。<br>完整游玩约 60—90 分钟：支线帖别跳过，怪谈和真事的对照线索都藏在里面。</div>
+<div class="foot">校园怪谈 · 论坛搜证 · 没有跳吓<br>建议戴耳机，夜里一个人玩。手边放张纸，记名字和日期。<br>完整游玩约 90—120 分钟：支线帖别跳过，怪谈和真事的对照线索都藏在里面。搜到坐标不是终点，后面还有两层。</div>
 </div>
 </section>
 <section id="intro" class="screen">
-<button class="exitBtn exitCorner" type="button">⏻ 退出</button>
+<button class="exitBtn exitCorner" type="button">退出</button>
 <div class="wrap">
 <img class="hero" id="introImg" alt="黄昏的校门">
 <div class="arch">
@@ -240,7 +407,7 @@ textarea.note{width:100%;height:46dvh;padding:14px;border:1px solid #b3aa8f;back
 </div>
 </section>
 <section id="lock" class="screen">
-<button class="exitBtn exitCorner" type="button">⏻ 退出</button>
+<button class="exitBtn exitCorner" type="button">退出</button>
 <img class="bg" id="lockBg" alt="">
 <div class="inner">
 <img class="avatar" id="lockAvatar" alt="林小满证件照">
@@ -264,8 +431,8 @@ textarea.note{width:100%;height:46dvh;padding:14px;border:1px solid #b3aa8f;back
 <div id="deskNote">备忘：<br>· 晚自习后去小卖部买电池<br>· 数学卷子第 17 题问子昂<br>· <s>查第七教学楼</s><br>· 十点前回宿舍</div>
 <div id="winLayer"></div>
 <div id="taskbar">
-<button class="tb-btn" id="soundBtn" title="环境音开关">🔇 环境音</button>
-<button class="tb-btn exit exitBtn" type="button" title="存档并退出到标题页">⏻ 退出</button>
+<button class="tb-btn" id="soundBtn" title="环境音开关">环境音：关</button>
+<button class="tb-btn exit exitBtn" type="button" title="存档并退出到标题页">退出</button>
 <span class="sp"></span>
 <span id="clock">21:47</span>
 </div>
@@ -301,7 +468,7 @@ function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;")}
 var toastTimer=null;
 function toast(t){var el=$("toast");el.textContent=t;el.style.display="block";clearTimeout(toastTimer);toastTimer=setTimeout(function(){el.style.display="none"},3400)}
 var SAVE_KEY="diqijiaoxuelou_save_v1";
-function freshState(){return{started:true,screen:"intro",desktop:false,folder:false,forumLogin:false,verified:false,admin:false,truth:false,visited:false,hasPrint:false,originals:{},searched:{},readPosts:{},chatLog:{},hintStage:"",hintCount:0,note:"",endings:{},qingheStage:0,sound:false,clockFrozen:false}}
+function freshState(){return{started:true,screen:"intro",desktop:false,folder:false,forumLogin:false,verified:false,admin:false,truth:false,visited:false,hasPrint:false,originals:{},searched:{},readPosts:{},chatLog:{},hintStage:"",hintCount:0,note:"",endings:{},qingheStage:0,sound:false,clockFrozen:false,timelineQuiz:false,quizTries:0}}
 var S=freshState();
 var memSave=null,inGame=false;
 function storeSet(v){memSave=v;try{localStorage.setItem(SAVE_KEY,v);return true}catch(e){}try{sessionStorage.setItem(SAVE_KEY,v);return true}catch(e){}return false}
@@ -330,7 +497,7 @@ function sndBell(){tone(1568,1.4,"sine",0.05);tone(1175,1.8,"sine",0.045,0.28)}
 function sndKey(){tone(2100+Math.random()*600,0.05,"square",0.012)}
 function sndStep(){for(var i=0;i<4;i++)tone(72,0.16,"sine",0.11,i*0.42)}
 function sndMsg(){tone(880,0.14,"sine",0.05);tone(1318,0.2,"sine",0.04,0.1)}
-$("soundBtn").addEventListener("click",function(){audioInit();if(AC&&AC.state==="suspended")AC.resume();S.sound=!S.sound;if(S.sound){rainStart();sndBell()}else rainStop();$("soundBtn").textContent=S.sound?"🔊 环境音":"🔇 环境音";save()});
+$("soundBtn").addEventListener("click",function(){audioInit();if(AC&&AC.state==="suspended")AC.resume();S.sound=!S.sound;if(S.sound){rainStart();sndBell()}else rainStop();$("soundBtn").textContent=S.sound?"环境音：开":"环境音：关";save()});
 
 /* ---------- 用户 ---------- */
 var USERS={
@@ -356,7 +523,7 @@ var POSTS=[
 F("admin","2006-09-01 08:00","经校务会研究决定，第七教学楼因建筑结构老化，存在安全隐患，即日起封闭，并于本学期内完成拆除。\n\n原在该楼上课的班级已全部迁至一至六号楼。校园平面图已同步更新。\n\n请全体师生勿再前往该区域。夜间 22:00 后，任何人不得接近。\n\n特此说明。\n\n青藤中学总务处\n2006 年 9 月 1 日"),
 F("admin","2006-09-01 08:01","（系统提示：本帖已锁定，禁止回复。）")]},
 {id:"p1",title:"钢琴房半夜自己响",author:"tengxia",time:"2013-10-31 22:41",views:18432,img:"E1",imgCap:"音乐教室的钢琴，摄于某个满月夜",excerpt:"十点以后路过音乐教室，能听见有人在弹琴……",keywords:["钢琴房","怪谈","音乐教室"],floors:[
-F("tengxia","2013-10-31 22:41","先说好，我不是编的。\n\n上周四晚自习下课，我回宿舍抄近路，路过音乐教室。门是锁着的，窗帘拉了一半，月亮正好照在那架立式钢琴上。\n\n然后我听见琴声了。\n\n不是乱弹，是有调子的，一首很慢的曲子，像有人用一根手指，一个音一个音往下按。我贴在窗玻璃上看——琴盖是打开的，芹键自己往下沉，沉一个，响一个。\n\n我数了，一共响了十三个音。然后停了。\n\n第二天我问音乐老师，老师说那架琴早就坏了，低音区全哑了。可我那天听见的，分明是低音。"),
+F("tengxia","2013-10-31 22:41","先说好，我不是编的。\n\n上周四晚自习下课，我回宿舍抄近路，路过音乐教室。门是锁着的，窗帘拉了一半，月亮正好照在那架立式钢琴上。\n\n然后我听见琴声了。\n\n不是乱弹，是有调子的，一首很慢的曲子，像有人用一根手指，一个音一个音往下按。我贴在窗玻璃上看——琴盖是打开的，琴键自己往下沉，沉一个，响一个。\n\n我数了，一共响了十三个音。然后停了。\n\n第二天我问音乐老师，老师说那架琴早就坏了，低音区全哑了。可我那天听见的，分明是低音。"),
 F("luren","2013-10-31 23:02","十三下……又是十三。咱们学校跟十三过不去了是吧"),
 F("yeyou","2013-11-01 00:17","我也听见过。弹的是《送别》。长亭外，古道边。你们品品。"),
 F("ziang","2016-09-05 21:33","挖坟。楼主还在吗？今年音乐教室换了新琴，老琴搬去哪了有人知道吗"),
@@ -477,8 +644,8 @@ F("librarian","2016-09-07 21:30","同学们，查归查，别耽误学习。还�
 {id:"p21",title:"值日表上被涂掉的名字",author:"ziang",time:"2016-09-08 22:19",views:6642,img:"D4",imgCap:"座位表贴在讲台边上",excerpt:"高二（3）班值日表，4 排 3 列那个名字，涂改液涂了三层……",keywords:["值日表","座位","4排3列"],floors:[
 F("ziang","2016-09-08 22:19","今天擦黑板，值日表掉下来了。我捡起来看，4 排 3 列那一格，名字被涂改液涂了三层，对着光能看出底下是三个字，第一个字是「沈」。\n\n值日记录最后一行：2006 年 6 月 13 日，值日生（涂掉），代签：沈青苗。\n\n6 月 13 日。那天晚上发生了什么，你们都知道了。"),
 F("luren","2016-09-08 22:27","代签是妹妹。姐姐那天没来值日，妹妹替她签了。后来姐姐的位置空了十年，今年才坐上新人。"),
-F("yeyou","2016-09-08 22:35","论坛搜「值日表」，能搜到删帖缓存，里面有值日表原图。坐标什么的，里面写得很清楚。我就不剧透了，你们自己搜。"),
-F("ziang","2016-09-08 22:41","提醒一句：搜专名。搜「值日表」三个字，别多加字。")]},
+F("yeyou","2016-09-08 22:35","值日表原图好像还在论坛缓存里，坐标写在上面。我就不多说了，你们自己看。"),
+F("ziang","2016-09-08 22:41","提醒一句：这个论坛只认专名，别搜大词。")]},
 {id:"p22",title:"校徽换版年份考据",author:"luren",time:"2016-09-05 19:47",views:2874,img:"C7",imgCap:"操场夜跑，校服胸口是绿藤校徽",excerpt:"金色校徽用到 2006 届，2007 年起换绿藤。镜子里的人穿的是哪版？",keywords:["校徽","旧校服","2006届"],floors:[
 F("luren","2016-09-05 19:47","考据帖。青藤中学校徽换过版：\n\n2006 届及以前：金色校徽，藤纹朝左。\n2007 届起：绿色校徽，藤纹朝右，也就是咱们现在这版。\n\n镜子走廊怪谈里，镜中女生校徽是金色的。也就是说，她是 2006 届或更早的学生。怪谈不是编的，是把十年前的人，记成了鬼。"),
 F("yeyou","2016-09-05 19:55","我搜过她的名字，搜出来是 404，学籍缓存被锁了。论坛提示说要先查清删帖的人，才能看。"),
@@ -492,7 +659,42 @@ F("ziang","2016-09-04 23:40","沈老师这话说得……我记下了。咨询�
 F("shangjie","2016-09-03 21:55","技术帖。青藤 BBS 的服务器在第七教学楼机房，IP 10.6.7.13。2006 年拆楼，服务器搬到图书馆地下室，IP 没改。\n\n这个论坛删帖有个特点：删了不真删，进回收站，缓存还在。所以搜专名能搜到删帖。管理员删了十年，回收站里攒了一百多条，日志里写着具体数字。"),
 F("ziang","2016-09-03 22:04","一百多条，具体多少？"),
 F("shangjie","2016-09-03 22:11","日志残片里写着，搜到那一步你就知道了。回收站登录要填三样：管理员生日、工号、删帖总数。少一样进不去。设计这规矩的人，是怕有人随手点进去。"),
-F("luren","2016-09-03 22:19","删十年帖子的人，得多有耐心。学校早不管这论坛了，删帖的只能是心里有事的人。")]}
+F("luren","2016-09-03 22:19","删十年帖子的人，得多有耐心。学校早不管这论坛了，删帖的只能是心里有事的人。")]},
+{id:"p25",title:"点名册最后一页，日期写成了不存在的那天",author:"luren",time:"2016-09-08 22:24",views:4817,img:"D4",imgCap:"讲台抽屉里翻出的旧点名册，最后一页",excerpt:"6月31日。六月哪来的31号。签到时间还写着22:07……",keywords:["点名册","签到","代签"],floors:[
+F("luren","2016-09-08 22:24","擦黑板的时候讲台抽屉卡住了，硬拽开，里面一本点名册，2006年的，纸都脆了。\n\n最后一页，高三（3）班，沈青禾那一栏签了到，时间22:07。日期栏写的是6月31日。\n\n六月没有31号。谁写的，写的时候在想什么？\n\n【编辑于22:31】补充，签到那个字迹我拍了。跟值日表上代签的字，一模一样。"),
+F("yeyou","2016-09-08 22:33","晚自习点名多答一声到那个怪谈，我一直以为是编的。点名册上真多一个签名啊"),
+F("ziang","2016-09-08 22:39","那天晚上21:58她在水箱间发求救帖。22:07，有人替她在点名册上签了到。中间隔了九分钟。你们自己想这九分钟里发生了什么，我不敢想"),
+F("luren","2016-09-08 22:44","我盯着那一栏看了半天。六月哪有31号。日期栏里偏偏写着6月31日，签到时间22:07，字迹和前一页不是一个人。我没敢往下翻，手心全是汗"),
+F("tengxia","2016-09-08 22:07","日期写错不是笔误。写成不存在的那天，那天就查不到她缺席了。")]},
+{id:"p26",title:"医务室旧登记本：查无此人",author:"yeyou",time:"2016-09-07 21:17",views:3954,img:"B6",imgCap:"医务室。登记本锁在铁皮柜最下层",excerpt:"领了烫伤药膏，登记的名字却查不到学籍。禾写成了荷……",keywords:["医务室","登记本","烫伤"],floors:[
+F("yeyou","2016-09-07 21:17","我脚崴了去医务室，老师翻旧登记本找膏药批号，我在旁边瞄到2006年那页。\n\n5月29日16:40，高三（3）班，沈青荷，烫伤药膏、纱布。领药人签名：沈青苗。备注：建议转校医院，家长未到。\n\n沈青荷。荷花的荷。学籍里根本没这个人。"),
+F("luren","2016-09-07 21:25","5月29号领烫伤药，5月30号407登记她住院。时间对上了。实验课酒精灯爆了就是那两天吧"),
+F("ziang","2016-09-07 21:32","登记本那页还有涂改。29的9被人描过一遍，描得比别的字粗。还有，名字写错了就查不到就医记录，学校后来是不是就这么说的，实验事故没登记"),
+F("yeyou","2016-09-07 21:41","【编辑于21:41】刚问了医务室老师，她说那本登记本她接手时就在柜子里了，谁写的不知道。她还说半夜有人敲医务室窗户领药这个传闻，她值夜班听过敲窗声，开门没人。我脚更疼了"),
+F("tengxia","2016-09-07 22:07","禾写成荷，河也写错过。她这辈子，名字总被写错。登记本上查无此人，可药是实实在在领走的，退药单应该还留着底。")]},
+{id:"p27",title:"洗衣房半夜自己转的那台机器",author:"luren",time:"2016-09-06 23:08",views:6120,img:"C7",imgCap:"宿舍楼下洗衣房，最里面那台机器",excerpt:"没人投币，机器自己转。洗的是一件旧校服，胸牌056……",keywords:["洗衣房","校服","胸牌"],floors:[
+F("luren","2016-09-06 23:08","宿舍楼下洗衣房最里面那台机器，宿管说坏了十年没人修。可我上周半夜下楼买水，听见它在转，哐当哐当的。凑过去看，滚筒里一件校服，金色校徽，胸牌上是056。\n\n我没敢等它转完。"),
+F("yeyou","2016-09-06 23:15","056不是青禾学姐学号尾号吗，200603056"),
+F("ziang","2016-09-06 23:22","洗衣房墙上有本登记簿，我去看过。2006年6月6日22:07，有人登记取校服，名字写的是沈青河。又是错名字。高考前一天晚上洗校服，洗给谁穿，你们品"),
+F("luren","2016-09-06 23:31","【编辑于23:31】登记簿那行时间也被改过。21:58划掉，改成22:07。划的人下手很重，纸都划破了。跟点名册、求救帖，全是这两个时间"),
+F("canteen","2016-09-07 07:12","同学们，洗衣房机器坏了就报修，别半夜去看。阿姨说句实在的，那件校服要是真在里面转了十年，早烂了。转的是人心里的事。")]},
+{id:"p28",title:"黑板角落的日期，擦不掉",author:"ziang",time:"2016-09-08 21:47",views:5308,img:"A4",imgCap:"晚自习的教室。黑板右下角那块，粉笔灰最厚",excerpt:"值日生擦了三遍，第二天日期又回来了。还是那个不存在的日子……",keywords:["黑板","值日","粉笔"],floors:[
+F("ziang","2016-09-08 21:47","说个我们班的事。黑板右下角，值日生每天写日期。这周擦了三遍，第二天早上，那个角落总多一行小字，写的是6月31日。\n\n粉笔字，字迹跟沈老师板书一模一样。沈老师说不是她写的。"),
+F("luren","2016-09-08 21:54","我值日我证明。周一我擦的，周二早上又有了。我还特意把黑板擦洗了。没用"),
+F("yeyou","2016-09-08 22:02","点名册最后一页也是这个日期。教室、点名册、黑板，全对上了。这不是闹鬼，这是有人十年了还在写这一天"),
+F("ziang","2016-09-08 22:10","【编辑于22:10】刚去教室看了。字还在。我没擦。你们也别擦，就让它在那儿吧")]},
+{id:"p29",title:"还书箱里多出来的语文课本",author:"librarian",time:"2016-09-05 16:20",views:2871,img:"C6",imgCap:"图书馆旧书架。还书箱在门口",excerpt:"没有借书卡，扉页写着名字。登记时间比开馆时间还早……",keywords:["图书馆","还书箱","课本"],floors:[
+F("librarian","2016-09-05 16:20","整理还书箱，翻到一本2006年的语文课本。没有借书卡，扉页写着沈青禾，字迹娟秀。书里夹着一张纸条，写着：替她还。\n\n还书登记表上，这本书的登记时间是凌晨2点。图书馆夜里不开门。"),
+F("luren","2016-09-05 16:31","老师，借书卡公示里她那本《送别》还没还。这本课本是另外的？"),
+F("librarian","2016-09-05 16:40","是另外的。借书卡那本至今未还，系统里挂着。这本课本像是有人半夜塞进还书箱的，塞了很多年了，纸都黄了。登记表那行字，笔迹和纸条一样"),
+F("tengxia","2016-09-05 22:07","她不敢白天来还。白天还，就要解释书是谁的。半夜塞进箱子，就不用解释了。")]},
+{id:"p30",title:"宿舍楼道的声控灯，亮到407门口就停",author:"yeyou",time:"2016-09-04 22:52",views:7043,img:"E5",imgCap:"女生宿舍楼道。灯一层一层亮上去",excerpt:"每晚22:07，灯从一楼亮到四楼，停在407门口。没人走楼梯……",keywords:["声控灯","407","楼道"],floors:[
+F("yeyou","2016-09-04 22:52","3栋女生都懂。每天晚上22:07，楼道声控灯从一楼开始亮，一层一层往上，亮到四楼，停在407门口，过一会儿灭了。\n\n我蹲过两次。楼梯上没人。脚步声倒是有一点，听不清是鞋还是水管"),
+F("luren","2016-09-04 23:01","宿管查寝就是这个路线这个时间，查了十年，灯都记住了吧。宿管阿姨说她22:00查寝，查到四楼差不多22:07"),
+F("ziang","2016-09-04 23:09","门卫访客登记我也翻了。2006年6月14日，访客沈青荷，来407取东西，经手人签名涂掉了。又是荷。退宿那天，取东西的人名字又写错了"),
+F("yeyou","2016-09-04 23:18","【编辑于23:18】今晚灯又亮了。我数了，亮到407门口停了十三秒。十三。又是十三。我回床上躺着了，4号床的同学，你睡了吗"),
+F("tengxia","2016-09-04 22:07","灯亮到门口就停，是因为那个人站在门口，不敢敲门。站了十年了。")]}
+
 ];
 var HIDDEN=[
 {id:"h1",term:"水箱间",title:"（已删除）水箱间的水声",author:"qinghe",time:"2006-06-13 21:58",views:13,img:"C3",imgCap:"楼顶水箱间。门从外面锁着",excerpt:"水箱间里有人。门锁着，我出不去……",floors:[
@@ -527,7 +729,16 @@ F("tengxia","2012-09-01 22:09","然后她用管理员账号，删了十年的帖
 F("admin","2016-09-01 22:07","城郊疗养院探访登记须知（管理员私密）：\n\n探访对象：沈青禾（2006 年入院，精神科长期疗养）\n探访日：每年农历九月十七（她的生日）\n登记要求：填写当年公历日期（月日，4 位数字），方可预约。\n\n备注：她偶尔清醒。清醒时只问一句话：「帖子还在吗？」\n\n带打印的帖子去，她会认字。认字的时候，她就像回来了。")]},
 {id:"h11",term:"值日表",title:"（已删除）值日表原图",author:"xiaohe",time:"2006-06-13 22:07",views:43,img:"D4",imgCap:"值日表原图，4 排 3 列的名字被涂掉了",excerpt:"值日生沈青禾，座位第 4 排第 3 列。代签的人，笔迹和她一模一样……",floors:[
 F("xiaohe","2006-06-13 22:07","值日表原图（缓存）：\n\n高三（3）班值日表\n第 4 排第 3 列：沈青禾（周三值日）\n2006 年 6 月 13 日 值日记录：未到。代签：沈青苗。\n\n代签的笔迹，和沈青禾本人的签名一模一样。双胞胎的字，本来就分不清。"),
-F("xiaohe","2006-06-13 22:07","坐标就是排和列。排在前，列在后，中间加横杠。\n\n把坐标搜进论坛，能看到删帖日志。删帖的人是谁，日志里写着。")]}
+F("xiaohe","2006-06-13 22:07","坐标就是排和列。排在前，列在后，中间加横杠。\n\n把坐标搜进论坛，能看到删帖日志。删帖的人是谁，日志里写着。")]},
+{id:"h12",term:"6月31日",title:"（已删除）6月31日的点名册",author:"xiaohe",time:"2006-06-13 22:07",views:31,img:"D4",imgCap:"点名册最后一页。日期栏，6月31日",excerpt:"那天不存在。所以那天，她没有缺席……",floors:[
+F("xiaohe","2006-06-13 22:07","点名册是我签的。\n\n21:58姐姐在水箱间发了求救帖，我看见了。我跑过去，门锁着，我喊她，她没应声，只有水声。\n\n22:07我回到教室，老师点名，点到沈青禾，没人答到。我站起来，替她答了到，又在点名册上替她签了字。日期我写了6月31日。\n\n我当时想，写成不存在的一天，这一天就查不到了。她就不会被记缺席了。"),
+F("xiaohe","2006-06-13 22:09","后来我才知道，查不到的不是缺席，是她这个人。\n\n医务室登记本上，她的名字被写成沈青荷。搜那个错名字，能看到退药单。\n\n禾、河、荷。她的名字被写错了三次。一次比一次查不到。"),
+F("admin","2006-06-14 00:07","（系统提示：本帖已被管理员删除。删除理由：不实信息。）")]},
+{id:"h13",term:"沈青荷",title:"（已删除）退药单",author:"tengxia",time:"2012-09-01 22:07",views:56,img:"B6",imgCap:"医务室铁皮柜。登记本在最下层",excerpt:"药领了，人没登记上。学校说，实验事故没有记录……",floors:[
+F("tengxia","2012-09-01 22:07","2006年5月29日，化学实验课酒精灯爆了，姐姐手臂烫伤。我陪她去医务室，老师问名字，我说沈青禾，老师写成了沈青荷。\n\n我看见了。我没纠正。\n\n那时候我觉得，写错就写错吧，反正药领到了。5月30日她住院，学校赔了医药费，要求不要声张。后来有人查实验事故，医务室登记里查无此人，学校就说，没有记录的事，不能算事故。"),
+F("tengxia","2012-09-01 22:09","退药单上写着：烫伤药膏一支，未用完，退回。退药日期，6月14日。退宿那天。\n\n她住院两周，药膏没用完。退药的人是我，签名还是沈青苗。\n\n姐姐，对不起。你名字被写错三次，我一次都没改过来。"),
+F("admin","2012-09-01 22:07","（系统提示：本帖已被管理员删除。删除理由：不实信息。）")]}
+
 ];
 var ORIGINALS=[
 {id:"o1",title:"原版一 · 钢琴房（霸凌）",img:"E1",body:"怪谈说钢琴自己响。\n\n真相是：高三那年，几个女生把沈青禾反锁在音乐教室，关灯，藏起钥匙，在门外学她弹琴的样子笑。她在黑暗里弹了一夜《送别》，每一遍都停在第十三个音。\n\n第二天音乐老师开门，她坐在琴凳上，手指肿得弯不下去，说的第一句话是：「我弹完了。」\n\n学校的处理：口头批评。理由：同学间玩笑。"},
@@ -549,6 +760,12 @@ o5:{name:"五 · 空床",myth:"八人间只住七人，第八张床被子叠得�
 o6:{name:"六 · 池塘柳树",myth:"清晨雾里池塘倒影多一栋楼，倒影七层，最上层窗户里站着人。",truth:"食堂集体中毒，她在池塘边吐得站不起来，被传成投湖未遂，洗胃两次，学校封锁消息。",link:"倒影多一层，是未拆的第七教学楼叠在食堂倒影上；柳树下站着的人是她，她常在那儿背书，中毒那天也在那儿。怪谈把中毒传成投湖，把背书的人传成水鬼。",q:"池塘倒影为什么看着像七层楼？",opts:["水里真有一栋楼","未拆的第七教学楼倒影叠在食堂倒影上，雾大时最清楚；柳树下是她背书和中毒呕吐的地方","柳树成精了"],ans:1,why:"食堂阿姨的帖子讲清了停业三天和中毒的事，倒影叠加也有解释。"},
 o7:{name:"七 · 钟楼十三下",myth:"停摆的钟楼每晚十点敲十三下，第十三下闷闷的像隔着水，荒地方向亮一扇窗。",truth:"高考那天妹妹青苗坐在姐姐考场座位上替考，听钟声数到第十二下手抖，第十三下后忽然镇定，考了 612 分。",link:"「十三下」和「隔着水」都指向水箱间：声音穿过水箱就是闷的。钟楼旁就是高考考场，听钟数数的人是替考的妹妹。怪谈把替考那天的钟声，传成了每晚的十三下。",q:"钟楼第十三下「像隔着水」，和什么对上了？",opts:["钟楼下面有水池","声音穿过第七教学楼水箱间变闷；高考考场就在钟楼旁，数钟声的是替考的妹妹","下雨天声音闷"],ans:1,why:"钟楼维修记录帖写了考场位置和停摆时间。第十三下是姐妹俩命运的转折点，不是鬼在敲钟。"}
 };
+
+var EXTRA_META=[
+{name:"八 · 点名册",myth:"晚自习点名总多答一声到，点名册上多一个签名，黑板角落的日期擦不掉，总停在不存在的那天。",truth:"6月13日21:58姐姐在水箱间求救，22:07妹妹回教室替她答到、代签点名册，日期写成6月31日，想让这一天查不到缺席。",link:"「6月31日」和「22:07」在点名册、黑板、洗衣房登记里反复出现，编辑涂改也都卡在21:58与22:07之间。怪谈把代签的人，传成了多答到的鬼。"},
+{name:"九 · 医务室退药单",myth:"半夜有人敲医务室窗户领烫伤药，开门没人，登记本上领药的名字查无此人。",truth:"5月29日实验烫伤，医务室把沈青禾写成沈青荷，妹妹看见没纠正；次日住院，学校以登记查无此人否认实验事故，6月14日退药退宿。",link:"错别字是钥匙：禾被写成河、又写成荷，门卫访客登记里也是沈青荷。名字写错三次，人就从记录里消失三次。怪谈把查无此人，传成了敲窗领药的鬼。"}
+];
+function extraCompareHtml(){return EXTRA_META.map(function(m){return '<div class="compareBox"><p><b class="tag">'+esc(m.name)+'</b>'+esc(m.myth)+'</p><p><b class="tag">真事</b>'+esc(m.truth)+'</p><p><b class="tag">为什么传成怪谈</b>'+esc(m.link)+"</p></div>"}).join("")}
 function compareHtml(o){
 var m=ORIG_META[o.id];if(!m)return"";
 return '<div class="compareBox"><p><b class="tag">怪谈里说的</b>'+esc(m.myth)+'</p><p><b class="tag">原版帖写的</b>'+esc(m.truth)+'</p><p><b class="tag">为什么传成怪谈</b>'+esc(m.link)+"</p></div>";
@@ -556,9 +773,10 @@ return '<div class="compareBox"><p><b class="tag">怪谈里说的</b>'+esc(m.myt
 function reviewHtml(){
 var rows=ORIGINALS.map(function(o){var m=ORIG_META[o.id];
 return '<div class="cmpRow"><div class="cn">'+esc(m.name)+'</div><div class="ct"><b>怪谈：</b>'+esc(m.myth)+'</div><div class="cl"><b>真事：</b>'+esc(m.truth)+"<br>"+esc(m.link)+"</div></div>"}).join("");
-return "<h3>通关复盘 · 怪谈 ↔ 真相</h3><div class='rsub'>七条怪谈没有一条是编的。细节全是真的，只是真事太难听，学校和学生一起把它改成了鬼故事。</div>"+
+rows+=EXTRA_META.map(function(m){return '<div class="cmpRow"><div class="cn">'+esc(m.name)+'</div><div class="ct"><b>怪谈：</b>'+esc(m.myth)+'</div><div class="cl"><b>真事：</b>'+esc(m.truth)+"<br>"+esc(m.link)+"</div></div>"}).join("");
+return "<h3>通关复盘 · 怪谈 ↔ 真相</h3><div class='rsub'>九条怪谈没有一条是编的。细节全是真的，只是真事太难听，学校和学生一起把它改成了鬼故事。</div>"+
 '<div class="cmpHead"><span>怪谈</span><span>传成什么样</span><span>当年真发生了什么</span></div>'+rows+
-'<div class="tl"><b>时间线拼图：</b>2006 年 5 月，琴房反锁、镜前罚站、广播念检讨、实验烧伤、食堂中毒，接连发生；高考前一周她坐在十三级台阶上被妹妹劝下；高考时妹妹替她坐在考场里，听见钟楼第十三下；6 月 13 日 21:58 她在水箱间发求救帖，22:07 帖子被妹妹改成怪谈并删除，登记表上名字被写错成「沈青河」；6 月 14 日学籍「转出」，去向空白；9 月 1 日第七教学楼拆除公告锁定，十年删帖 137 条。姐姐在疗养院清醒时发的帖子，被妹妹逐条删掉，又逐条留着——删是怕她想起，留是怕自己忘了。</div>';
+'<div class="tl"><b>时间线拼图：</b>2006 年 5 月，琴房反锁、镜前罚站、广播念检讨、实验烧伤、食堂中毒，接连发生；5 月 29 日实验烫伤，医务室把她写成「沈青荷」，次日住院；高考前一周她坐在十三级台阶上被妹妹劝下；6 月 6 日晚洗衣房登记取校服，名字写成「沈青河」；高考时妹妹替她坐在考场里，听见钟楼第十三下；6 月 13 日 21:58 她在水箱间发求救帖，22:07 妹妹替她答到代签点名册、日期写成不存在的 6 月 31 日，帖子被改成怪谈并删除；6 月 14 日学籍「转出」，去向空白；9 月 1 日第七教学楼拆除公告锁定，十年删帖 137 条。姐姐在疗养院清醒时发的帖子，被妹妹逐条删掉，又逐条留着——删是怕她想起，留是怕自己忘了。</div>';
 }
 
 /* ---------- 聊天 ---------- */
@@ -570,7 +788,7 @@ var CONTACTS=[
 {id:"transfer",name:"文件传输助手",img:"D6",status:"",preview:"备忘：文件夹密码还是老规矩"}
 ];
 var PRESET={
-ziang:[["them","到宿舍了？洗澡排队没"],["them","网址就是纸条上那个：bbs.qingteng.edu.cn\n青藤BBS，学校老论坛，界面土得掉渣，但还能上。置顶帖先看，七大怪谈挨个看，支线帖也别跳，登记表、维修单那种帖子才是干货"],["them","看完别在教室提。沈老师听见第七教学楼四个字，脸就变了，上次有人提，她把粉笔都捏断了"],["them","论坛要实名验证，账号密码你备忘录里记了。卡住了打「提示」问我，连问三次我一次比一次说得具体。不过先自己查，查出来才有意思"]],
+ziang:[["them","到宿舍了？洗澡排队没"],["them","网址就是纸条上那个：bbs.qingteng.edu.cn\n青藤BBS，学校老论坛，界面土得掉渣，但还能上。置顶帖先看，七大怪谈挨个看，支线帖也别跳，登记表、维修单、点名册、医务室登记本那种帖子才是干货"],["them","看完别在教室提。沈老师听见第七教学楼四个字，脸就变了，上次有人提，她把粉笔都捏断了"],["them","论坛要实名验证，账号密码你备忘录里记了。卡住了打「提示」问我，连问三次我一次比一次说得具体。不过先自己查，查出来才有意思"]],
 qinghe:[["sys","—— 你们已经是好友了。对方最后登录：2006-06-13 22:07 ——"],["them","你好。你坐在我的位置上，第 4 排第 3 列，靠窗。"],["them","下午太阳晒课本，窗帘拉一半就行。桌角刻的字是我刻的，别磨掉。"],["them","我不吓你。我就想问一句，论坛里的帖子，还在吗？"]],
 qingmiao:[["them","小满，适应得怎么样？407 的同学好相处吗，食堂吃得惯吗？"],["them","座位靠窗，下午晒的话跟我说，我给你调。学习上有困难随时找我，生活上也是。"],["them","还有，学校里有些传言，听听就好，别往心里去，更别一个人半夜去查。你们现在最重要的是学习，十点前回宿舍，好吗？"]],
 mom:[["them","新学校怎么样？宿舍冷不冷，被子够厚吗？"],["them","钱够不够花，不够妈再给你打。别光吃泡面，食堂打份青菜"],["them","班主任沈老师人怎么样？家长群里都说她特别负责，半夜还回消息"]],
@@ -583,7 +801,8 @@ var QINGHE_STAGE_MSGS=[
 "课表竖着读，你读出来了。那句话我藏了十年。",
 "你找到值日表了。我的名字被涂掉了，代签的是青苗，她的字和我一模一样。",
 "删帖的人是我妹妹。她删了十年。你别怪她，她也是没办法。",
-"帖子还在吗？还在就好。谢谢你查到这儿。"
+"你找到6月31日了。那天不存在，所以那天我没有缺席。青苗是这么想的。",
+"沈青荷。荷花的荷。我名字被写错三次，你都找到了。帖子还在吗？还在就好。谢谢你查到这儿。"
 ];
 function stageKey(){
 if(!S.folder)return"folder";
@@ -592,12 +811,15 @@ if(!S.searched["水箱间"])return"s1";
 if(!S.searched["沈青河"])return"s2";
 if(!S.searched["1307"])return"s3";
 if(!S.searched["她没有离开学校"])return"s4";
-if(S.admin)return origCount()<7?"originals":(!S.visited?"visit":"final");
 if(!S.searched["值日表"])return"s45";
 if(!S.searched["4-3"])return"s5";
+if(!S.searched["6月31日"])return"s6";
+if(!S.searched["沈青荷"])return"s7";
+if(!S.timelineQuiz)return"quiz";
 if(!S.admin)return"admin";
 if(origCount()<7)return"originals";
 if(!S.visited)return"visit";
+if(!S.hasPrint)return"print";
 return"final";
 }
 var HINTS={
@@ -609,10 +831,14 @@ s3:["去怪谈三那帖，翻到第十三楼，看那条回复的时间。","第
 s4:["1307 那帖说，下一把钥匙在课表上。文件夹里有周三课表，课题是沈老师定的。","把周三七节课的课题竖着读，第一个字连起来，是一句话。别横着读。","那句话是「她没有离开学校」。原样搜进论坛，一个字别改。"],
 s45:["她没有离开学校那帖里，她说值日表上名字被涂掉了。论坛里还有支线帖《值日表上被涂掉的名字》，先看那个。","搜专名「值日表」，三个字，别多加字。原图缓存里有坐标。","直接搜：值日表。看完原图，坐标就是排和列拼起来的。"],
 s5:["值日表原图上写着她的座位：排和列。你的座位也是那个位置。","格式：排在前，列在后，中间加横杠。比如第 2 排第 5 列就是 2-5。","搜：4-3。能看到删帖日志残片。"],
+s6:["坐标那步之后还没完。去看支线帖《点名册最后一页》，还有黑板日期那帖。两个帖子写的是同一个不存在的日子。","点名册日期栏写错了。六月没有31号，可她签到那天，日期偏偏写成了那天。把那个日期原样搜进论坛。","搜：6月31日。别加年份，就这五个字。看完注意最后，下一把钥匙又是一个写错的名字。"],
+s7:["6月31日那帖里说，她名字被写错了三次。第三次在医务室。去看《医务室旧登记本》和声控灯那帖，门卫登记里也是同一个错字。","禾写成了荷，荷花的荷。医务室5月29日领烫伤药，登记的是沈青荷，学籍里查无此人。","搜：沈青荷。退药单在缓存里。搜完这两层，终局前还要过一道时间线排序题。"],
+quiz:["终局前有一道时间线排序题，在论坛「写帖子」里。五件事按发生先后点，别按帖子发布时间排。线索在登记表、医务室登记本、钟楼、求救帖、点名册里。","先分日期：琴房是5月20日，医务室领药是5月29日，替考是6月7日。剩下两件都在6月13日晚，分21:58和22:07。","顺序：5月20日借琴房 → 5月29日医务室领药 → 6月7日替考听钟 → 6月13日21:58求救帖 → 22:07代签点名册。按这个点。"],
 admin:["回收站要填三样，跨帖对照：生日看校庆公告帖，工号看教师名录规则，删帖总数看 4-3 的日志残片。机房 IP 那帖也提过这规矩。","生日是校庆日 10 月 18 日。工号：沈老师 2012 年入职，语文代码 01，语文组第 7 位，拼起来 8 位。删帖总数在日志残片第一段，十年共删多少条。","生日 1018，工号 20120107，删帖总数 137。导航里「删帖回收站」入口。"],
-originals:["回收站里七篇原版帖，每篇先答一道对照题：怪谈细节和真事怎么对上。答对才收集。线索在支线帖里，登记表、维修单、实测帖那些。","哪篇答不上，就回论坛搜那条怪谈的专名，支线帖会跟着出来。比如搜钢琴房、镜子、台阶、广播室。","七篇全收集后搜「疗养院」。答错没惩罚，提示会告诉你去看哪篇支线。"],
-visit:["搜「疗养院」，管理员私密帖里有探访须知。探访日是农历九月十七，要换算成今年公历。","桌面上有万年历工具，查 2016 年农历九月十七是公历几号。还有，文件夹里那份论坛打印帖，记得收进书包带上。","农历九月十七 = 公历 10 月 17 日，登记填 1017。带上打印帖，去疗养院。"],
-final:["该知道的你都知道了。论坛导航里「写帖子」，就是终局。","五条路：转学、保密、公开、用她的账号发帖、带打印帖去见她。选哪条，看你。","集齐七篇原版又去过疗养院、还带着打印帖，才能走最后一条。没集齐就先回去收集，结局后也能回来继续查。"]
+originals:["回收站里七篇原版帖，每篇先答一道对照题：怪谈细节和真事怎么对上。答对才收集。线索在支线帖里，登记表、维修单、实测帖那些。","哪篇答不上，就回论坛搜那条怪谈的专名，支线帖会跟着出来。比如搜钢琴房、镜子、台阶、广播室。","七篇全收集后搜「疗养院」。答错没惩罚。终局还要先串完6月31日、沈青荷两层搜索，再过时间线排序题。"],
+visit:["先想清楚走哪条：集齐七篇又没去过疗养院，才能用她的账号发帖顶替；想走隐藏结局，再去探访。探访须知搜「疗养院」，探访日农历九月十七换公历。","桌面上有万年历工具，查 2016 年农历九月十七是公历几号。还有，文件夹里那份论坛打印帖，记得收进书包带上。","农历九月十七 = 公历 10 月 17 日，登记填 1017。带上打印帖，去疗养院。"],
+print:["你去过疗养院了，护士说她只认字。你手里得有写字的东西——文件夹里那叠打印帖，还记得吗？","文件夹「论坛打印帖」，点「收进书包」。带上它，再回论坛「写帖子」。","收进书包后，终局最后一条路就开了：带打印帖去疗养院，把青苗也叫来。"],
+final:["该知道的你都知道了。论坛导航里「写帖子」，就是终局。排序题过了，点名册和退药单也串完了。","五条路：转学、保密、公开、用她的账号发帖、带打印帖去见她。选哪条，看你。","集齐七篇原版又去过疗养院、还带着打印帖，才能走最后一条。没集齐就先回去收集，结局后也能回来继续查。"]
 };
 /* ---------- 屏幕切换 ---------- */
 function show(id){var ss=document.querySelectorAll(".screen");for(var i=0;i<ss.length;i++)ss[i].classList.remove("on");$(id).classList.add("on");window.scrollTo(0,0)}
@@ -624,29 +850,32 @@ function confirmStart(){if(startArmed)return true;startArmed=true;$("startBtn").
 $("continueBtn").addEventListener("click",function(){audioInit();var sv=loadSave();if(!hasProgress(sv)){refreshContinue();toast("还没有存档。先点「开始游戏」，进度会自动保存，之后就能从这里继续。");return}S=sv;inGame=true;if(S.desktop||S.screen==="desktop"){enterDesktop();toast("已恢复存档，回到那天晚上。")}else if(S.screen==="lock"){show("lock");setTimeout(function(){$("lockInput").focus()},60)}else show("intro")});
 $("toLockBtn").addEventListener("click",function(){S.screen="lock";save();show("lock");setTimeout(function(){$("lockInput").focus()},60)});
 $("noticeBtn").addEventListener("click",function(){var c=$("noticeCard");c.style.display=c.style.display==="block"?"none":"block"});
-function tryUnlock(){var v=$("lockInput").value.trim();if(v==="402177"){S.desktop=true;S.screen="desktop";inGame=true;save();sndBell();enterDesktop()}else{$("lockMsg").textContent="密码错误。想想入学通知书上那串数字，后六位。";sndKey()}}
+function tryUnlock(){var v=normTerm($("lockInput").value);if(v==="402177"){S.desktop=true;S.screen="desktop";inGame=true;save();sndBell();enterDesktop()}else{$("lockMsg").textContent="密码错误。想想入学通知书上那串数字，后六位。";sndKey()}}
 $("unlockBtn").addEventListener("click",tryUnlock);
 $("lockInput").addEventListener("keydown",function(e){if(e.key==="Enter")tryUnlock()});
 /* ---------- 桌面 ---------- */
 var APPS=[
-{id:"chat",glyph:"💬",name:"聊天"},
-{id:"forum",glyph:"🌿",name:"青藤BBS"},
-{id:"memo",glyph:"📓",name:"备忘录"},
-{id:"folder",glyph:"🗂️",name:"文件夹"},
-{id:"album",glyph:"🖼️",name:"相册"},
-{id:"trash",glyph:"🗑️",name:"回收站"},
-{id:"lyric",glyph:"🎵",name:"校歌歌词本"},
-{id:"calendar",glyph:"📅",name:"万年历"},
-{id:"note",glyph:"✏️",name:"记事本"}
+{id:"chat",name:"聊天"},
+{id:"forum",name:"青藤BBS"},
+{id:"memo",name:"备忘录"},
+{id:"folder",name:"文件夹"},
+{id:"album",name:"相册"},
+{id:"trash",name:"回收站"},
+{id:"lyric",name:"校歌歌词本"},
+{id:"calendar",name:"万年历"},
+{id:"note",name:"记事本"}
 ];
+function iconSvg(id){return '<svg class="appic" aria-hidden="true"><use href="#ic-'+id+'"></use></svg>'}
 var openWins={};
 function renderIcons(){
 var box=$("icons");box.innerHTML="";
 APPS.forEach(function(a){
 var b=document.createElement("button");b.className="dicon";
 var dot=(a.id==="chat"&&S.qingheStage>0&&!S.chatLog.qingheSeen)?'<span class="dot"></span>':"";
-var lock=(a.id==="folder"&&!S.folder)?" 🔒":"";
-b.innerHTML='<span class="glyph">'+a.glyph+'</span>'+a.name+lock+dot;
+var locked=(a.id==="folder"&&!S.folder);
+var lock=locked?'<svg class="lockb" aria-hidden="true"><use href="#ic-lock"></use></svg>':"";
+if(locked)b.setAttribute("aria-label",a.name+"（已锁定）");
+b.innerHTML='<span class="glyph">'+iconSvg(a.id)+lock+dot+'</span><span class="dlabel">'+a.name+'</span>';
 b.addEventListener("click",function(){openApp(a.id)});
 box.appendChild(b);
 });
@@ -661,7 +890,7 @@ setInterval(tickClock,10000);
 function enterDesktop(){
 inGame=true;S.desktop=true;S.screen="desktop";save();
 show("desktop");renderIcons();tickClock();
-$("soundBtn").textContent=S.sound?"🔊 环境音":"🔇 环境音";
+$("soundBtn").textContent=S.sound?"环境音：开":"环境音：关";
 if(S.sound){audioInit();rainStart()}
 if(!S.chatLog._welcomed){S.chatLog._welcomed=true;save();setTimeout(function(){toast("周子昂发来消息。点开「聊天」看看。");sndMsg()},700)}
 }
@@ -669,7 +898,7 @@ function openApp(id){
 if(openWins[id]){focusWin(id);return}
 var app=null;APPS.forEach(function(a){if(a.id===id)app=a});
 var win=document.createElement("div");win.className="win";win.id="win-"+id;
-win.innerHTML='<div class="head"><span class="t">'+app.glyph+" "+app.name+'</span><button data-act="min" aria-label="最小化">—</button><button data-act="close" aria-label="关闭">✕</button></div><div class="body"></div>';
+win.innerHTML='<div class="head">'+iconSvg(id)+'<span class="t">'+app.name+'</span><button data-act="min" aria-label="最小化">—</button><button data-act="close" aria-label="关闭">✕</button></div><div class="body"></div>';
 $("winLayer").appendChild(win);openWins[id]=win;focusWin(id);
 win.querySelector('[data-act="close"]').addEventListener("click",function(){win.remove();delete openWins[id];renderTaskbar()});
 win.querySelector('[data-act="min"]').addEventListener("click",function(){win.style.display="none";renderTaskbar()});
@@ -693,7 +922,7 @@ var bar=$("taskbar");
 var olds=bar.querySelectorAll(".win-btn");for(var i=0;i<olds.length;i++)olds[i].remove();
 Object.keys(openWins).forEach(function(id){
 var app=null;APPS.forEach(function(a){if(a.id===id)app=a});
-var b=document.createElement("button");b.className="tb-btn win-btn"+(openWins[id].style.display!=="none"?" on":"");b.textContent=app.name;
+var b=document.createElement("button");b.className="tb-btn win-btn"+(openWins[id].style.display!=="none"?" on":"");b.innerHTML=iconSvg(id)+app.name;
 b.addEventListener("click",function(){var w=openWins[id];if(w.style.display==="none")focusWin(id);else{w.style.display="none";renderTaskbar()}});
 bar.insertBefore(b,bar.querySelector(".sp"));
 });
@@ -707,10 +936,11 @@ body.innerHTML='<div class="pad">'+fig("A4","晚自习的教室。日记是在�
 "<h3>9 月 3 日</h3><p>图书馆公示了一张 2006 年的借书卡，名字叫沈青禾。子昂说那是十年前失踪的学姐，学校不让提。</p><p>我把查到的东西写成草稿了，又删了。删掉的草稿在回收站里，先放着吧。</p>"+
 "<h3>9 月 5 日</h3><p>半夜听见广播响。念点歌单，点《送别》。宿舍其他人都睡着了，只有我听见。</p><p>……还是我做梦了？</p>"+
 "<h3>9 月 6 日</h3><p>子昂说论坛里支线帖比怪谈帖重要：琴房登记表、仪容镜维修单、台阶实测、广播点歌单、407 报修单、食堂停业、钟楼维修、值日表。七条怪谈，每条都有一篇支线帖对着。把怪谈细节和支线对上，就知道真事了。</p>"+
-"<h3>9 月 7 日</h3><p>沈老师在失眠帖里回复，说心理咨询室在二号楼 301。她说十年前学校吃过这个亏。她说这话的时候，在想谁？</p><p>记一下顺序：搜专名要按顺序跳，跳着搜系统不给看。地名→错名字→楼层时间→课表那句话→值日表→坐标。</p></div>";
+"<h3>9 月 7 日</h3><p>沈老师在失眠帖里回复，说心理咨询室在二号楼 301。她说十年前学校吃过这个亏。她说这话的时候，在想谁？</p><p>记一下顺序：搜专名要按顺序，跳着搜系统不给看。先找地名，再顺着帖子往下走，下一把钥匙都写在上一篇里。</p>"+
+"<h3>9 月 8 日</h3><p>论坛里又翻出几篇支线：点名册最后一页、医务室旧登记本、洗衣房、黑板日期、还书箱、声控灯。子昂说坐标不是终点，后面好像还串着东西，让我别急着下结论，先把支线看完。</p></div>";
 }
 function renderNote(body){
-body.innerHTML='<div class="pad"><h3>记事本</h3><p class="small">空白的。写什么都行，自动保存。线索、密码、时间线——都记在这儿吧。</p><textarea class="note" id="noteArea" placeholder="比如：学号 201402177，座位 4 排 3 列……"></textarea></div>';
+body.innerHTML='<div class="pad"><h3>记事本</h3><p class="small">空白的。写什么都行，自动保存。线索、密码、时间线——都记在这儿吧。</p><textarea class="note" id="noteArea" placeholder="查到什么，记什么"></textarea></div>';
 var ta=body.querySelector("#noteArea");ta.value=S.note||"";
 ta.addEventListener("input",function(){S.note=ta.value;save()});
 }
@@ -730,7 +960,7 @@ function draw(m){
 var anchor={8:{m:9,d:1},9:{m:10,d:1},10:{m:10,d:31}};
 var a=anchor[m];var html='<table class="plain"><tr><th>农历</th><th>公历（2016 年）</th></tr>';
 for(var d=1;d<=30;d++){var gd=a.d+d-1,gm=a.m;if(gd>31){gd-=31;gm+=1}if(gm===9&&gd>30){gd-=30;gm=10}
-html+="<tr"+(m===9&&d===17?' style="background:#fdf6e0;font-weight:700"':"")+"><td>农历"+["","一","二","三","四","五","六","七","八","九","十"][m]+"月"+cnNum(d)+"</td><td>"+gm+" 月 "+gd+" 日</td></tr>"}
+html+="<tr><td>农历"+["","一","二","三","四","五","六","七","八","九","十"][m]+"月"+cnNum(d)+"</td><td>"+gm+" 月 "+gd+" 日</td></tr>"}
 html+="</table><p class='small'>注：2016 年中秋（农历八月十五）为公历 9 月 15 日。</p>";
 body.querySelector("#calOut").innerHTML=html;
 }
@@ -754,9 +984,9 @@ body.querySelectorAll(".tile").forEach(function(t){t.addEventListener("click",fu
 function renderTrash(body){
 body.innerHTML='<div class="pad"><h3>回收站</h3><p class="small">3 个项目。删除的东西，在这里还能再看一眼。</p>'+
 '<div class="grid" style="padding:8px 0">'+
-'<button class="tile" id="trashDraft"><span class="glyph">📄</span>删帖草稿.txt</button>'+
-'<button class="tile" id="trashPhoto"><span class="glyph">🖼️</span>IMG_2006.jpg</button>'+
-'<button class="tile" id="trashSong"><span class="glyph">🎵</span>送别.mp3</button></div>'+
+'<button class="tile" id="trashDraft"><span class="glyph">稿</span>删帖草稿.txt</button>'+
+'<button class="tile" id="trashPhoto"><span class="glyph">图</span>IMG_2006.jpg</button>'+
+'<button class="tile" id="trashSong"><span class="glyph">歌</span>送别.mp3</button></div>'+
 '<div id="trashDetail"></div></div>';
 var det=body.querySelector("#trashDetail");
 body.querySelector("#trashDraft").addEventListener("click",function(){
@@ -772,7 +1002,7 @@ det.innerHTML="<h3>送别.mp3</h3><p>文件损坏，无法播放。时长显示�
 /* ---------- 文件夹 ---------- */
 function renderFolder(body){
 if(!S.folder){
-body.innerHTML='<div class="pad"><h3>🗂️ 文件夹（已加密）</h3><p>这个文件夹设了密码。提示：老规矩。</p>'+
+body.innerHTML='<div class="pad"><h3>夹 文件夹（已加密）</h3><p>这个文件夹设了密码。提示：老规矩。</p>'+
 '<input class="field" id="folderPw" autocomplete="off" placeholder="输入密码（小写字母）">'+
 '<div class="err" id="folderErr"></div><button class="btn" id="folderGo">解 锁</button>'+
 '<p class="small">密码忘了？看看「文件传输助手」里自己记的备忘，还有桌面上的校歌歌词本。</p></div>';
@@ -784,7 +1014,7 @@ body.querySelector("#folderPw").addEventListener("keydown",function(e){if(e.key=
 return;
 }
 var items=[
-["schedule","📋","课表（周三）"],["seats","💺","座位表"],["group","👥","毕业合影"],["phone","📱","旧手机照片"],["print","🖨️","论坛打印帖"],["history","🏫","校史页"],["badge","🏅","旧校徽照片"],["visit","🏥","疗养院探访登记表"]
+["schedule","表","课表（周三）"],["seats","座","座位表"],["group","影","毕业合影"],["phone","机","旧手机照片"],["print","印","论坛打印帖"],["history","史","校史页"],["badge","徽","旧校徽照片"],["visit","院","疗养院探访登记表"]
 ];
 body.innerHTML='<div class="grid">'+items.map(function(it){return '<button class="tile" data-k="'+it[0]+'"><span class="glyph">'+it[1]+"</span>"+it[2]+"</button>"}).join("")+'</div><div class="pad" id="folderDetail"></div>';
 var det=body.querySelector("#folderDetail");
@@ -829,10 +1059,10 @@ det.innerHTML=fig("C7","操场夜跑，校服胸口是绿藤校徽")+"<h3>校徽
 det.innerHTML=fig("C8","城郊疗养院病房")+"<h3>疗养院探访登记表</h3>"+
 "<p>探访对象：沈青禾<br>探访日：每年农历九月十七（她的生日）<br>登记要求：填写当年（2016 年）公历日期，月日 4 位数字。</p>"+
 "<p class='small'>农历换公历，用桌面上的万年历工具查。填对了，才能预约探访。</p>"+
-'<input class="field" id="visitDate" inputmode="numeric" maxlength="4" placeholder="公历日期，如 1018（月日4位）">'+
+'<input class="field" id="visitDate" inputmode="numeric" maxlength="4" placeholder="月日 4 位数字">'+
 '<div class="err" id="visitErr"></div><button class="btn" id="visitGo">预约探访</button><div id="visitScene"></div>';
 det.querySelector("#visitGo").addEventListener("click",function(){
-var v=det.querySelector("#visitDate").value.trim();
+var v=normTerm(det.querySelector("#visitDate").value);
 if(v==="1017"){visitScene(det.querySelector("#visitScene"))}
 else det.querySelector("#visitErr").textContent="日期不对。探访日是农历九月十七，换成今年公历，用桌面万年历查。";
 });
@@ -914,6 +1144,10 @@ if(/广播|点歌/.test(v)){pushMsg(id,"广播那条看《广播站旧点歌单�
 if(/空床|宿舍|4号床/.test(v)){pushMsg(id,"空床就是你睡的 4 号床。看《407 报修单》那帖，宿管登记写着十年前住的人和住院日期。");return}
 if(/池塘|柳树|食堂/.test(v)){pushMsg(id,"池塘那条食堂阿姨亲自发帖了，《食堂停业三天那年》。倒影和柳树下的人都有解释，看完你就不怕了，只会难受。");return}
 if(/钟楼|十三下/.test(v)){pushMsg(id,"钟楼看《钟楼维修记录》。第十三下为什么闷，考场在哪儿，里面都有。");return}
+if(/点名册|6月31|黑板/.test(v)){pushMsg(id,"点名册最后一页，日期写成不存在的那天，签到22:07。黑板角落也总出现那个日期。两个帖子对着看，搜的时候就搜那个日期，别加年份。");return}
+if(/医务室|沈青荷|退药/.test(v)){pushMsg(id,"医务室登记本，5月29日领烫伤药，名字写成沈青荷，荷花的荷。门卫登记里也是这个错字。搜错名字，退药单在缓存里。");return}
+if(/洗衣房|还书箱|声控灯/.test(v)){pushMsg(id,"洗衣房登记、还书箱课本、声控灯亮到407，全是同一件事的边角：时间卡在21:58和22:07，名字总被写错。支线别跳过，排序题要用。");return}
+if(/排序|时间线/.test(v)){pushMsg(id,"排序题在写帖子里。五件事先分日期再分分钟：5月下旬两件，6月7日一件，6月13日晚两件。卡住连问我提示。");return}
 if(/值日表/.test(v)){pushMsg(id,"值日表支线帖我发的，4 排 3 列名字涂了三层。搜专名「值日表」能看到原图缓存，坐标在上面。");return}
 if(/怪谈/.test(v)){pushMsg(id,"七大怪谈：钢琴房、镜子走廊、十三级台阶、广播室、空床、池塘、钟楼。每条都有一篇支线帖对着，登记表维修单那种。怪谈细节和支线对上，真事就出来了。真事比怪谈难听。");return}
 if(/谢谢|谢了/.test(v)){pushMsg(id,"别谢。查出来了告诉我一声，我也想知道那年到底发生了什么。");return}
@@ -940,7 +1174,7 @@ var nav='<div class="fhead"><div class="logo">青藤 BBS</div><div class="slogan
 '<button data-v="admin" class="'+(forumView==="admin"?"on":"")+'">删帖回收站</button>'+
 '<button data-v="final" class="'+(forumView==="final"?"on":"")+'">写帖子</button>'+
 '<button data-v="me" class="'+(forumView==="me"?"on":"")+'">林小满</button></div></div>';
-body.innerHTML='<div class="forum">'+nav+'<div id="forumMain"></div></div>';
+body.innerHTML='<div class="forum">'+nav+'<div class="crumb">青藤中学 » 校园怪谈版 » '+(forumView==="search"?"搜索":forumView==="admin"?"删帖回收站":forumView==="final"?"写帖子":forumView==="me"?"个人资料":"帖子列表")+'</div><div id="forumMain"></div><div class="fbot">今日发帖：0 · 昨日发帖：0 · 总帖数：'+(POSTS.length+HIDDEN.length)+' · 会员总数：137<br>版主：教导主任 · 青藤 BBS © 2003-2016 · 页面执行时间 0.013 秒</div></div>';
 body.querySelectorAll(".fnav button").forEach(function(b){b.addEventListener("click",function(){forumView=b.dataset.v;forumPostId=null;forumProfileId=null;renderForum(body)})});
 var main=body.querySelector("#forumMain");
 if(forumProfileId)forumProfile(body,main,forumProfileId);
@@ -995,12 +1229,12 @@ main.querySelectorAll(".postRow").forEach(function(r){r.addEventListener("click"
 function forumList(body,main){
 var extra="";
 if(S.truth)extra='<div class="sysfeed">系统提示：管理员已解锁置顶帖的回复功能。回复数：0。浏览量：99999。——它在等第一个回复的人。</div>';
-main.innerHTML=extra+POSTS.map(postRowHtml).join("")+
+main.innerHTML=extra+'<div class="colhead"><span>主题</span><span>回复 / 浏览</span></div>'+POSTS.map(postRowHtml).join("")+
 '<div class="sysfeed">论坛规矩（老版主留）：想查什么，就搜它的<b>专名</b>。搜大词，只会搜到水帖；搜专名，才能搜到被删掉的东西。</div>';
 bindPostRows(body,main);
 }
 function forumSearch(body,main){
-main.innerHTML='<div class="searchbar"><input id="sInput" placeholder="输入专名，如：水箱间" autocomplete="off" value="'+esc(searchTermShown)+'"><button id="sGo">搜索</button></div>'+
+main.innerHTML='<div class="searchbar"><input id="sInput" placeholder="输入专名，如：钢琴房" autocomplete="off" value="'+esc(searchTermShown)+'"><button id="sGo">搜索</button></div>'+
 '<div class="searchHint">本论坛只认专名：地名、人名、错别字的原词、拼出来的词。搜「学校」「老师」这种大词，系统会拒绝。</div><div id="sOut"></div>';
 var out=main.querySelector("#sOut");
 if(searchResults!==null)drawSearchOut(body,out);
@@ -1011,20 +1245,29 @@ searchTermShown=v;searchResults=doSearch(v);drawSearchOut(body,out);
 main.querySelector("#sGo").addEventListener("click",go);
 main.querySelector("#sInput").addEventListener("keydown",function(e){if(e.key==="Enter")go()});
 }
+function normTerm(v){
+v=String(v||"").replace(/[\uFF01-\uFF5E]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-0xFEE0)}).replace(/\u3000/g," ");
+v=v.replace(/[\s。．.，,、；;：:！!？?「」『』《》〈〉"'']/g,"");
+if(v==="6月31号")v="6月31日";
+if(v==="13:07"||v==="13点07"||v==="13点07分")v="1307";
+if(v==="4排3列"||v==="4排3"||v==="43")v="4-3";
+return v;
+}
 function doSearch(v){
+v=normTerm(v);
 if(!v)return{type:"empty",msg:"请输入搜索词。这个论坛只认专名——地名、人名、错别字的原词、拼出来的词。"};
 var generic=["学校","老师","学生","怪谈","论坛","青藤","教学楼","宿舍","教室","同学","高考","真相","秘密","鬼","恐怖"];
 if(generic.indexOf(v)>=0)return{type:"generic",msg:"系统提示：关键词「"+v+"」太宽泛，已拒绝。请使用专名搜索——具体的地名、人名，或帖子里出现过的原词。老版主说过：搜大词，只会搜到水帖。"};
 var hidden=null;HIDDEN.forEach(function(h){if(h.term===v)hidden=h});
 if(hidden){
-var ORDER=["水箱间","沈青河","1307","她没有离开学校","值日表","4-3"];
+var ORDER=["水箱间","沈青河","1307","她没有离开学校","值日表","4-3","6月31日","沈青荷"];
 var oi=ORDER.indexOf(v);
-if(oi>0&&!S.admin&&!S.truth&&!S.searched[ORDER[oi-1]])return{type:"locked",msg:"系统提示：与「"+v+"」相关的缓存存在，但索引缺失。\n这个论坛的删帖缓存是串起来的：上一条线索没找到，这一条打不开。回去把上一条帖子读完，下一把钥匙写在里面。别跳着搜。"};
+if(oi>0&&!S.searched[ORDER[oi-1]])return{type:"locked",msg:"系统提示：与「"+v+"」相关的缓存存在，但索引缺失。\n这个论坛的删帖缓存是串起来的：上一条线索没找到，这一条打不开。回去把上一条帖子读完，下一把钥匙写在里面。别跳着搜。"};
 if((hidden.id==="h7"||hidden.id==="h8"||hidden.id==="h9")&&!S.searched["4-3"]&&!S.admin)return{type:"locked",msg:"系统提示：与「"+v+"」相关的记录已被锁定。\n先查清删帖的人是谁——按顺序搜到坐标那一步，这里的锁才会开。"};
 if(hidden.id==="h10"&&!S.admin)return{type:"locked",msg:"系统提示：与「"+v+"」相关的帖子已被管理员设为私密。需要管理员权限才能查看。删帖回收站的入口在导航栏里。"};
 var first=!S.searched[v];
 S.searched[v]=true;
-var stageMap={"水箱间":1,"沈青河":2,"1307":3,"她没有离开学校":4,"值日表":5,"4-3":6};
+var stageMap={"水箱间":1,"沈青河":2,"1307":3,"她没有离开学校":4,"值日表":5,"4-3":6,"6月31日":7,"沈青荷":8};
 if(stageMap[v]&&S.qingheStage<stageMap[v]){S.qingheStage=stageMap[v];S.chatLog.qingheSeen=false;renderIcons();setTimeout(function(){toast("青禾学姐发来一条消息。");sndMsg()},900)}
 if(v==="1307"&&!S.clockFrozen){S.clockFrozen=true;tickClock()}
 if(v==="4-3")S.truth=true;
@@ -1036,7 +1279,8 @@ var hits=POSTS.filter(function(p){return p.title.indexOf(v)>=0||(p.keywords||[])
 if(hits.length)return{type:"hits",posts:hits,msg:"共找到 "+hits.length+" 条与「"+v+"」相关的帖子。"};
 var near="";
 if(v==="沈青禾"||v==="青苗")near="";
-return{type:"none",msg:"系统提示：没有找到与「"+v+"」相关的帖子。"+near+"\n换个专名试试：帖子里写错的字搜原词；楼层号和发帖分钟能拼词；课表竖着读是一句话；值日表和座位坐标也是词。支线帖里也藏着能搜的专名。"};
+var tail=S.searched["4-3"]?"坐标之后还串着两层：支线帖里藏着能搜的专名，不存在的日期、又一个写错的名字，都在点名册和医务室登记本里。":"换个专名试试：帖子里写错的字搜原词；楼层号和发帖分钟能拼词；课表竖着读是一句话。下一把钥匙，写在你刚找到的那篇帖子里。";
+return{type:"none",msg:"系统提示：没有找到与「"+v+"」相关的帖子。"+near+"\n"+tail};
 }
 function drawSearchOut(body,out){
 var r=searchResults;
@@ -1085,13 +1329,13 @@ bindPostRows(body,main);
 function forumAdmin(body,main){
 if(!S.admin){
 main.innerHTML='<div class="pad"><h3>删帖回收站 · 管理员登录</h3><p>这里存放着十年来被删除的全部帖子。需要管理员身份验证。</p>'+
-'<label>管理员生日（月日 4 位）</label><input class="field" id="aBirth" inputmode="numeric" maxlength="4" placeholder="如 1018">'+
+'<label>管理员生日（月日 4 位）</label><input class="field" id="aBirth" inputmode="numeric" maxlength="4" placeholder="月日 4 位数字">'+
 '<label>管理员 教师工号（8 位）</label><input class="field" id="aNo" inputmode="numeric" maxlength="8" placeholder="入职年+学科代码+序号">'+
 '<label>删帖总数（条）</label><input class="field" id="aCount" inputmode="numeric" maxlength="4" placeholder="日志残片里写的数字">'+
 '<div class="err" id="aErr"></div><button class="btn" id="aGo">进入回收站</button>'+
 '<p class="small">三样要跨帖对照：生日看校庆公告帖，工号按教师名录规则拼，删帖总数看坐标搜出的日志残片。没查到日志残片之前，这里打不开。</p></div>';
 main.querySelector("#aGo").addEventListener("click",function(){
-var b=main.querySelector("#aBirth").value.trim(),n=main.querySelector("#aNo").value.trim(),c=main.querySelector("#aCount").value.trim();
+var b=normTerm(main.querySelector("#aBirth").value),n=normTerm(main.querySelector("#aNo").value),c=normTerm(main.querySelector("#aCount").value);
 if(!S.searched["4-3"]&&!S.truth){main.querySelector("#aErr").textContent="验证失败。你还不知道删帖的人是谁。先按顺序搜到坐标那一步，看完日志残片再来。";return}
 if(b==="1018"&&n==="20120107"&&c==="137"){S.admin=true;S.truth=true;save();sndBell();toast("管理员身份验证通过。沈青苗老师。");renderForum(body)}
 else main.querySelector("#aErr").textContent="验证失败。三样对照着查：生日是校庆日，工号按名录规则拼，删帖总数在日志残片第一段。";
@@ -1106,6 +1350,7 @@ return '<button class="postRow" data-o="'+o.id+'"><span class="tt">'+esc(o.title
 html+='<div class="sysfeed">管理员备注（沈青苗，2016-09-01）：\n姐姐，我把帖子都删了，又都留着。删，是怕你醒来看见；留，是怕我自己忘了。\n今年班里转来一个女生，坐在你当年的位置上。她开始查了。\n我该拦她，还是该……放她查下去？</div>';
 var unlocked=ORIGINALS.filter(function(o){return S.originals[o.id]});
 if(unlocked.length){html+='<div class="floor"><div class="postTitle" style="padding:0 0 8px">已解锁的怪谈 ↔ 真相对照（'+unlocked.length+' / 7）</div>'+unlocked.map(function(o){return compareHtml(o)}).join("")+"</div>"}
+if(S.searched["6月31日"]&&S.searched["沈青荷"])html+='<div class="floor"><div class="postTitle" style="padding:0 0 8px">新串起来的两条对照 · 点名册 / 退药单</div>'+extraCompareHtml()+"</div>";
 html+='<div id="origDetail"></div>';
 main.innerHTML=html;
 function showOriginal(det,o){
@@ -1138,16 +1383,46 @@ det.querySelector("#quizErr").textContent="对不上。"+m.why;
 })});
 })});
 }
+var timelinePick=[];
+var TIMELINE_QUIZ=[
+{id:"exam",text:"高考考场里，钟楼敲到第十三下，坐在沈青禾座位上的人手不抖了"},
+{id:"piano",text:"沈青禾借琴房练《送别》，登记到21:00，还钥匙的却不是她"},
+{id:"rollcall",text:"晚自习点名，沈青禾的名字被答了到，点名册日期写成不存在的那天"},
+{id:"clinic",text:"医务室登记本上，「沈青荷」领了烫伤药膏和纱布，领药人是妹妹"},
+{id:"sos",text:"水箱间里发出求救帖：门锁上了，水声一直响"}
+];
+var TIMELINE_ANS=["piano","clinic","exam","sos","rollcall"];
 function forumFinal(body,main){
 if(!S.truth){
-main.innerHTML='<div class="pad"><h3>写帖子</h3><p>你盯着空白的发帖框，半天打不出一个字。</p><p>你还不知道真相。先去查：搜专名，翻旧帖，把七大怪谈背后的真事拼出来。</p><p class="small">（查到删帖日志残片——搜「4-3」——之后，这里会变成终局选择。）</p></div>';
+main.innerHTML='<div class="pad"><h3>写帖子</h3><p>你盯着空白的发帖框，半天打不出一个字。</p><p>你还不知道真相。先去查：搜专名，翻旧帖，把七大怪谈背后的真事拼出来。</p><p class="small">（查清删帖的人是谁之后，这里会变成终局选择。）</p></div>';
+return;
+}
+if(!S.searched["6月31日"]||!S.searched["沈青荷"]){
+main.innerHTML='<div class="pad"><h3>写帖子 · 还差两层</h3><p>发帖框的光标一闪一闪。你总觉得还差点什么——删帖缓存是串起来的，坐标之后还有两层没串完。</p><p>去看支线帖：《点名册最后一页，日期写成了不存在的那天》和《医务室旧登记本：查无此人》。一层是不存在的日期，一层又是写错的名字。黑板日期、洗衣房登记、声控灯那几篇，也对着看。</p><p class="small">（按顺序搜，跳搜会被锁。卡住了在聊天里连问周子昂「提示」。串完两层，这里会出现一道时间线排序题，排对了才进终局。）</p></div>';
+return;
+}
+if(!S.timelineQuiz){
+timelinePick=[];
+main.innerHTML='<div class="pad"><h3>写帖子 · 时间线排序</h3><p>真相拼齐之前，先把时间排对。下面五件事，按<b>发生先后</b>依次点。别按帖子发布时间排，按事情本身发生的日期和分钟排。</p><p class="small">线索都在帖子里：琴房借用登记表、医务室登记本、钟楼维修记录、水箱间求救帖、点名册最后一页。点错会重置，不扣分。卡住了问同桌「提示」。</p><div class="quizPick" id="quizPick">已排：0 / 5</div>'+
+TIMELINE_QUIZ.map(function(q,i){return '<button class="quizOpt" data-q="'+q.id+'">'+String.fromCharCode(65+i)+". "+esc(q.text)+"</button>"}).join("")+
+'<div class="err" id="quizErr2"></div><button class="btn ghost" id="quizReset">重新排</button></div>';
+var pickEl=main.querySelector("#quizPick"),errEl=main.querySelector("#quizErr2");
+function drawPick(){pickEl.textContent="已排："+timelinePick.length+" / 5"+(timelinePick.length?"（"+timelinePick.map(function(id){return String.fromCharCode(65+TIMELINE_QUIZ.findIndex(function(q){return q.id===id}))}).join(" → ")+"）":"")}
+main.querySelector("#quizReset").addEventListener("click",function(){timelinePick=[];main.querySelectorAll(".quizOpt").forEach(function(b){b.classList.remove("picked");b.disabled=false});errEl.textContent="";drawPick()});
+main.querySelectorAll(".quizOpt").forEach(function(btn){btn.addEventListener("click",function(){
+if(btn.disabled)return;btn.disabled=true;btn.classList.add("picked");timelinePick.push(btn.dataset.q);sndKey();drawPick();
+if(timelinePick.length<5)return;
+S.quizTries=(S.quizTries||0)+1;
+if(timelinePick.join(",")===TIMELINE_ANS.join(",")){S.timelineQuiz=true;save();sndBell();toast("时间线排对了。九分钟里发生了什么，你都知道了。");forumFinal(body,main)}
+else{save();errEl.textContent="对不上。先分日期：5月下旬两件，6月7日一件，6月13日晚两件再分21:58和22:07。回去对登记表、登记本和点名册，重新排。";timelinePick=[];main.querySelectorAll(".quizOpt").forEach(function(b){b.classList.remove("picked");b.disabled=false});drawPick()}
+})});
 return;
 }
 var n=origCount();
 var canTop=(n===7&&!S.visited);
 var canHidden=(n===7&&S.visited&&S.hasPrint);
 main.innerHTML='<div class="pad"><h3>写帖子 · 终局</h3>'+
-"<p>真相已经拼齐了：七条怪谈每条都对应一件真事——琴房反锁、镜前罚站、十三级台阶、广播念检讨、住院空床、食堂中毒、钟楼替考。十年前沈青禾在水箱间求救，帖子被妹妹沈青苗改成怪谈、逐年删除；青苗顶替姐姐高考，成了你的班主任；姐姐没死，在城郊疗养院，怪谈是她清醒时发的求救，被传歪成了鬼故事。</p>"+
+"<p>真相已经拼齐了：九条怪谈每条都对应一件真事——琴房反锁、镜前罚站、十三级台阶、广播念检讨、住院空床、食堂中毒、钟楼替考、点名册代签、医务室退药单。时间线也排对了：5月20日借琴房，5月29日领药，6月7日替考，6月13日21:58求救、22:07代签。十年前沈青禾在水箱间求救，帖子被妹妹沈青苗改成怪谈、逐年删除；青苗顶替姐姐高考，成了你的班主任；姐姐没死，在城郊疗养院，怪谈是她清醒时发的求救，被传歪成了鬼故事。</p>"+
 "<p>原版帖收集：<b>"+n+" / 7</b> · 疗养院探访：<b>"+(S.visited?"已去":"未去")+"</b> · 论坛打印帖：<b>"+(S.hasPrint?"在书包里":"未带")+"</b></p>"+
 "<p>现在，你坐在她当年的位置上。发帖框的光标一闪一闪。你决定——</p>"+
 '<button class="choice" data-e="1"><b>删掉一切，转学离开</b><br><span class="why">把查到的都删了，离开青藤中学。有些事，不知道比较好。</span></button>'+
@@ -1160,7 +1435,7 @@ main.querySelectorAll(".choice").forEach(function(b){b.addEventListener("click",
 }
 var ENDINGS={
 1:{tag:"结 局 一 · 坏",title:"转 学",img:"F1",story:"你删掉了电脑里的一切：草稿、缓存、记事本。开学第二周，你办了转学手续。\n\n沈老师送你到校门口，欲言又止，最后只说：「路上小心。十点前，到家。」\n\n多年以后，你偶然刷到青藤BBS。论坛还在，置顶帖还在。\n\n浏览量从 99999，变成了 100000。\n回复数从 0，变成了 1。\n\n你点开那条唯一的回复。\n\n回复人：青禾学姐。\n回复内容，只有三个字——\n\n林小满。"},
-2:{tag:"结 局 二 · 普通",title:"删 帖",img:"C8",story:"你关掉了删帖回收站，什么都没说。\n\n论坛恢复了平静。怪谈帖慢慢沉底，新的水帖盖上来：食堂菜单、校运会、寻物启事。置顶帖的浏览量停在 99999，再没涨过。\n\n沈老师对你格外好。毕业那天，她塞给你一封信，信封上写着「小满亲启」。\n\n你打开信。信只有一句话，字迹是两个人的——前半句娟秀，后半句稚拙，像隔了十年接上的：\n\n「谢谢你，替我们保密。——青苗 / 青禾」\n\n你把信收好。有些真相，不说出口，也是一种守护。"},
+2:{tag:"结 局 二 · 普通",title:"删 帖",img:"C8",story:"你关掉了删帖回收站，什么都没说。\n\n论坛恢复了平静。怪谈帖慢慢沉底，新的水帖盖上来：食堂菜单、校运会、寻物启事。置顶帖的浏览量停在 99999，再没涨过。\n\n沈老师对你格外好。毕业那天，她塞给你一封信，信封上写着「小满亲启」。\n\n你打开信。信只有一句话，字迹是两个人的——前半句娟秀，后半句稚拙，像隔了十年接上的：\n\n「谢谢你，替我们保密。——青苗 / 青禾」\n\n你把信折好，夹进语文课本里。毕业以后你搬了三次家，那封信一直没丢。"},
 3:{tag:"结 局 三 · 真",title:"公 开",img:"F2",story:"你把七篇原版帖、学籍缓存、删帖日志，全部发了出去。标题是：《第七教学楼里，到底发生过什么》。\n\n帖子三分钟后被删，你的账号被封禁。\n\n但是截图已经流传开了。先是全校，然后是本地论坛，然后是新闻。学校发了通报：成立调查组，重查十年前沈青禾失踪一事；第七教学楼拆除程序、替考传闻、霸凌处理，逐项复核。\n\n沈青苗辞职了。辞职信只有一行：「我替姐姐考的试，我自己还。」\n\n那天晚上，青藤BBS置顶的拆除公告下面，第一次有人回复。\n\n回复人：藤下听雨。\n内容：「她还在等。」"},
 4:{tag:"结 局 四 · 黑化",title:"顶 替",img:"B3",story:"你用沈青禾的账号，登录了论坛。\n\n密码是妹妹的生日。十年了，没人改过。\n\n你以「青禾学姐」的身份发了帖：《我回来了》。论坛炸了。老校友纷纷留言：学姐，你去哪了？学姐，我们等了你十年。\n\n周子昂在教室里看着你，半天，轻轻叫了一声：「学姐？」\n\n你笑了笑，没有否认。\n\n那天晚上你照镜子，镜子里的脸，好像和证件照上的沈青禾，一模一样。\n\n你的学生证照片，正在慢慢变成她的脸。\n\n而疗养院里真正的沈青禾，还在窗边等。等一个永远不会再去看她的人。"},
 5:{tag:"结 局 五 · 隐藏",title:"青 禾",img:"F3",story:"10 月 17 日，农历九月十七，沈青禾的生日。\n\n你带着打印的七篇原版帖，去了城郊疗养院。这一次，你还带了一个人——沈青苗。\n\n病房门口，青苗站了很久，手抖得推不开门。你替她推开了。\n\n沈青禾坐在窗边，手指划过打印帖上的字，划到「藤影里见」，抬起头。\n\n她看着门口的人，看了很久很久。\n\n「青苗。」她说，「你长大了。」\n\n青苗跪在她面前，哭得像十年前那个抱着姐姐说「考完就好了」的小女孩。沈青禾摸着她的头发，一下一下，像在数台阶。\n\n「我不怪你。」她说，「我从来没怪过你。我发的那些帖子，是怕你忘了我。」\n\n那天晚上，青藤BBS置顶帖被管理员亲自解锁。回复数定格在 2。\n\n第一条，青禾学姐：「我回来了。」\n第二条，沈青苗：「姐姐，欢迎回家。」\n\n浏览量：100000。\n\n第七教学楼拆了十年。可是藤，还在爬。"}
